@@ -1,0 +1,213 @@
+{
+  "as_of": "2026-11-29",
+  "benchmarks": [
+    {
+      "id": "agent",
+      "name": "Agent Arena – overall",
+      "dimension": "Agentoppgaver",
+      "unit": "indekspoeng",
+      "source": "https://huggingface.co/datasets/lmarena-ai/leaderboard-dataset/viewer/agent_capability/latest",
+      "via": "https://huggingface.co/datasets/lmarena-ai/leaderboard-dataset/viewer/agent_capability/latest",
+      "date": "2026-11-22",
+      "license": "CC BY 4.0",
+      "note": "Høyeste av de inkluderte målte innsatsnivåene. Ikke ren språk- eller kodekvalitet.",
+      "anchor": [
+        800,
+        1500
+      ],
+      "values": {
+        "GPT-6.2 Sol": 1240.7,
+        "GPT-6.2 Astra": 1274.5,
+        "Claude Sonnet 5.5": 1291.8,
+        "Claude Opus 5.5": 1342.1,
+        "Claude Fable 5.2": 1448.5,
+        "GPT-6.1 Sol": 1237.3,
+        "GPT-6.1 Terra": 1229.9,
+        "GPT-6 Luna": 1099.8,
+        "GPT-5.6 Sol": 1140.0,
+        "GPT-6 Astra": 1283.9
+      }
+    },
+    {
+      "id": "chat",
+      "name": "Agent Arena – chat",
+      "dimension": "Chatoppgaver i agentmiljø",
+      "unit": "indekspoeng",
+      "source": "https://huggingface.co/datasets/lmarena-ai/leaderboard-dataset/viewer/agent_capability/latest",
+      "via": "https://huggingface.co/datasets/lmarena-ai/leaderboard-dataset/viewer/agent_capability/latest",
+      "date": "2026-11-22",
+      "license": "CC BY 4.0",
+      "note": "Chat-kategorien i Agent Arena; ikke identisk med Text Arena. Høyeste viste verdi per modell i kildeutdraget.",
+      "anchor": [
+        800,
+        1500
+      ],
+      "values": {
+        "GPT-6.2 Astra": 1230.3,
+        "GPT-6.2 Sol": 1227.3,
+        "Claude Fable 5.2": 1372.5,
+        "Claude Opus 5.5": 1334.5,
+        "Claude Sonnet 5.5": 1285.2,
+        "GPT-6.1 Sol": 1203.6,
+        "GPT-6.1 Terra": 1190.7,
+        "GPT-5.6 Sol": 1133.8,
+        "GPT-6 Astra": 1258.4
+      }
+    },
+    {
+      "id": "text",
+      "name": "Text Arena – overall",
+      "dimension": "Tekstpreferanse",
+      "unit": "rating",
+      "source": "https://huggingface.co/datasets/lmarena-ai/leaderboard-dataset/viewer/text/latest",
+      "via": "https://huggingface.co/datasets/lmarena-ai/leaderboard-dataset/viewer/text/latest",
+      "date": "2026-11-22",
+      "license": "CC BY 4.0",
+      "note": "Utvalgte målte modellvarianter fra tekst-leaderboard; ikke komplett. Astra 6.2 og Sol 6.2 mangler i det verifiserte utdraget.",
+      "anchor": [
+        1000,
+        1600
+      ],
+      "values": {
+        "Claude Fable 5.2": 1477.2,
+        "Claude Opus 5.5": 1514.1,
+        "Claude Sonnet 5.5": 1469.4,
+        "GPT-6.1 Sol": 1445.7,
+        "GPT-5.6 Sol": 1457.4,
+        "GPT-6 Astra": 1441.1
+      }
+    },
+    {
+      "id": "arc2",
+      "name": "ARC-AGI-2",
+      "dimension": "Abstrakt resonnering",
+      "unit": "prosent",
+      "source": "https://arcprize.org/leaderboard",
+      "via": "https://www.opencharts.com/benchmarks/tests/arc-agi-2",
+      "date": "2026-11-25",
+      "license": "CC BY 4.0",
+      "note": "Beste publiserte kjøring per modell; semiprivat test. Gjengitt via Epoch AI-data (CC BY 4.0).",
+      "anchor": null,
+      "values": {
+        "GPT-6.2 Astra": 95.8,
+        "Claude Fable 5.2": 93.8,
+        "Claude Opus 5.5": 93.3,
+        "Claude Sonnet 5.5": 83.9,
+        "GPT-6.1 Sol": 94.2,
+        "GPT-5.6 Sol": 92.5,
+        "GPT-6 Luna": 59.3,
+        "GPT-6 Astra": 95.0
+      }
+    },
+    {
+      "id": "gpqa",
+      "name": "GPQA Diamond",
+      "dimension": "Vitenskapelig resonnering",
+      "unit": "prosent",
+      "source": "https://epoch.ai/benchmarks/gpqa-diamond",
+      "via": "https://www.opencharts.com/benchmarks/tests/gpqa-diamond",
+      "date": "2026-11-25",
+      "license": "CC BY 4.0",
+      "note": "Epoch-kjøringer; beste publiserte kjøring per modell. Fleralternativstest; tilfeldighetsnivå 25 %.",
+      "anchor": null,
+      "values": {
+        "GPT-6.2 Astra": 96.8,
+        "Claude Fable 5.2": 93.9,
+        "Claude Opus 5.5": 90.6,
+        "Claude Sonnet 5.5": 95.6,
+        "GPT-6.1 Sol": 95.4,
+        "GPT-6.1 Terra": 94.3,
+        "GPT-5.6 Sol": 93.5,
+        "GPT-6 Luna": 90.5,
+        "GPT-6 Astra": 95.8
+      }
+    },
+    {
+      "id": "math",
+      "name": "FrontierMath (nivå 1–3)",
+      "dimension": "Avansert matematikk",
+      "unit": "prosent",
+      "source": "https://epoch.ai/frontiermath",
+      "via": "https://www.opencharts.com/benchmarks/tests/frontiermath",
+      "date": "2026-11-10",
+      "license": "CC BY 4.0",
+      "note": "Epoch-kjøringer; eldre øyeblikksbilde. Astra 6.2/Sol 6.2 mangler. OpenAI finansierte opprinnelig benchmarkutviklingen; se metode.",
+      "anchor": null,
+      "values": {
+        "Claude Fable 5.2": 95.1,
+        "Claude Opus 5.5": 91.2,
+        "Claude Sonnet 5.5": 88.8,
+        "GPT-6.1 Sol": 93.7,
+        "GPT-6.1 Terra": 90.9,
+        "GPT-5.6 Sol": 89.1,
+        "GPT-6 Luna": 78.9,
+        "GPT-6 Astra": 93.7
+      }
+    },
+    {
+      "id": "aime",
+      "name": "OTIS Mock AIME",
+      "dimension": "Konkurransematematikk",
+      "unit": "prosent",
+      "source": "https://epoch.ai/benchmarks/otis-mock-aime-2024-2025",
+      "via": "https://aiqbench.com/en/leaderboards?category=epoch-aime&w=1",
+      "date": "2026-11-29",
+      "license": "CC BY 4.0",
+      "note": "Beste viste modellvariant i Epoch-utdrag; høy metning gjør testen lite diskriminerende for frontmodeller.",
+      "anchor": null,
+      "values": {
+        "GPT-6.2 Astra": 100,
+        "Claude Fable 5.2": 99.7,
+        "Claude Opus 5.5": 100,
+        "Claude Sonnet 5.5": 100,
+        "GPT-6.1 Sol": 100,
+        "GPT-6.1 Terra": 100,
+        "GPT-5.6 Sol": 100,
+        "GPT-6 Luna": 98.9,
+        "GPT-6 Astra": 100
+      }
+    },
+    {
+      "id": "webdev",
+      "name": "Code Arena (WebDev)",
+      "dimension": "Utvikling av webapper",
+      "unit": "rating",
+      "source": "https://huggingface.co/datasets/lmarena-ai/leaderboard-dataset",
+      "via": "https://spaces.opencharts.com/benchmarks/tests/arena-webdev",
+      "date": "2026-11-25",
+      "license": "CC BY 4.0",
+      "note": "Blind brukerpreferanse for webapper; ikke det samme som korrekthet i generell programvareutvikling. Beste publiserte kjøring per modell.",
+      "anchor": [
+        1000,
+        1900
+      ],
+      "values": {
+        "GPT-6.2 Astra": 1761,
+        "Claude Fable 5.2": 1822,
+        "Claude Opus 5.5": 1820,
+        "Claude Sonnet 5.5": 1773,
+        "GPT-6.1 Sol": 1745,
+        "GPT-6.1 Terra": 1686,
+        "GPT-5.6 Sol": 1616,
+        "GPT-6 Luna": 1579,
+        "GPT-6 Astra": 1764
+      }
+    },
+    {
+      "id": "fact",
+      "name": "SimpleQA Verified",
+      "dimension": "Faktakunnskap uten søk",
+      "unit": "prosent",
+      "source": "https://epoch.ai/benchmarks",
+      "via": "https://aiqbench.com/en/leaderboards?category=epoch-simpleqa-verified&w=1",
+      "date": "2026-11-29",
+      "license": "CC BY 4.0",
+      "note": "Kun to nyere modellresultater verifisert i dette utdraget. Ikke en test av kildebruk, RAG eller faktasjekk med verktøy.",
+      "anchor": null,
+      "values": {
+        "GPT-6.2 Astra": 78.5,
+        "Claude Fable 5.2": 94.0
+      }
+    }
+  ]
+}

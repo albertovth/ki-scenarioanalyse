@@ -1,0 +1,3404 @@
+{
+  "date": "2026-11-29",
+  "tables": [
+    {
+      "title": "Modelltilgang og resonnering",
+      "rows": [
+        [
+          {
+            "text": "Modelltilgang / egenskap",
+            "fill": "E8E8E8"
+          },
+          {
+            "text": "ChatGPT Enterprise",
+            "fill": "E8E8E8"
+          },
+          {
+            "text": "Claude Enterprise",
+            "fill": "E8E8E8"
+          },
+          {
+            "text": "Copilot Basic",
+            "fill": "E8E8E8"
+          },
+          {
+            "text": "Copilot Premium",
+            "fill": "E8E8E8"
+          }
+        ],
+        [
+          {
+            "text": "Ordinær chat / modellfamilie",
+            "fill": null
+          },
+          {
+            "text": "GPT-6.2 under utrulling fra 23.11; GPT-6 / Sol der eldre oppsett gjelder [31–32]",
+            "fill": "D8EAD6"
+          },
+          {
+            "text": "Sonnet 5.5; også Haiku 5.5 og Opus 5.5 etter policy [33–34]",
+            "fill": "D8EAD6"
+          },
+          {
+            "text": "Microsofts automatiske modellruting; konkret versjon ikke garantert per Basic-lisens [35–36]",
+            "fill": "E5E5E5"
+          },
+          {
+            "text": "GPT-6.2 Sol under utrulling; modellvalg og prioritert tilgang [35–36]",
+            "fill": "D8EAD6"
+          }
+        ],
+        [
+          {
+            "text": "Avansert resonneringsmodell i chat",
+            "fill": null
+          },
+          {
+            "text": "GPT-6 Pro (Astra), kvalifiserende modellrettighet [31]",
+            "fill": "D8EAD6"
+          },
+          {
+            "text": "Opus 5.5; Fable 5.2 med særvilkår [33–34, 39]",
+            "fill": "D8EAD6"
+          },
+          {
+            "text": "Dypere resonnering kan brukes; eksakt toppmodell og kapasitet ikke avklart [35]",
+            "fill": "E5E5E5"
+          },
+          {
+            "text": "GPT-6.2 Astra i Chat via Frontier; Claude-valg der aktivert [36–37]",
+            "fill": "D8EAD6"
+          }
+        ],
+        [
+          {
+            "text": "Manuell kontroll over resonneringsinnsats",
+            "fill": null
+          },
+          {
+            "text": "Instant, Medium, High, Extra High; Pro separat [31]",
+            "fill": "D8EAD6"
+          },
+          {
+            "text": "Low, Medium, High, Extra High / Max etter modell og rolle [33]",
+            "fill": "D8EAD6"
+          },
+          {
+            "text": "Ikke dokumentert samme trinnvise kontroll; automatisk ruting [35]",
+            "fill": "E5E5E5"
+          },
+          {
+            "text": "Modus-/modellvalg i chat; i Cowork også Light til Max [35, 38]",
+            "fill": "D8EAD6"
+          }
+        ],
+        [
+          {
+            "text": "Modeller i utvikler- og arbeidsagenter",
+            "fill": null
+          },
+          {
+            "text": "Work/Codex: GPT-6.2 Sol og Astra (preview, admin må aktivere) [31]",
+            "fill": "D8EAD6"
+          },
+          {
+            "text": "Code/Cowork: Opus 5.5, Sonnet 5.5 og Fable 5.2 der tillatt [33–34]",
+            "fill": "D8EAD6"
+          },
+          {
+            "text": "Studio-agenter; tilgang til tilsvarende utvikler-/arbeidsmodeller uavklart",
+            "fill": "E5E5E5"
+          },
+          {
+            "text": "Cowork: GPT-6.2 Sol/Astra, Claude 5.5/Fable 5.2 der tillatt. Studio: flere familier [38, 40]",
+            "fill": "D8EAD6"
+          }
+        ],
+        [
+          {
+            "text": "Flere modellleverandører i egen løsning",
+            "fill": null
+          },
+          {
+            "text": "OpenAI-modeller i egen chat/Work/Codex",
+            "fill": "F2CDCD"
+          },
+          {
+            "text": "Anthropic-modeller i egen chat/Code/Cowork",
+            "fill": "F2CDCD"
+          },
+          {
+            "text": "Egen chat: full leverandørliste per Basic ikke avklart; via Studio mulig",
+            "fill": "E5E5E5"
+          },
+          {
+            "text": "OpenAI og Anthropic; Studio også Grok/Mistral der tillatt [37–40]",
+            "fill": "D8EAD6"
+          }
+        ],
+        [
+          {
+            "text": "Prioritet og forbruksbegrensninger",
+            "fill": null
+          },
+          {
+            "text": "Avtale, modell og rolle; kvoter/forbruk varierer [31]",
+            "fill": null
+          },
+          {
+            "text": "Avtale, modell, innsats og rolle styrer forbruk [34]",
+            "fill": null
+          },
+          {
+            "text": "Standardkapasitet; kan begrenses ved høy belastning [35]",
+            "fill": null
+          },
+          {
+            "text": "Prioritert kapasitet; avanserte agenter kan utløse Credits [35]",
+            "fill": null
+          }
+        ]
+      ]
+    },
+    {
+      "title": "Grunnleggende KI og kunnskapsarbeid",
+      "rows": [
+        [
+          {
+            "text": "Funksjonalitet",
+            "fill": "EFEFEF"
+          },
+          {
+            "text": "ChatGPT Enterprise",
+            "fill": "EFEFEF"
+          },
+          {
+            "text": "Claude Enterprise",
+            "fill": "EFEFEF"
+          },
+          {
+            "text": "Copilot Basic",
+            "fill": "EFEFEF"
+          },
+          {
+            "text": "Copilot Premium",
+            "fill": "EFEFEF"
+          }
+        ],
+        [
+          {
+            "text": "Generell chat, nettsøk og kildehenvisninger",
+            "fill": null
+          },
+          {
+            "text": "Ja",
+            "fill": "D8EAD6"
+          },
+          {
+            "text": "Ja",
+            "fill": "D8EAD6"
+          },
+          {
+            "text": "Ja",
+            "fill": "D8EAD6"
+          },
+          {
+            "text": "Ja",
+            "fill": "D8EAD6"
+          }
+        ],
+        [
+          {
+            "text": "Avansert resonnering (se 1a)",
+            "fill": null
+          },
+          {
+            "text": "GPT / Astra",
+            "fill": "D8EAD6"
+          },
+          {
+            "text": "Sonnet / Opus / Fable",
+            "fill": "D8EAD6"
+          },
+          {
+            "text": "Ruting; toppmodell uavklart",
+            "fill": "E5E5E5"
+          },
+          {
+            "text": "GPT / Claude; policyavhengig",
+            "fill": "D8EAD6"
+          }
+        ],
+        [
+          {
+            "text": "Manuelt modellvalg",
+            "fill": null
+          },
+          {
+            "text": "Ja",
+            "fill": "D8EAD6"
+          },
+          {
+            "text": "Ja",
+            "fill": "D8EAD6"
+          },
+          {
+            "text": "Begrenset",
+            "fill": "FFF1BF"
+          },
+          {
+            "text": "Funksjonsavhengig",
+            "fill": "D8EAD6"
+          }
+        ],
+        [
+          {
+            "text": "Dokumentopplasting, PDF og regneark",
+            "fill": null
+          },
+          {
+            "text": "Ja",
+            "fill": "D8EAD6"
+          },
+          {
+            "text": "Ja",
+            "fill": "D8EAD6"
+          },
+          {
+            "text": "Ja",
+            "fill": "D8EAD6"
+          },
+          {
+            "text": "Ja",
+            "fill": "D8EAD6"
+          }
+        ],
+        [
+          {
+            "text": "Bildeanalyse og bildegenerering",
+            "fill": null
+          },
+          {
+            "text": "Begge",
+            "fill": "D8EAD6"
+          },
+          {
+            "text": "Bildeanalyse; grafikk via kode/design",
+            "fill": "D8EAD6"
+          },
+          {
+            "text": "Begge",
+            "fill": "D8EAD6"
+          },
+          {
+            "text": "Begge",
+            "fill": "D8EAD6"
+          }
+        ],
+        [
+          {
+            "text": "Kodekjøring, statistikk og visualisering",
+            "fill": null
+          },
+          {
+            "text": "Ja",
+            "fill": "D8EAD6"
+          },
+          {
+            "text": "Ja",
+            "fill": "D8EAD6"
+          },
+          {
+            "text": "Tilgjengelighet varierer",
+            "fill": "D8EAD6"
+          },
+          {
+            "text": "Ja",
+            "fill": "D8EAD6"
+          }
+        ],
+        [
+          {
+            "text": "Produksjon av Word, Excel og PowerPoint",
+            "fill": null
+          },
+          {
+            "text": "Filgenerering",
+            "fill": "D8EAD6"
+          },
+          {
+            "text": "Filgenerering",
+            "fill": "D8EAD6"
+          },
+          {
+            "text": "Funksjons-/agentavhengig",
+            "fill": "D8EAD6"
+          },
+          {
+            "text": "Ja",
+            "fill": "D8EAD6"
+          }
+        ],
+        [
+          {
+            "text": "Direkte arbeid i Office-appene",
+            "fill": null
+          },
+          {
+            "text": "Tillegg/integrasjoner",
+            "fill": "D8EAD6"
+          },
+          {
+            "text": "Tillegg/integrasjoner",
+            "fill": "D8EAD6"
+          },
+          {
+            "text": "Avhenger av Basic-variant",
+            "fill": "E5E5E5"
+          },
+          {
+            "text": "Innebygd",
+            "fill": "D8EAD6"
+          }
+        ],
+        [
+          {
+            "text": "Prosjektrom og faglige instrukser",
+            "fill": null
+          },
+          {
+            "text": "Projects / GPTs",
+            "fill": "D8EAD6"
+          },
+          {
+            "text": "Projects / Skills",
+            "fill": "D8EAD6"
+          },
+          {
+            "text": "Pages / agenter",
+            "fill": "D8EAD6"
+          },
+          {
+            "text": "Notebooks / Pages / agenter",
+            "fill": "D8EAD6"
+          }
+        ],
+        [
+          {
+            "text": "Omfattende research",
+            "fill": null
+          },
+          {
+            "text": "Deep Research",
+            "fill": "D8EAD6"
+          },
+          {
+            "text": "Research",
+            "fill": "D8EAD6"
+          },
+          {
+            "text": "Ordinær research; Researcher krever Premium",
+            "fill": "FFF1BF"
+          },
+          {
+            "text": "Researcher",
+            "fill": "D8EAD6"
+          }
+        ],
+        [
+          {
+            "text": "Selvstendig, flertrinns kunnskapsarbeid",
+            "fill": null
+          },
+          {
+            "text": "ChatGPT Work",
+            "fill": "D8EAD6"
+          },
+          {
+            "text": "Claude Cowork",
+            "fill": "D8EAD6"
+          },
+          {
+            "text": "Via agenter / separat kapasitet",
+            "fill": "D8EAD6"
+          },
+          {
+            "text": "Cowork – Premium + Credits",
+            "fill": "D8EAD6"
+          }
+        ],
+        [
+          {
+            "text": "Minne og personalisering",
+            "fill": null
+          },
+          {
+            "text": "Policy og tilgjengelighet",
+            "fill": "D8EAD6"
+          },
+          {
+            "text": "Policy og tilgjengelighet",
+            "fill": "D8EAD6"
+          },
+          {
+            "text": "Policy og tilgjengelighet",
+            "fill": "D8EAD6"
+          },
+          {
+            "text": "Policy og tilgjengelighet",
+            "fill": "D8EAD6"
+          }
+        ]
+      ]
+    },
+    {
+      "title": "Agenter og utvikling",
+      "rows": [
+        [
+          {
+            "text": "Funksjonalitet",
+            "fill": "EFEFEF"
+          },
+          {
+            "text": "ChatGPT Enterprise",
+            "fill": "EFEFEF"
+          },
+          {
+            "text": "Claude Enterprise",
+            "fill": "EFEFEF"
+          },
+          {
+            "text": "Copilot Basic",
+            "fill": "EFEFEF"
+          },
+          {
+            "text": "Copilot Premium",
+            "fill": "EFEFEF"
+          }
+        ],
+        [
+          {
+            "text": "Egne spesialiserte assistenter",
+            "fill": null
+          },
+          {
+            "text": "Custom GPTs",
+            "fill": "D8EAD6"
+          },
+          {
+            "text": "Projects / Skills",
+            "fill": "D8EAD6"
+          },
+          {
+            "text": "Enkle agenter",
+            "fill": "D8EAD6"
+          },
+          {
+            "text": "Agenter",
+            "fill": "D8EAD6"
+          }
+        ],
+        [
+          {
+            "text": "Konfigurasjon uten programmering",
+            "fill": null
+          },
+          {
+            "text": "Ja",
+            "fill": "D8EAD6"
+          },
+          {
+            "text": "Ja",
+            "fill": "D8EAD6"
+          },
+          {
+            "text": "Ja",
+            "fill": "D8EAD6"
+          },
+          {
+            "text": "Ja",
+            "fill": "D8EAD6"
+          }
+        ],
+        [
+          {
+            "text": "Faglige kunnskapsbaser i agenter",
+            "fill": null
+          },
+          {
+            "text": "Ja",
+            "fill": "D8EAD6"
+          },
+          {
+            "text": "Ja",
+            "fill": "D8EAD6"
+          },
+          {
+            "text": "Kan kreve forbruksbetaling",
+            "fill": "D8EAD6"
+          },
+          {
+            "text": "Avhenger av agent og datakilde",
+            "fill": "D8EAD6"
+          }
+        ],
+        [
+          {
+            "text": "Sentral distribusjon av assistenter",
+            "fill": null
+          },
+          {
+            "text": "Ja",
+            "fill": "D8EAD6"
+          },
+          {
+            "text": "Ja",
+            "fill": "D8EAD6"
+          },
+          {
+            "text": "Med nødvendige rettigheter",
+            "fill": "D8EAD6"
+          },
+          {
+            "text": "Ja",
+            "fill": "D8EAD6"
+          }
+        ],
+        [
+          {
+            "text": "Visuell low-code-agentutvikling",
+            "fill": null
+          },
+          {
+            "text": "Tilpassede verktøy",
+            "fill": "D8EAD6"
+          },
+          {
+            "text": "Tilpassede verktøy",
+            "fill": "D8EAD6"
+          },
+          {
+            "text": "Studio; rettigheter til opprettelse/bruk må avklares",
+            "fill": "E5E5E5"
+          },
+          {
+            "text": "Copilot Studio, avgrensede bruksrettigheter",
+            "fill": "D8EAD6"
+          }
+        ],
+        [
+          {
+            "text": "Hendelsesutløste agenter og automatisering",
+            "fill": null
+          },
+          {
+            "text": "Avhenger av arbeidsflyt",
+            "fill": "D8EAD6"
+          },
+          {
+            "text": "Avhenger av arbeidsflyt",
+            "fill": "D8EAD6"
+          },
+          {
+            "text": "Studio / Power Automate",
+            "fill": "D8EAD6"
+          },
+          {
+            "text": "Studio / Power Automate",
+            "fill": "D8EAD6"
+          }
+        ],
+        [
+          {
+            "text": "Ferdigutviklede konnektorer",
+            "fill": null
+          },
+          {
+            "text": "Ja",
+            "fill": "D8EAD6"
+          },
+          {
+            "text": "Ja",
+            "fill": "D8EAD6"
+          },
+          {
+            "text": "Begrenset / via agent",
+            "fill": "D8EAD6"
+          },
+          {
+            "text": "Ja",
+            "fill": "D8EAD6"
+          }
+        ],
+        [
+          {
+            "text": "Egen MCP-konnektor direkte i generell chat",
+            "fill": null
+          },
+          {
+            "text": "Ja, med adminstyring",
+            "fill": "D8EAD6"
+          },
+          {
+            "text": "Ja, med adminstyring",
+            "fill": "D8EAD6"
+          },
+          {
+            "text": "Nei",
+            "fill": "F2CDCD"
+          },
+          {
+            "text": "Federerte konnektorer, adminstyrt",
+            "fill": "D8EAD6"
+          }
+        ],
+        [
+          {
+            "text": "MCP uten separat agent",
+            "fill": null
+          },
+          {
+            "text": "Ja",
+            "fill": "D8EAD6"
+          },
+          {
+            "text": "Ja",
+            "fill": "D8EAD6"
+          },
+          {
+            "text": "Nei",
+            "fill": "F2CDCD"
+          },
+          {
+            "text": "Federerte konnektorer",
+            "fill": "D8EAD6"
+          }
+        ],
+        [
+          {
+            "text": "MCP-verktøy gjennom egne agenter",
+            "fill": null
+          },
+          {
+            "text": "Ja",
+            "fill": "D8EAD6"
+          },
+          {
+            "text": "Ja",
+            "fill": "D8EAD6"
+          },
+          {
+            "text": "Via Copilot Studio",
+            "fill": "D8EAD6"
+          },
+          {
+            "text": "Via agenter",
+            "fill": "D8EAD6"
+          }
+        ],
+        [
+          {
+            "text": "Eksterne MCP-servere (f.eks. Azure)",
+            "fill": null
+          },
+          {
+            "text": "Ja",
+            "fill": "D8EAD6"
+          },
+          {
+            "text": "Ja",
+            "fill": "D8EAD6"
+          },
+          {
+            "text": "Via agent",
+            "fill": "D8EAD6"
+          },
+          {
+            "text": "Ja",
+            "fill": "D8EAD6"
+          }
+        ],
+        [
+          {
+            "text": "Lokale MCP-servere",
+            "fill": null
+          },
+          {
+            "text": "Via sikker tunnel",
+            "fill": "D8EAD6"
+          },
+          {
+            "text": "Claude Desktop",
+            "fill": "D8EAD6"
+          },
+          {
+            "text": "Ikke direkte",
+            "fill": "F2CDCD"
+          },
+          {
+            "text": "Ikke direkte",
+            "fill": "F2CDCD"
+          }
+        ],
+        [
+          {
+            "text": "Hosting av egne vilkårlige MCP-servere i chatten",
+            "fill": null
+          },
+          {
+            "text": "Nei",
+            "fill": "F2CDCD"
+          },
+          {
+            "text": "Nei",
+            "fill": "F2CDCD"
+          },
+          {
+            "text": "Nei",
+            "fill": "F2CDCD"
+          },
+          {
+            "text": "Nei",
+            "fill": "F2CDCD"
+          }
+        ],
+        [
+          {
+            "text": "MCP: lese- og skriveoperasjoner",
+            "fill": null
+          },
+          {
+            "text": "Verktøy og godkjenning",
+            "fill": "D8EAD6"
+          },
+          {
+            "text": "Verktøy og godkjenning",
+            "fill": "D8EAD6"
+          },
+          {
+            "text": "Via agent",
+            "fill": "D8EAD6"
+          },
+          {
+            "text": "Skriving via agent / verktøy",
+            "fill": "D8EAD6"
+          }
+        ],
+        [
+          {
+            "text": "Integrasjon mot REST API uten MCP",
+            "fill": null
+          },
+          {
+            "text": "Via integrasjoner",
+            "fill": "D8EAD6"
+          },
+          {
+            "text": "Via integrasjoner",
+            "fill": "D8EAD6"
+          },
+          {
+            "text": "Via agent",
+            "fill": "D8EAD6"
+          },
+          {
+            "text": "Via integrasjoner",
+            "fill": "D8EAD6"
+          }
+        ],
+        [
+          {
+            "text": "OAuth og administrativ tilgangsstyring",
+            "fill": null
+          },
+          {
+            "text": "Ja",
+            "fill": "D8EAD6"
+          },
+          {
+            "text": "Ja",
+            "fill": "D8EAD6"
+          },
+          {
+            "text": "Via agent/miljø",
+            "fill": "D8EAD6"
+          },
+          {
+            "text": "Ja",
+            "fill": "D8EAD6"
+          }
+        ]
+      ]
+    },
+    {
+      "title": "Konnektorer, MCP og virksomhetsdata",
+      "rows": [
+        [
+          {
+            "text": "Funksjonalitet",
+            "fill": "EFEFEF"
+          },
+          {
+            "text": "ChatGPT Enterprise",
+            "fill": "EFEFEF"
+          },
+          {
+            "text": "Claude Enterprise",
+            "fill": "EFEFEF"
+          },
+          {
+            "text": "Copilot Basic",
+            "fill": "EFEFEF"
+          },
+          {
+            "text": "Copilot Premium",
+            "fill": "EFEFEF"
+          }
+        ],
+        [
+          {
+            "text": "SharePoint og OneDrive",
+            "fill": null
+          },
+          {
+            "text": "Konnektorer",
+            "fill": "D8EAD6"
+          },
+          {
+            "text": "Konnektorer",
+            "fill": "D8EAD6"
+          },
+          {
+            "text": "Valgt innhold / agent",
+            "fill": "D8EAD6"
+          },
+          {
+            "text": "Innebygd",
+            "fill": "D8EAD6"
+          }
+        ],
+        [
+          {
+            "text": "Outlook, kalender og Teams",
+            "fill": null
+          },
+          {
+            "text": "Konnektoravhengig dekning",
+            "fill": "D8EAD6"
+          },
+          {
+            "text": "Konnektoravhengig dekning",
+            "fill": "D8EAD6"
+          },
+          {
+            "text": "Begrenset kontekst",
+            "fill": "D8EAD6"
+          },
+          {
+            "text": "Innebygd",
+            "fill": "D8EAD6"
+          }
+        ],
+        [
+          {
+            "text": "Møter, transkripsjoner og referater",
+            "fill": null
+          },
+          {
+            "text": "Via datakilder",
+            "fill": "D8EAD6"
+          },
+          {
+            "text": "Via datakilder",
+            "fill": "D8EAD6"
+          },
+          {
+            "text": "Begrenset",
+            "fill": "D8EAD6"
+          },
+          {
+            "text": "Innebygd",
+            "fill": "D8EAD6"
+          }
+        ],
+        [
+          {
+            "text": "Virksomhetsovergripende KI-søk",
+            "fill": null
+          },
+          {
+            "text": "Company Knowledge",
+            "fill": "D8EAD6"
+          },
+          {
+            "text": "Enterprise Search",
+            "fill": "D8EAD6"
+          },
+          {
+            "text": "Via agent",
+            "fill": "D8EAD6"
+          },
+          {
+            "text": "Copilot Search",
+            "fill": "D8EAD6"
+          }
+        ],
+        [
+          {
+            "text": "RAG mot interne dokumenter",
+            "fill": null
+          },
+          {
+            "text": "Via kunnskapskilder",
+            "fill": "D8EAD6"
+          },
+          {
+            "text": "Via kunnskapskilder",
+            "fill": "D8EAD6"
+          },
+          {
+            "text": "Via agent",
+            "fill": "D8EAD6"
+          },
+          {
+            "text": "Ja",
+            "fill": "D8EAD6"
+          }
+        ],
+        [
+          {
+            "text": "Eksterne fagsystemer og sanntidsoppslag",
+            "fill": null
+          },
+          {
+            "text": "Via integrasjoner",
+            "fill": "D8EAD6"
+          },
+          {
+            "text": "Via integrasjoner",
+            "fill": "D8EAD6"
+          },
+          {
+            "text": "Via agent",
+            "fill": "D8EAD6"
+          },
+          {
+            "text": "Via integrasjoner",
+            "fill": "D8EAD6"
+          }
+        ],
+        [
+          {
+            "text": "Indeksering og synkronisering",
+            "fill": null
+          },
+          {
+            "text": "Utvalgte konnektorer",
+            "fill": "D8EAD6"
+          },
+          {
+            "text": "Konnektoravhengig",
+            "fill": "D8EAD6"
+          },
+          {
+            "text": "Begrenset",
+            "fill": "D8EAD6"
+          },
+          {
+            "text": "Konnektorer",
+            "fill": "D8EAD6"
+          }
+        ],
+        [
+          {
+            "text": "Innebygd Graph / Work IQ-kontekst",
+            "fill": null
+          },
+          {
+            "text": "Nei",
+            "fill": "F2CDCD"
+          },
+          {
+            "text": "Nei",
+            "fill": "F2CDCD"
+          },
+          {
+            "text": "Ikke virksomhetsovergripende",
+            "fill": "F2CDCD"
+          },
+          {
+            "text": "Ja",
+            "fill": "D8EAD6"
+          }
+        ],
+        [
+          {
+            "text": "Kodegenerering og feilsøking",
+            "fill": null
+          },
+          {
+            "text": "Ja",
+            "fill": "D8EAD6"
+          },
+          {
+            "text": "Ja",
+            "fill": "D8EAD6"
+          },
+          {
+            "text": "Ja",
+            "fill": "D8EAD6"
+          },
+          {
+            "text": "Ja",
+            "fill": "D8EAD6"
+          }
+        ],
+        [
+          {
+            "text": "Agentbasert utvikling av kodebaser",
+            "fill": null
+          },
+          {
+            "text": "Codex",
+            "fill": "D8EAD6"
+          },
+          {
+            "text": "Claude Code",
+            "fill": "D8EAD6"
+          },
+          {
+            "text": "Code krever Premium; alternativ agentkapasitet uavklart",
+            "fill": "E5E5E5"
+          },
+          {
+            "text": "Copilot Code (Frontier) + Credits",
+            "fill": "D8EAD6"
+          }
+        ],
+        [
+          {
+            "text": "IDE, terminal, Git og automatiserte tester",
+            "fill": null
+          },
+          {
+            "text": "Codex",
+            "fill": "D8EAD6"
+          },
+          {
+            "text": "Claude Code",
+            "fill": "D8EAD6"
+          },
+          {
+            "text": "Separat utviklingsverktøy",
+            "fill": "FAD9BB"
+          },
+          {
+            "text": "Code lokalt / sky; GitHub Copilot separat",
+            "fill": "D8EAD6"
+          }
+        ],
+        [
+          {
+            "text": "Interaktive prototyper",
+            "fill": null
+          },
+          {
+            "text": "Ja",
+            "fill": "D8EAD6"
+          },
+          {
+            "text": "Artifacts",
+            "fill": "D8EAD6"
+          },
+          {
+            "text": "Begrenset",
+            "fill": "D8EAD6"
+          },
+          {
+            "text": "Code, Cowork, Studio / kapasitet",
+            "fill": "D8EAD6"
+          }
+        ],
+        [
+          {
+            "text": "Programmatisk modelltilgang fra egne apper",
+            "fill": null
+          },
+          {
+            "text": "Separat API",
+            "fill": "FAD9BB"
+          },
+          {
+            "text": "Separat API",
+            "fill": "FAD9BB"
+          },
+          {
+            "text": "Azure / Foundry",
+            "fill": "FAD9BB"
+          },
+          {
+            "text": "Azure / Foundry",
+            "fill": "FAD9BB"
+          }
+        ],
+        [
+          {
+            "text": "OpenAI- og Claude-modeller via Azure",
+            "fill": null
+          },
+          {
+            "text": "Separat tjeneste",
+            "fill": "FAD9BB"
+          },
+          {
+            "text": "Separat tjeneste",
+            "fill": "FAD9BB"
+          },
+          {
+            "text": "Separat tjeneste",
+            "fill": "FAD9BB"
+          },
+          {
+            "text": "Separat tjeneste",
+            "fill": "FAD9BB"
+          }
+        ],
+        [
+          {
+            "text": "Egen RAG-infrastruktur eller lokale modeller",
+            "fill": null
+          },
+          {
+            "text": "Ekstern infrastruktur",
+            "fill": "FAD9BB"
+          },
+          {
+            "text": "Ekstern infrastruktur",
+            "fill": "FAD9BB"
+          },
+          {
+            "text": "Ekstern infrastruktur",
+            "fill": "FAD9BB"
+          },
+          {
+            "text": "Ekstern infrastruktur",
+            "fill": "FAD9BB"
+          }
+        ]
+      ]
+    },
+    {
+      "title": "Spesialverktøy og Copilot-porteføljen",
+      "rows": [
+        [
+          {
+            "text": "Funksjonalitet",
+            "fill": "EFEFEF"
+          },
+          {
+            "text": "ChatGPT Enterprise",
+            "fill": "EFEFEF"
+          },
+          {
+            "text": "Claude Enterprise",
+            "fill": "EFEFEF"
+          },
+          {
+            "text": "Copilot Basic",
+            "fill": "EFEFEF"
+          },
+          {
+            "text": "Copilot Premium",
+            "fill": "EFEFEF"
+          }
+        ],
+        [
+          {
+            "text": "Researcher – omfattende research",
+            "fill": null
+          },
+          {
+            "text": "Deep Research",
+            "fill": "D8EAD6"
+          },
+          {
+            "text": "Research",
+            "fill": "D8EAD6"
+          },
+          {
+            "text": "Researcher krever Premium; annen research begrenset",
+            "fill": "FFF1BF"
+          },
+          {
+            "text": "Researcher; interne og eksterne kilder",
+            "fill": "D8EAD6"
+          }
+        ],
+        [
+          {
+            "text": "Analyst – avansert analyseagent",
+            "fill": null
+          },
+          {
+            "text": "Dataanalyse",
+            "fill": "D8EAD6"
+          },
+          {
+            "text": "Analyse og kodekjøring",
+            "fill": "D8EAD6"
+          },
+          {
+            "text": "Analyst krever Premium; dataanalyse finnes",
+            "fill": "FFF1BF"
+          },
+          {
+            "text": "Analyst; Python og dataanalyse",
+            "fill": "D8EAD6"
+          }
+        ],
+        [
+          {
+            "text": "Code – agentbasert app- og kodeutvikling",
+            "fill": null
+          },
+          {
+            "text": "Codex; avtalegrenser",
+            "fill": "D8EAD6"
+          },
+          {
+            "text": "Claude Code; forbruk iht. avtale",
+            "fill": "D8EAD6"
+          },
+          {
+            "text": "Code krever Premium; tilsvarende kapasitet uavklart",
+            "fill": "E5E5E5"
+          },
+          {
+            "text": "Copilot Code; Credits, Frontier",
+            "fill": "D8EAD6"
+          }
+        ],
+        [
+          {
+            "text": "Lokal utvikling og skybaserte kodeøkter",
+            "fill": null
+          },
+          {
+            "text": "Codex",
+            "fill": "D8EAD6"
+          },
+          {
+            "text": "Claude Code",
+            "fill": "D8EAD6"
+          },
+          {
+            "text": "Code krever Premium; tilsvarende kapasitet uavklart",
+            "fill": "E5E5E5"
+          },
+          {
+            "text": "Code; lokal/sky, Credits",
+            "fill": "D8EAD6"
+          }
+        ],
+        [
+          {
+            "text": "Interaktiv forhåndsvisning av kode og apper",
+            "fill": null
+          },
+          {
+            "text": "Codex / appverktøy",
+            "fill": "D8EAD6"
+          },
+          {
+            "text": "Artifacts / Claude Code",
+            "fill": "D8EAD6"
+          },
+          {
+            "text": "Begrenset",
+            "fill": "D8EAD6"
+          },
+          {
+            "text": "Code; live preview",
+            "fill": "D8EAD6"
+          }
+        ],
+        [
+          {
+            "text": "Cowork – utføre sammensatte oppgaver",
+            "fill": null
+          },
+          {
+            "text": "ChatGPT Work",
+            "fill": "D8EAD6"
+          },
+          {
+            "text": "Claude Cowork",
+            "fill": "D8EAD6"
+          },
+          {
+            "text": "Cowork krever Premium; andre agentløp via Studio",
+            "fill": "FFF1BF"
+          },
+          {
+            "text": "Cowork; Credits, M365-kontekst",
+            "fill": "D8EAD6"
+          }
+        ],
+        [
+          {
+            "text": "Autopilot – vedvarende skyagent",
+            "fill": null
+          },
+          {
+            "text": "Automatisering; tilgang varierer",
+            "fill": "E5E5E5"
+          },
+          {
+            "text": "Arbeidsflyter; tilgang varierer",
+            "fill": "E5E5E5"
+          },
+          {
+            "text": "Autopilot krever Premium; tilsvarende kapasitet uavklart",
+            "fill": "E5E5E5"
+          },
+          {
+            "text": "Autopilot; Credits, Frontier",
+            "fill": "D8EAD6"
+          }
+        ],
+        [
+          {
+            "text": "Scheduled Prompts – planlagte ledetekster",
+            "fill": null
+          },
+          {
+            "text": "Tasks / automatisering",
+            "fill": "D8EAD6"
+          },
+          {
+            "text": "Planlegging i støttede verktøy",
+            "fill": "FFF1BF"
+          },
+          {
+            "text": "Avhenger av funksjon",
+            "fill": "E5E5E5"
+          },
+          {
+            "text": "Scheduled Prompts",
+            "fill": "D8EAD6"
+          }
+        ],
+        [
+          {
+            "text": "Pages – delbare arbeidsdokumenter",
+            "fill": null
+          },
+          {
+            "text": "Arbeidsområder / dokumenter",
+            "fill": "D8EAD6"
+          },
+          {
+            "text": "Artifacts",
+            "fill": "D8EAD6"
+          },
+          {
+            "text": "Copilot Pages",
+            "fill": "D8EAD6"
+          },
+          {
+            "text": "Copilot Pages",
+            "fill": "D8EAD6"
+          }
+        ],
+        [
+          {
+            "text": "Notebooks – avgrensede kunnskapsrom",
+            "fill": null
+          },
+          {
+            "text": "Projects",
+            "fill": "D8EAD6"
+          },
+          {
+            "text": "Projects",
+            "fill": "D8EAD6"
+          },
+          {
+            "text": "Notebooks krever Premium; Pages/agenter finnes",
+            "fill": "FFF1BF"
+          },
+          {
+            "text": "Copilot Notebooks",
+            "fill": "D8EAD6"
+          }
+        ],
+        [
+          {
+            "text": "Create – KI-basert innholdsproduksjon",
+            "fill": null
+          },
+          {
+            "text": "Dokumenter og bilder",
+            "fill": "D8EAD6"
+          },
+          {
+            "text": "Dokumenter / grafikk",
+            "fill": "D8EAD6"
+          },
+          {
+            "text": "Grunnleggende bildeproduksjon",
+            "fill": "D8EAD6"
+          },
+          {
+            "text": "Create; KI-funksjoner",
+            "fill": "D8EAD6"
+          }
+        ],
+        [
+          {
+            "text": "Word-, Excel- og PowerPoint-agenter i chat",
+            "fill": null
+          },
+          {
+            "text": "Dokument- og filverktøy",
+            "fill": "D8EAD6"
+          },
+          {
+            "text": "Filverktøy / Skills",
+            "fill": "D8EAD6"
+          },
+          {
+            "text": "Tilgang etter agent og policy",
+            "fill": "D8EAD6"
+          },
+          {
+            "text": "Spesialiserte Office-agenter",
+            "fill": "D8EAD6"
+          }
+        ],
+        [
+          {
+            "text": "Prompt Gallery og gjenbrukbare Skills",
+            "fill": null
+          },
+          {
+            "text": "Instrukser / GPTs",
+            "fill": "D8EAD6"
+          },
+          {
+            "text": "Skills / Projects",
+            "fill": "D8EAD6"
+          },
+          {
+            "text": "Galleri / agentinstrukser",
+            "fill": "D8EAD6"
+          },
+          {
+            "text": "Prompt Gallery, Skills; policy",
+            "fill": "D8EAD6"
+          }
+        ],
+        [
+          {
+            "text": "Agent Store / Plugins – distribusjon",
+            "fill": null
+          },
+          {
+            "text": "Apps / GPTs",
+            "fill": "D8EAD6"
+          },
+          {
+            "text": "Connectors / Skills",
+            "fill": "D8EAD6"
+          },
+          {
+            "text": "Tilgjengelige agenter",
+            "fill": "D8EAD6"
+          },
+          {
+            "text": "Agenter, Skills og konnektorer",
+            "fill": "D8EAD6"
+          }
+        ],
+        [
+          {
+            "text": "Managed Runtime – publisere og kjøre apper",
+            "fill": null
+          },
+          {
+            "text": "Separat apphosting",
+            "fill": "FAD9BB"
+          },
+          {
+            "text": "Separat apphosting",
+            "fill": "FAD9BB"
+          },
+          {
+            "text": "Kjøring krever egen rettighet",
+            "fill": "FAD9BB"
+          },
+          {
+            "text": "Code/Cowork/Studio; drift særskilt",
+            "fill": "D8EAD6"
+          }
+        ]
+      ]
+    },
+    {
+      "title": "Microsoft 365 – arbeidsflater",
+      "rows": [
+        [
+          {
+            "text": "Funksjonalitet",
+            "fill": "EFEFEF"
+          },
+          {
+            "text": "ChatGPT Enterprise",
+            "fill": "EFEFEF"
+          },
+          {
+            "text": "Claude Enterprise",
+            "fill": "EFEFEF"
+          },
+          {
+            "text": "Copilot Basic",
+            "fill": "EFEFEF"
+          },
+          {
+            "text": "Copilot Premium",
+            "fill": "EFEFEF"
+          }
+        ],
+        [
+          {
+            "text": "Word – utkast, omskriving og redigering",
+            "fill": null
+          },
+          {
+            "text": "Tillegg / dokumentverktøy",
+            "fill": "D8EAD6"
+          },
+          {
+            "text": "Claude i Word; utrulling",
+            "fill": "D8EAD6"
+          },
+          {
+            "text": "M365 Basic: grunnleggende chat",
+            "fill": "FFF1BF"
+          },
+          {
+            "text": "Full opplevelse; redigering og arbeidsdata",
+            "fill": "D8EAD6"
+          }
+        ],
+        [
+          {
+            "text": "Excel – formler, tabeller, analyse og Python",
+            "fill": null
+          },
+          {
+            "text": "Filanalyse / Excel-tillegg",
+            "fill": "D8EAD6"
+          },
+          {
+            "text": "Claude i Excel",
+            "fill": "D8EAD6"
+          },
+          {
+            "text": "M365 Basic: grunnleggende chat",
+            "fill": "FFF1BF"
+          },
+          {
+            "text": "Integrert analyse, formler og redigering",
+            "fill": "D8EAD6"
+          }
+        ],
+        [
+          {
+            "text": "PowerPoint – presentasjoner og redigering",
+            "fill": null
+          },
+          {
+            "text": "Filgenerering / tillegg",
+            "fill": "D8EAD6"
+          },
+          {
+            "text": "Claude i PowerPoint",
+            "fill": "D8EAD6"
+          },
+          {
+            "text": "M365 Basic: grunnleggende chat",
+            "fill": "FFF1BF"
+          },
+          {
+            "text": "Integrert oppretting og redigering",
+            "fill": "D8EAD6"
+          }
+        ],
+        [
+          {
+            "text": "OneNote – notater og oppsummering",
+            "fill": null
+          },
+          {
+            "text": "Via dokumenter / integrasjon",
+            "fill": "D8EAD6"
+          },
+          {
+            "text": "Via dokumenter / integrasjon",
+            "fill": "D8EAD6"
+          },
+          {
+            "text": "M365 Basic: grunnleggende chat",
+            "fill": "FFF1BF"
+          },
+          {
+            "text": "Integrert KI og arbeidsdata",
+            "fill": "D8EAD6"
+          }
+        ],
+        [
+          {
+            "text": "Outlook – e-post, tråder, kalender og møteplanlegging",
+            "fill": null
+          },
+          {
+            "text": "Outlook-konnektorer",
+            "fill": "D8EAD6"
+          },
+          {
+            "text": "Microsoft 365-konnektor / tillegg",
+            "fill": "D8EAD6"
+          },
+          {
+            "text": "Begrenset åpen kontekst",
+            "fill": "D8EAD6"
+          },
+          {
+            "text": "Integrert e-post og kalenderkontekst",
+            "fill": "D8EAD6"
+          }
+        ],
+        [
+          {
+            "text": "Teams – chat, kanaler, møter og oppgaver",
+            "fill": null
+          },
+          {
+            "text": "Konnektoravhengig",
+            "fill": "D8EAD6"
+          },
+          {
+            "text": "Konnektoravhengig",
+            "fill": "D8EAD6"
+          },
+          {
+            "text": "Begrenset åpen kontekst",
+            "fill": "D8EAD6"
+          },
+          {
+            "text": "Integrert møte- og samtalekontekst",
+            "fill": "D8EAD6"
+          }
+        ],
+        [
+          {
+            "text": "Facilitator – møtestøtte og oppfølging",
+            "fill": null
+          },
+          {
+            "text": "Via møtedata / integrasjoner",
+            "fill": "FAD9BB"
+          },
+          {
+            "text": "Via møtedata / integrasjoner",
+            "fill": "FAD9BB"
+          },
+          {
+            "text": "Facilitator krever Premium; øvrig møtestøtte begrenset",
+            "fill": "FFF1BF"
+          },
+          {
+            "text": "Teams; kapasitet og policy",
+            "fill": "D8EAD6"
+          }
+        ],
+        [
+          {
+            "text": "Interpreter – taleoversettelse i møter",
+            "fill": null
+          },
+          {
+            "text": "Stemmetjeneste, ikke Teams-integrert",
+            "fill": "FAD9BB"
+          },
+          {
+            "text": "Separat stemme-/oversettelsesstøtte",
+            "fill": "FAD9BB"
+          },
+          {
+            "text": "Interpreter krever Premium; tilsvarende kapasitet uavklart",
+            "fill": "E5E5E5"
+          },
+          {
+            "text": "Teams; språk, region, vilkår",
+            "fill": "D8EAD6"
+          }
+        ],
+        [
+          {
+            "text": "Planner Agent – planlegging og oppgaver",
+            "fill": null
+          },
+          {
+            "text": "Via integrasjoner",
+            "fill": "D8EAD6"
+          },
+          {
+            "text": "Via integrasjoner",
+            "fill": "D8EAD6"
+          },
+          {
+            "text": "Planner, men begrenset KI",
+            "fill": "D8EAD6"
+          },
+          {
+            "text": "Gruppeplaner; funksjonsvilkår",
+            "fill": "D8EAD6"
+          }
+        ],
+        [
+          {
+            "text": "Loop – samarbeidskomponenter",
+            "fill": null
+          },
+          {
+            "text": "Separat samarbeid / integrasjon",
+            "fill": "D8EAD6"
+          },
+          {
+            "text": "Separat samarbeid / integrasjon",
+            "fill": "D8EAD6"
+          },
+          {
+            "text": "Via M365 og Pages",
+            "fill": "D8EAD6"
+          },
+          {
+            "text": "Integrasjon med Pages og Teams",
+            "fill": "D8EAD6"
+          }
+        ],
+        [
+          {
+            "text": "Forms – generere skjema og spørsmål",
+            "fill": null
+          },
+          {
+            "text": "Via innhold / integrasjon",
+            "fill": "D8EAD6"
+          },
+          {
+            "text": "Via innhold / integrasjon",
+            "fill": "D8EAD6"
+          },
+          {
+            "text": "Basic-variant og tilgang",
+            "fill": "FFF1BF"
+          },
+          {
+            "text": "Copilot i Forms",
+            "fill": "D8EAD6"
+          }
+        ],
+        [
+          {
+            "text": "SharePoint – innebygd KI og nettstedsagenter",
+            "fill": null
+          },
+          {
+            "text": "SharePoint-konnektor",
+            "fill": "D8EAD6"
+          },
+          {
+            "text": "SharePoint-konnektor",
+            "fill": "D8EAD6"
+          },
+          {
+            "text": "SharePoint-agent / Credits",
+            "fill": "D8EAD6"
+          },
+          {
+            "text": "Daglig KI og agenter; avansert bruk kan koste",
+            "fill": "D8EAD6"
+          }
+        ],
+        [
+          {
+            "text": "OneDrive – filer og arbeidskontekst",
+            "fill": null
+          },
+          {
+            "text": "Konnektor / valgt fil",
+            "fill": "D8EAD6"
+          },
+          {
+            "text": "Microsoft 365-konnektor",
+            "fill": "D8EAD6"
+          },
+          {
+            "text": "Valgt innhold",
+            "fill": "D8EAD6"
+          },
+          {
+            "text": "Integrert filsøk og arbeidskontekst",
+            "fill": "D8EAD6"
+          }
+        ],
+        [
+          {
+            "text": "Edge – nettsider og åpne dokumenter",
+            "fill": null
+          },
+          {
+            "text": "Nettleser / egne verktøy",
+            "fill": "D8EAD6"
+          },
+          {
+            "text": "Nettleser / egne verktøy",
+            "fill": "D8EAD6"
+          },
+          {
+            "text": "Copilot Chat i Edge",
+            "fill": "D8EAD6"
+          },
+          {
+            "text": "Copilot Chat i Edge",
+            "fill": "D8EAD6"
+          }
+        ]
+      ]
+    },
+    {
+      "title": "Copilot Studio og agentutvikling",
+      "rows": [
+        [
+          {
+            "text": "Funksjonalitet",
+            "fill": "EFEFEF"
+          },
+          {
+            "text": "ChatGPT Enterprise",
+            "fill": "EFEFEF"
+          },
+          {
+            "text": "Claude Enterprise",
+            "fill": "EFEFEF"
+          },
+          {
+            "text": "Copilot Basic",
+            "fill": "EFEFEF"
+          },
+          {
+            "text": "Copilot Premium",
+            "fill": "EFEFEF"
+          }
+        ],
+        [
+          {
+            "text": "Agent Builder – enkle deklarative agenter",
+            "fill": null
+          },
+          {
+            "text": "Custom GPTs",
+            "fill": "D8EAD6"
+          },
+          {
+            "text": "Projects / Skills",
+            "fill": "D8EAD6"
+          },
+          {
+            "text": "Instrukser og offentlig nett",
+            "fill": "D8EAD6"
+          },
+          {
+            "text": "Også arbeidsdata og flere verktøy",
+            "fill": "D8EAD6"
+          }
+        ],
+        [
+          {
+            "text": "Copilot Studio – fullverdig low-code-miljø",
+            "fill": null
+          },
+          {
+            "text": "Andre utviklingsverktøy",
+            "fill": "D8EAD6"
+          },
+          {
+            "text": "Andre utviklingsverktøy",
+            "fill": "D8EAD6"
+          },
+          {
+            "text": "Separat Studio-tilgang / kapasitet",
+            "fill": "FAD9BB"
+          },
+          {
+            "text": "Bygge agenter; rettigheter avhenger av type",
+            "fill": "D8EAD6"
+          }
+        ],
+        [
+          {
+            "text": "Standard harness – agentdialog i M365 (Microsoft-spesifikk)",
+            "fill": null
+          },
+          {
+            "text": "Ikke Microsoft-harness",
+            "fill": "F2CDCD"
+          },
+          {
+            "text": "Ikke Microsoft-harness",
+            "fill": "F2CDCD"
+          },
+          {
+            "text": "Arbeidsdata / betalt agentbruk",
+            "fill": "D8EAD6"
+          },
+          {
+            "text": "Inkludert for lisensiert bruker i M365",
+            "fill": "D8EAD6"
+          }
+        ],
+        [
+          {
+            "text": "Microsoft Copilot harness i Studio",
+            "fill": null
+          },
+          {
+            "text": "Separat utvikling / API",
+            "fill": "FAD9BB"
+          },
+          {
+            "text": "Separat utvikling / API",
+            "fill": "FAD9BB"
+          },
+          {
+            "text": "Studio-kapasitet og tilgang",
+            "fill": "D8EAD6"
+          },
+          {
+            "text": "Bygging, testing og kjøring belastes",
+            "fill": "D8EAD6"
+          }
+        ],
+        [
+          {
+            "text": "Studio: agent flows, workflows og prompts",
+            "fill": null
+          },
+          {
+            "text": "Via verktøy / API",
+            "fill": "D8EAD6"
+          },
+          {
+            "text": "Via verktøy / API",
+            "fill": "D8EAD6"
+          },
+          {
+            "text": "Avanserte agenter / Credits",
+            "fill": "D8EAD6"
+          },
+          {
+            "text": "Ved kvalifisert interaktiv standardagentbruk",
+            "fill": "D8EAD6"
+          }
+        ],
+        [
+          {
+            "text": "Studio: autonome og hendelsesutløste kjøringer",
+            "fill": null
+          },
+          {
+            "text": "Ekstern orkestrering / forbruk",
+            "fill": "FAD9BB"
+          },
+          {
+            "text": "Ekstern orkestrering / forbruk",
+            "fill": "FAD9BB"
+          },
+          {
+            "text": "Credits",
+            "fill": "D8EAD6"
+          },
+          {
+            "text": "Credits; også for Premium",
+            "fill": "D8EAD6"
+          }
+        ],
+        [
+          {
+            "text": "Studio: Computer Use / GUI-automatisering",
+            "fill": null
+          },
+          {
+            "text": "Computer Use / avtale",
+            "fill": "D8EAD6"
+          },
+          {
+            "text": "Cowork / computer use",
+            "fill": "D8EAD6"
+          },
+          {
+            "text": "Studio; Credits",
+            "fill": "D8EAD6"
+          },
+          {
+            "text": "Studio; Credits for all bruk",
+            "fill": "D8EAD6"
+          }
+        ],
+        [
+          {
+            "text": "Studio: Work IQ i egen agent",
+            "fill": null
+          },
+          {
+            "text": "Ingen innebygd Work IQ",
+            "fill": "F2CDCD"
+          },
+          {
+            "text": "Ingen innebygd Work IQ",
+            "fill": "F2CDCD"
+          },
+          {
+            "text": "Studio / betalt tilgang",
+            "fill": "D8EAD6"
+          },
+          {
+            "text": "Copilot harness / Credits",
+            "fill": "D8EAD6"
+          }
+        ],
+        [
+          {
+            "text": "Studio: verktøy, MCP, REST og handlinger",
+            "fill": null
+          },
+          {
+            "text": "Apper / MCP",
+            "fill": "D8EAD6"
+          },
+          {
+            "text": "Konnektorer / MCP",
+            "fill": "D8EAD6"
+          },
+          {
+            "text": "Via Studio-agent",
+            "fill": "D8EAD6"
+          },
+          {
+            "text": "Standardagent; annen bruk kan koste",
+            "fill": "D8EAD6"
+          }
+        ],
+        [
+          {
+            "text": "Distribusjon til Teams, SharePoint og Copilot",
+            "fill": null
+          },
+          {
+            "text": "Via integrasjon",
+            "fill": "D8EAD6"
+          },
+          {
+            "text": "Via integrasjon",
+            "fill": "D8EAD6"
+          },
+          {
+            "text": "Agent og relevant forbruk",
+            "fill": "D8EAD6"
+          },
+          {
+            "text": "Standardagent i M365-kanaler",
+            "fill": "D8EAD6"
+          }
+        ],
+        [
+          {
+            "text": "Distribusjon utenfor M365 (nettsted mv.)",
+            "fill": null
+          },
+          {
+            "text": "Separat app / API",
+            "fill": "FAD9BB"
+          },
+          {
+            "text": "Separat app / API",
+            "fill": "FAD9BB"
+          },
+          {
+            "text": "Studio / kanalkostnad",
+            "fill": "D8EAD6"
+          },
+          {
+            "text": "Studio / kanalkostnad",
+            "fill": "D8EAD6"
+          }
+        ],
+        [
+          {
+            "text": "Microsoft 365 Agents Toolkit / SDK",
+            "fill": null
+          },
+          {
+            "text": "Ekstern utvikling",
+            "fill": "FAD9BB"
+          },
+          {
+            "text": "Ekstern utvikling",
+            "fill": "FAD9BB"
+          },
+          {
+            "text": "Verktøy tilgjengelig; bruksvilkår",
+            "fill": "D8EAD6"
+          },
+          {
+            "text": "Utvidelser og deklarative agenter; vilkår",
+            "fill": "D8EAD6"
+          }
+        ],
+        [
+          {
+            "text": "Microsoft Graph / Copilot API-er",
+            "fill": null
+          },
+          {
+            "text": "Integrasjon / API",
+            "fill": "FAD9BB"
+          },
+          {
+            "text": "Integrasjon / API",
+            "fill": "FAD9BB"
+          },
+          {
+            "text": "Graph API iht. M365; Copilot API særskilt",
+            "fill": "FFF1BF"
+          },
+          {
+            "text": "Copilot API-rettigheter varierer",
+            "fill": "E5E5E5"
+          }
+        ],
+        [
+          {
+            "text": "App Builder / Managed Runtime SDK og CLI",
+            "fill": null
+          },
+          {
+            "text": "Ekstern apputvikling",
+            "fill": "FAD9BB"
+          },
+          {
+            "text": "Ekstern apputvikling",
+            "fill": "FAD9BB"
+          },
+          {
+            "text": "Separat Studio / apprettighet",
+            "fill": "FAD9BB"
+          },
+          {
+            "text": "Appbygging og kjøremiljø særskilt",
+            "fill": "D8EAD6"
+          }
+        ]
+      ]
+    },
+    {
+      "title": "Microsoft-arkitektur og integrasjon",
+      "rows": [
+        [
+          {
+            "text": "Funksjonalitet",
+            "fill": "EFEFEF"
+          },
+          {
+            "text": "ChatGPT Enterprise",
+            "fill": "EFEFEF"
+          },
+          {
+            "text": "Claude Enterprise",
+            "fill": "EFEFEF"
+          },
+          {
+            "text": "Copilot Basic",
+            "fill": "EFEFEF"
+          },
+          {
+            "text": "Copilot Premium",
+            "fill": "EFEFEF"
+          }
+        ],
+        [
+          {
+            "text": "Microsoft Graph – identitet, relasjoner og arbeidsdata",
+            "fill": null
+          },
+          {
+            "text": "Via konnektorer/API",
+            "fill": "D8EAD6"
+          },
+          {
+            "text": "Via konnektorer/API",
+            "fill": "D8EAD6"
+          },
+          {
+            "text": "Graph API; ikke automatisk grounding",
+            "fill": "D8EAD6"
+          },
+          {
+            "text": "Integrert, brukerens tilgangskontekst",
+            "fill": "D8EAD6"
+          }
+        ],
+        [
+          {
+            "text": "Work IQ – felles kontekst og verktøylag",
+            "fill": null
+          },
+          {
+            "text": "Ikke innebygd",
+            "fill": "F2CDCD"
+          },
+          {
+            "text": "Ikke innebygd",
+            "fill": "F2CDCD"
+          },
+          {
+            "text": "Ikke automatisk i chat",
+            "fill": "F2CDCD"
+          },
+          {
+            "text": "Inkludert i Premium-opplevelsen",
+            "fill": "D8EAD6"
+          }
+        ],
+        [
+          {
+            "text": "Work IQ API – egenutviklede apper",
+            "fill": null
+          },
+          {
+            "text": "Separat Microsoft-tjeneste",
+            "fill": "FAD9BB"
+          },
+          {
+            "text": "Separat Microsoft-tjeneste",
+            "fill": "FAD9BB"
+          },
+          {
+            "text": "Separat forbruksbetaling",
+            "fill": "FAD9BB"
+          },
+          {
+            "text": "Separat forbruksbetaling",
+            "fill": "FAD9BB"
+          }
+        ],
+        [
+          {
+            "text": "Semantisk indeks og Copilot Search",
+            "fill": null
+          },
+          {
+            "text": "Company Knowledge / indeks",
+            "fill": "D8EAD6"
+          },
+          {
+            "text": "Enterprise Search",
+            "fill": "D8EAD6"
+          },
+          {
+            "text": "Ordinært søk / agent",
+            "fill": "D8EAD6"
+          },
+          {
+            "text": "Semantisk søk på tvers av M365",
+            "fill": "D8EAD6"
+          }
+        ],
+        [
+          {
+            "text": "Synced Copilot Connectors / Graph connectors",
+            "fill": null
+          },
+          {
+            "text": "Egen synkronisering",
+            "fill": "D8EAD6"
+          },
+          {
+            "text": "Egen konnektor",
+            "fill": "D8EAD6"
+          },
+          {
+            "text": "Søk / agent; grounding begrenset",
+            "fill": "D8EAD6"
+          },
+          {
+            "text": "Indeksert ekstern kunnskap; kvoter",
+            "fill": "D8EAD6"
+          }
+        ],
+        [
+          {
+            "text": "Federated Copilot Connectors (MCP)",
+            "fill": null
+          },
+          {
+            "text": "Egne MCP-apper",
+            "fill": "D8EAD6"
+          },
+          {
+            "text": "Egne MCP-konnektorer",
+            "fill": "D8EAD6"
+          },
+          {
+            "text": "Ikke federerte konnektorer",
+            "fill": "F2CDCD"
+          },
+          {
+            "text": "Sanntidsdata, sentral admin",
+            "fill": "D8EAD6"
+          }
+        ],
+        [
+          {
+            "text": "Entra ID – tenant, SSO, grupper og samtykke",
+            "fill": null
+          },
+          {
+            "text": "Integrasjon via SSO/SCIM",
+            "fill": "D8EAD6"
+          },
+          {
+            "text": "Integrasjon via SSO/SCIM",
+            "fill": "D8EAD6"
+          },
+          {
+            "text": "Innebygd Entra ID",
+            "fill": "D8EAD6"
+          },
+          {
+            "text": "Innebygd Entra ID",
+            "fill": "D8EAD6"
+          }
+        ],
+        [
+          {
+            "text": "Purview – DLP, audit, eDiscovery, klassifisering",
+            "fill": null
+          },
+          {
+            "text": "Integrasjoner; lisensvilkår",
+            "fill": "D8EAD6"
+          },
+          {
+            "text": "Integrasjoner; lisensvilkår",
+            "fill": "D8EAD6"
+          },
+          {
+            "text": "Innebygd rammeverk; M365-lisens",
+            "fill": "FFF1BF"
+          },
+          {
+            "text": "Innebygd rammeverk; M365-lisens",
+            "fill": "FFF1BF"
+          }
+        ],
+        [
+          {
+            "text": "SharePoint Advanced Management (SAM)",
+            "fill": null
+          },
+          {
+            "text": "Ingen egen SAM-rettighet",
+            "fill": "F2CDCD"
+          },
+          {
+            "text": "Ingen egen SAM-rettighet",
+            "fill": "F2CDCD"
+          },
+          {
+            "text": "Separat / tenantrettighet",
+            "fill": "FAD9BB"
+          },
+          {
+            "text": "SAM-funksjoner for Copilot-innføring",
+            "fill": "D8EAD6"
+          }
+        ],
+        [
+          {
+            "text": "Restricted Content Discovery / oversharing",
+            "fill": null
+          },
+          {
+            "text": "Avhenger av kilde og policy",
+            "fill": "D8EAD6"
+          },
+          {
+            "text": "Avhenger av kilde og policy",
+            "fill": "D8EAD6"
+          },
+          {
+            "text": "Via M365 / SAM",
+            "fill": "FFF1BF"
+          },
+          {
+            "text": "Via SAM og SharePoint-styring",
+            "fill": "D8EAD6"
+          }
+        ],
+        [
+          {
+            "text": "Viva Insights / Copilot Dashboard / Analytics",
+            "fill": null
+          },
+          {
+            "text": "Egen statistikk",
+            "fill": "D8EAD6"
+          },
+          {
+            "text": "Egen statistikk",
+            "fill": "D8EAD6"
+          },
+          {
+            "text": "Grunnleggende bruksrapporter",
+            "fill": "D8EAD6"
+          },
+          {
+            "text": "Utvidet Copilot-analyse; vilkår",
+            "fill": "D8EAD6"
+          }
+        ],
+        [
+          {
+            "text": "Power Platform – Power Apps, Automate, Dataverse",
+            "fill": null
+          },
+          {
+            "text": "Via API/integrasjoner",
+            "fill": "FAD9BB"
+          },
+          {
+            "text": "Via API/integrasjoner",
+            "fill": "FAD9BB"
+          },
+          {
+            "text": "M365-rettigheter / separat lisens",
+            "fill": "FAD9BB"
+          },
+          {
+            "text": "Sterk Studio-integrasjon; øvrige lisenser",
+            "fill": "FAD9BB"
+          }
+        ],
+        [
+          {
+            "text": "Agent 365 – styring av agenter i virksomheten",
+            "fill": null
+          },
+          {
+            "text": "Separat Microsoft-tjeneste",
+            "fill": "FAD9BB"
+          },
+          {
+            "text": "Separat Microsoft-tjeneste",
+            "fill": "FAD9BB"
+          },
+          {
+            "text": "Separat / E7",
+            "fill": "FAD9BB"
+          },
+          {
+            "text": "Separat / E7; ikke Premium alene",
+            "fill": "FAD9BB"
+          }
+        ],
+        [
+          {
+            "text": "Azure, Foundry, Fabric, Power BI og Dynamics 365",
+            "fill": null
+          },
+          {
+            "text": "Integrasjon / separat tjeneste",
+            "fill": "FAD9BB"
+          },
+          {
+            "text": "Integrasjon / separat tjeneste",
+            "fill": "FAD9BB"
+          },
+          {
+            "text": "Separat Microsoft-tjeneste",
+            "fill": "FAD9BB"
+          },
+          {
+            "text": "Tett økosystem; separate rettigheter",
+            "fill": "FAD9BB"
+          }
+        ],
+        [
+          {
+            "text": "GitHub Copilot – IDE, CLI og utviklerarbeid",
+            "fill": null
+          },
+          {
+            "text": "Separat GitHub-produkt",
+            "fill": "FAD9BB"
+          },
+          {
+            "text": "Separat GitHub-produkt",
+            "fill": "FAD9BB"
+          },
+          {
+            "text": "Separat GitHub-produkt",
+            "fill": "FAD9BB"
+          },
+          {
+            "text": "Separat GitHub-produkt; ikke Code",
+            "fill": "FAD9BB"
+          }
+        ]
+      ]
+    },
+    {
+      "title": "Power Platform, Azure og separate produkter",
+      "rows": [
+        [
+          {
+            "text": "Funksjonalitet",
+            "fill": "EFEFEF"
+          },
+          {
+            "text": "ChatGPT Enterprise",
+            "fill": "EFEFEF"
+          },
+          {
+            "text": "Claude Enterprise",
+            "fill": "EFEFEF"
+          },
+          {
+            "text": "Copilot Basic",
+            "fill": "EFEFEF"
+          },
+          {
+            "text": "Copilot Premium",
+            "fill": "EFEFEF"
+          }
+        ],
+        [
+          {
+            "text": "Power Automate – prosessflyt og godkjenning",
+            "fill": null
+          },
+          {
+            "text": "Via API / konnektorer",
+            "fill": "FAD9BB"
+          },
+          {
+            "text": "Via API / MCP",
+            "fill": "FAD9BB"
+          },
+          {
+            "text": "M365-rettigheter / separat kapasitet",
+            "fill": "FAD9BB"
+          },
+          {
+            "text": "Agent flows, godkjenning og arbeidsflyt; øvrige vilkår",
+            "fill": "D8EAD6"
+          }
+        ],
+        [
+          {
+            "text": "Power Apps – interne low-code-applikasjoner",
+            "fill": null
+          },
+          {
+            "text": "Integrasjon via API",
+            "fill": "FAD9BB"
+          },
+          {
+            "text": "Integrasjon via API",
+            "fill": "FAD9BB"
+          },
+          {
+            "text": "Separat Power Apps-rettighet",
+            "fill": "FAD9BB"
+          },
+          {
+            "text": "Studio / appintegrasjon; separat rettighet",
+            "fill": "FAD9BB"
+          }
+        ],
+        [
+          {
+            "text": "Dataverse – data, sikkerhetsroller og løsningstransport",
+            "fill": null
+          },
+          {
+            "text": "Via API",
+            "fill": "FAD9BB"
+          },
+          {
+            "text": "Via API",
+            "fill": "FAD9BB"
+          },
+          {
+            "text": "Power Platform-miljø og kapasitet",
+            "fill": "FAD9BB"
+          },
+          {
+            "text": "Studio-miljø, løsninger og datakapasitet",
+            "fill": "D8EAD6"
+          }
+        ],
+        [
+          {
+            "text": "Power Platform admin center – miljøer, DLP og ALM",
+            "fill": null
+          },
+          {
+            "text": "Separat styring",
+            "fill": "FAD9BB"
+          },
+          {
+            "text": "Separat styring",
+            "fill": "FAD9BB"
+          },
+          {
+            "text": "Ved bruk av Power Platform",
+            "fill": "D8EAD6"
+          },
+          {
+            "text": "Studio integrert; øvrige rettigheter varierer",
+            "fill": "D8EAD6"
+          }
+        ],
+        [
+          {
+            "text": "Microsoft Foundry – modeller, agenter og evaluering",
+            "fill": null
+          },
+          {
+            "text": "Separat Azure-tjeneste",
+            "fill": "FAD9BB"
+          },
+          {
+            "text": "Separat Azure-tjeneste",
+            "fill": "FAD9BB"
+          },
+          {
+            "text": "Separat Azure-tjeneste",
+            "fill": "FAD9BB"
+          },
+          {
+            "text": "Kan bygge egne agenter og modellendepunkter",
+            "fill": "FAD9BB"
+          }
+        ],
+        [
+          {
+            "text": "Azure AI Search – egen søkeindeks og RAG",
+            "fill": null
+          },
+          {
+            "text": "Separat Azure-tjeneste",
+            "fill": "FAD9BB"
+          },
+          {
+            "text": "Separat Azure-tjeneste",
+            "fill": "FAD9BB"
+          },
+          {
+            "text": "Separat Azure-tjeneste",
+            "fill": "FAD9BB"
+          },
+          {
+            "text": "Kan brukes i egne agenter / apper",
+            "fill": "FAD9BB"
+          }
+        ],
+        [
+          {
+            "text": "Azure Container Apps / Functions / API Management",
+            "fill": null
+          },
+          {
+            "text": "Ekstern hosting og API",
+            "fill": "FAD9BB"
+          },
+          {
+            "text": "Ekstern hosting og API",
+            "fill": "FAD9BB"
+          },
+          {
+            "text": "Separat Azure-abonnement",
+            "fill": "FAD9BB"
+          },
+          {
+            "text": "Hosting av felles MCP og API-tjenester",
+            "fill": "FAD9BB"
+          }
+        ],
+        [
+          {
+            "text": "Azure Monitor / Application Insights / Key Vault",
+            "fill": null
+          },
+          {
+            "text": "Ekstern drift og sikkerhet",
+            "fill": "FAD9BB"
+          },
+          {
+            "text": "Ekstern drift og sikkerhet",
+            "fill": "FAD9BB"
+          },
+          {
+            "text": "Azure-tjenester",
+            "fill": "FAD9BB"
+          },
+          {
+            "text": "Gjenbruk i egenutviklet agent- og appdrift",
+            "fill": "FAD9BB"
+          }
+        ],
+        [
+          {
+            "text": "Microsoft Fabric / Power BI – virksomhetsanalyse",
+            "fill": null
+          },
+          {
+            "text": "Via datakonnektorer/API",
+            "fill": "FAD9BB"
+          },
+          {
+            "text": "Via datakonnektorer/API",
+            "fill": "FAD9BB"
+          },
+          {
+            "text": "Separat Fabric / Power BI",
+            "fill": "FAD9BB"
+          },
+          {
+            "text": "Integrasjon; KI og kapasitet særskilt",
+            "fill": "FAD9BB"
+          }
+        ],
+        [
+          {
+            "text": "Dynamics 365 – saks-/kundeprosesser og CRM",
+            "fill": null
+          },
+          {
+            "text": "Via konnektor / API",
+            "fill": "FAD9BB"
+          },
+          {
+            "text": "Via konnektor / API",
+            "fill": "FAD9BB"
+          },
+          {
+            "text": "Separat Dynamics-lisens",
+            "fill": "FAD9BB"
+          },
+          {
+            "text": "Integrasjon; produktspesifikke agenter særskilt",
+            "fill": "FAD9BB"
+          }
+        ],
+        [
+          {
+            "text": "Entra Suite, Defender, Sentinel og Intune",
+            "fill": null
+          },
+          {
+            "text": "Integrasjoner og separate produkter",
+            "fill": "FAD9BB"
+          },
+          {
+            "text": "Integrasjoner og separate produkter",
+            "fill": "FAD9BB"
+          },
+          {
+            "text": "Avhenger av grunnlisens / tillegg",
+            "fill": "E5E5E5"
+          },
+          {
+            "text": "Samspill med M365; ikke full pakke i Premium",
+            "fill": "FFF1BF"
+          }
+        ],
+        [
+          {
+            "text": "Microsoft 365 Resources for Agents",
+            "fill": null
+          },
+          {
+            "text": "Via ekstern integrasjon",
+            "fill": "FAD9BB"
+          },
+          {
+            "text": "Via ekstern integrasjon",
+            "fill": "FAD9BB"
+          },
+          {
+            "text": "Tenantkrav og forbruksbetaling",
+            "fill": "FAD9BB"
+          },
+          {
+            "text": "Agentens egne M365-ressurser; særskilte vilkår",
+            "fill": "FAD9BB"
+          }
+        ]
+      ]
+    },
+    {
+      "title": "Informasjonssikkerhet og styring",
+      "rows": [
+        [
+          {
+            "text": "Funksjonalitet",
+            "fill": "EFEFEF"
+          },
+          {
+            "text": "ChatGPT Enterprise",
+            "fill": "EFEFEF"
+          },
+          {
+            "text": "Claude Enterprise",
+            "fill": "EFEFEF"
+          },
+          {
+            "text": "Copilot Basic",
+            "fill": "EFEFEF"
+          },
+          {
+            "text": "Copilot Premium",
+            "fill": "EFEFEF"
+          }
+        ],
+        [
+          {
+            "text": "Virksomhetsvilkår for databehandling",
+            "fill": null
+          },
+          {
+            "text": "Ja",
+            "fill": "D8EAD6"
+          },
+          {
+            "text": "Ja",
+            "fill": "D8EAD6"
+          },
+          {
+            "text": "Ja",
+            "fill": "D8EAD6"
+          },
+          {
+            "text": "Ja",
+            "fill": "D8EAD6"
+          }
+        ],
+        [
+          {
+            "text": "Ingen modelltrening på virksomhetsdata som standard",
+            "fill": null
+          },
+          {
+            "text": "Ja",
+            "fill": "D8EAD6"
+          },
+          {
+            "text": "Ja",
+            "fill": "D8EAD6"
+          },
+          {
+            "text": "Ja",
+            "fill": "D8EAD6"
+          },
+          {
+            "text": "Ja",
+            "fill": "D8EAD6"
+          }
+        ],
+        [
+          {
+            "text": "Kryptering ved lagring og overføring",
+            "fill": null
+          },
+          {
+            "text": "Ja",
+            "fill": "D8EAD6"
+          },
+          {
+            "text": "Ja",
+            "fill": "D8EAD6"
+          },
+          {
+            "text": "Ja",
+            "fill": "D8EAD6"
+          },
+          {
+            "text": "Ja",
+            "fill": "D8EAD6"
+          }
+        ],
+        [
+          {
+            "text": "Kundestyrte nøkler og lagringstid",
+            "fill": null
+          },
+          {
+            "text": "Avtale og funksjon",
+            "fill": "E5E5E5"
+          },
+          {
+            "text": "Avtale og funksjon",
+            "fill": "E5E5E5"
+          },
+          {
+            "text": "M365/Purview-vilkår",
+            "fill": "E5E5E5"
+          },
+          {
+            "text": "M365/Purview-vilkår",
+            "fill": "E5E5E5"
+          }
+        ],
+        [
+          {
+            "text": "Europeisk datalagring",
+            "fill": null
+          },
+          {
+            "text": "Støttet, med avgrensninger",
+            "fill": "D8EAD6"
+          },
+          {
+            "text": "Må avklares i avtale",
+            "fill": "E5E5E5"
+          },
+          {
+            "text": "EU Data Boundary-vilkår",
+            "fill": "D8EAD6"
+          },
+          {
+            "text": "EU Data Boundary-vilkår",
+            "fill": "D8EAD6"
+          }
+        ],
+        [
+          {
+            "text": "Europeisk modellinferens",
+            "fill": null
+          },
+          {
+            "text": "Støttede funksjoner",
+            "fill": "D8EAD6"
+          },
+          {
+            "text": "Må avklares særskilt",
+            "fill": "E5E5E5"
+          },
+          {
+            "text": "EUDB-vilkår og unntak",
+            "fill": "D8EAD6"
+          },
+          {
+            "text": "EUDB-vilkår og unntak",
+            "fill": "D8EAD6"
+          }
+        ],
+        [
+          {
+            "text": "Utelukkende norsk behandling",
+            "fill": null
+          },
+          {
+            "text": "Ikke standard",
+            "fill": "F2CDCD"
+          },
+          {
+            "text": "Ikke standard",
+            "fill": "F2CDCD"
+          },
+          {
+            "text": "Ikke standard",
+            "fill": "F2CDCD"
+          },
+          {
+            "text": "Ikke standard",
+            "fill": "F2CDCD"
+          }
+        ],
+        [
+          {
+            "text": "SSO, MFA, bruker- og gruppestyring",
+            "fill": null
+          },
+          {
+            "text": "Ja",
+            "fill": "D8EAD6"
+          },
+          {
+            "text": "Ja",
+            "fill": "D8EAD6"
+          },
+          {
+            "text": "Entra ID",
+            "fill": "D8EAD6"
+          },
+          {
+            "text": "Entra ID",
+            "fill": "D8EAD6"
+          }
+        ],
+        [
+          {
+            "text": "IP-begrensning og betinget tilgang",
+            "fill": null
+          },
+          {
+            "text": "Policy / identitetsløsning",
+            "fill": "D8EAD6"
+          },
+          {
+            "text": "Policy / identitetsløsning",
+            "fill": "D8EAD6"
+          },
+          {
+            "text": "Entra-lisens og policy",
+            "fill": "FFF1BF"
+          },
+          {
+            "text": "Entra-lisens og policy",
+            "fill": "FFF1BF"
+          }
+        ],
+        [
+          {
+            "text": "Revisjonslogger og compliance-integrasjon",
+            "fill": null
+          },
+          {
+            "text": "Ja",
+            "fill": "D8EAD6"
+          },
+          {
+            "text": "Ja",
+            "fill": "D8EAD6"
+          },
+          {
+            "text": "Microsoft-plattform",
+            "fill": "D8EAD6"
+          },
+          {
+            "text": "Microsoft-plattform",
+            "fill": "D8EAD6"
+          }
+        ],
+        [
+          {
+            "text": "DLP, SIEM og eDiscovery",
+            "fill": null
+          },
+          {
+            "text": "Integrasjoner / vilkår",
+            "fill": "E5E5E5"
+          },
+          {
+            "text": "Integrasjoner / vilkår",
+            "fill": "E5E5E5"
+          },
+          {
+            "text": "Purview / lisensvilkår",
+            "fill": "E5E5E5"
+          },
+          {
+            "text": "Purview / lisensvilkår",
+            "fill": "E5E5E5"
+          }
+        ],
+        [
+          {
+            "text": "Sensitivitetsmerking i Microsoft 365",
+            "fill": null
+          },
+          {
+            "text": "Integrasjonsavhengig",
+            "fill": "D8EAD6"
+          },
+          {
+            "text": "Integrasjonsavhengig",
+            "fill": "D8EAD6"
+          },
+          {
+            "text": "Støttet omfang",
+            "fill": "D8EAD6"
+          },
+          {
+            "text": "Støttet omfang",
+            "fill": "D8EAD6"
+          }
+        ],
+        [
+          {
+            "text": "Sentral styring av konnektorer og verktøy",
+            "fill": null
+          },
+          {
+            "text": "Ja",
+            "fill": "D8EAD6"
+          },
+          {
+            "text": "Ja",
+            "fill": "D8EAD6"
+          },
+          {
+            "text": "Ja",
+            "fill": "D8EAD6"
+          },
+          {
+            "text": "Ja",
+            "fill": "D8EAD6"
+          }
+        ],
+        [
+          {
+            "text": "Bruksstatistikk, kostnads- og tilgangsstyring",
+            "fill": null
+          },
+          {
+            "text": "Ja",
+            "fill": "D8EAD6"
+          },
+          {
+            "text": "Ja",
+            "fill": "D8EAD6"
+          },
+          {
+            "text": "Grunnleggende",
+            "fill": "D8EAD6"
+          },
+          {
+            "text": "Utvidet",
+            "fill": "D8EAD6"
+          }
+        ],
+        [
+          {
+            "text": "Felles administrasjon med Microsoft 365",
+            "fill": null
+          },
+          {
+            "text": "Separat plattform",
+            "fill": "F2CDCD"
+          },
+          {
+            "text": "Separat plattform",
+            "fill": "F2CDCD"
+          },
+          {
+            "text": "Ja",
+            "fill": "D8EAD6"
+          },
+          {
+            "text": "Ja",
+            "fill": "D8EAD6"
+          }
+        ],
+        [
+          {
+            "text": "Lokal installasjon / sikkerhetsgradert bruk",
+            "fill": null
+          },
+          {
+            "text": "Ikke standard / ikke automatisk godkjent",
+            "fill": "F2CDCD"
+          },
+          {
+            "text": "Ikke standard / ikke automatisk godkjent",
+            "fill": "F2CDCD"
+          },
+          {
+            "text": "Ikke standard / ikke automatisk godkjent",
+            "fill": "F2CDCD"
+          },
+          {
+            "text": "Ikke standard / ikke automatisk godkjent",
+            "fill": "F2CDCD"
+          }
+        ]
+      ]
+    },
+    {
+      "title": "Prismodeller og avtaleforhold",
+      "rows": [
+        [
+          {
+            "text": "Funksjonalitet",
+            "fill": "EFEFEF"
+          },
+          {
+            "text": "ChatGPT Enterprise",
+            "fill": "EFEFEF"
+          },
+          {
+            "text": "Claude Enterprise",
+            "fill": "EFEFEF"
+          },
+          {
+            "text": "Copilot Basic",
+            "fill": "EFEFEF"
+          },
+          {
+            "text": "Copilot Premium",
+            "fill": "EFEFEF"
+          }
+        ],
+        [
+          {
+            "text": "Grunnleggende prismodell",
+            "fill": null
+          },
+          {
+            "text": "Individuelt forhandlet",
+            "fill": "FFFFFF"
+          },
+          {
+            "text": "Brukeravgift + forbruk i ny standardmodell",
+            "fill": "FFFFFF"
+          },
+          {
+            "text": "Inkludert i kvalifiserende M365-lisens",
+            "fill": "FFFFFF"
+          },
+          {
+            "text": "Betalt tilleggslisens",
+            "fill": "FFFFFF"
+          }
+        ],
+        [
+          {
+            "text": "Ny individuell KI-lisens nødvendig",
+            "fill": null
+          },
+          {
+            "text": "Ja",
+            "fill": "FFFFFF"
+          },
+          {
+            "text": "Ja",
+            "fill": "FFFFFF"
+          },
+          {
+            "text": "Nei",
+            "fill": "FFFFFF"
+          },
+          {
+            "text": "Ja",
+            "fill": "FFFFFF"
+          }
+        ],
+        [
+          {
+            "text": "Avanserte agenter og ekstra kapasitet",
+            "fill": null
+          },
+          {
+            "text": "Avtale-/forbruksavhengig",
+            "fill": "FFFFFF"
+          },
+          {
+            "text": "Forbruksavhengig",
+            "fill": "FFFFFF"
+          },
+          {
+            "text": "Kan kreve Copilot Credits",
+            "fill": "FFFFFF"
+          },
+          {
+            "text": "Kan kreve Copilot Credits",
+            "fill": "FFFFFF"
+          }
+        ],
+        [
+          {
+            "text": "Modell-API, egne MCP-servere og RAG",
+            "fill": null
+          },
+          {
+            "text": "Separat kostnad",
+            "fill": "FFFFFF"
+          },
+          {
+            "text": "Separat kostnad",
+            "fill": "FFFFFF"
+          },
+          {
+            "text": "Separat kostnad",
+            "fill": "FFFFFF"
+          },
+          {
+            "text": "Separat kostnad",
+            "fill": "FFFFFF"
+          }
+        ],
+        [
+          {
+            "text": "Sentrale KI-tjenester uten nye individuelle lisenser",
+            "fill": null
+          },
+          {
+            "text": "Separat applikasjon",
+            "fill": "FFFFFF"
+          },
+          {
+            "text": "Separat applikasjon",
+            "fill": "FFFFFF"
+          },
+          {
+            "text": "Via agenter, ev. forbruk",
+            "fill": "FFFFFF"
+          },
+          {
+            "text": "Separat applikasjon",
+            "fill": "FFFFFF"
+          }
+        ],
+        [
+          {
+            "text": "Egen kontrakts- og plattformforvaltning",
+            "fill": null
+          },
+          {
+            "text": "Normalt nødvendig",
+            "fill": "FFFFFF"
+          },
+          {
+            "text": "Normalt nødvendig",
+            "fill": "FFFFFF"
+          },
+          {
+            "text": "Eksisterende M365-avtale",
+            "fill": "FFFFFF"
+          },
+          {
+            "text": "Tillegg til M365-avtale",
+            "fill": "FFFFFF"
+          }
+        ]
+      ]
+    }
+  ]
+}
