@@ -329,8 +329,27 @@ else:
     st.dataframe(intercept.style.format({k:lambda x:fmt(x) for k in intercept.columns[1:]}),hide_index=True,use_container_width=True)
 
 st.subheader('Sensitivitet: analyse og utvikling hver for seg')
-a=st.selectbox('Alternativ A',chosen,key='w_heat_a')
-b=st.selectbox('Alternativ B',chosen,index=min(1,len(chosen)-1),key='w_heat_b')
+a=st.selectbox('Lisensstrategi A',chosen,key='w_heat_a')
+b=st.selectbox('Lisensstrategi B',chosen,index=min(1,len(chosen)-1),key='w_heat_b')
+def fmt_factor(v):
+    return f'{v:,.3f}'.rstrip('0').rstrip('.').replace(',', ' ').replace('.', ',')
+analysis_ref=sum(cfg['tokens']['Analyse'])
+dev_ref=sum(cfg['tokens']['Utvikling'])
+st.markdown('**Slik leses diagrammet**')
+st.markdown(f'''Aksene viser månedlig forbruk **per bruker**, relativt til grunnreferansen (1×).
+
+- **X-akse – analyse:** 1× = {fmt_factor(analysis_ref)} mill. tokens per analytiker per måned ({fmt_factor(cfg['tokens']['Analyse'][0])} mill. input + {fmt_factor(cfg['tokens']['Analyse'][1])} mill. output).
+- **Y-akse – utvikling:** 1× = {fmt_factor(dev_ref)} mill. tokens per utvikler per måned ({fmt_factor(cfg['tokens']['Utvikling'][0])} mill. input + {fmt_factor(cfg['tokens']['Utvikling'][1])} mill. output).
+- Eksempel: Punktet (2, 5) betyr {fmt_factor(2*analysis_ref)} mill. tokens per analytiker og {fmt_factor(5*dev_ref)} mill. tokens per utvikler per måned i tokenmodellen.
+- 0× betyr intet variabelt forbruk for gruppen, ikke at lisenskostnaden bortfaller. Antall ansatte og lisensfordeling holdes konstant. Tekstforbruket holdes på valgt faktor ({fmt_factor(levels['Tekst'])}×).
+
+For Copilot brukes separate Credit-forutsetninger ved de samme aktivitetsfaktorene, ikke en omregning fra tokens.''')
+with st.expander('Referanseforbruk ved 1× – tokens og Credits'):
+    ref_rows=[]
+    for g in ('Analyse','Utvikling'):
+        ref_rows.append({'Brukergruppe':g,'Inputtokens (mill./mnd.)':cfg['tokens'][g][0],'Outputtokens (mill./mnd.)':cfg['tokens'][g][1],'Totale tokens (mill./mnd.)':sum(cfg['tokens'][g]),'Basic (Credits/mnd.)':cfg['credits']['Copilot Basic'][g][0],'Premium (Credits/mnd.)':cfg['credits']['Copilot Premium'][g][0]})
+    st.dataframe(pd.DataFrame(ref_rows),hide_index=True,use_container_width=True)
+    st.caption('Alle referanser er per bruker per måned og oppdateres når forutsetningene endres. Credits er illustrative og kan vokse ikke-proporsjonalt med faktoren.')
 limit=max(1.,xmax)
 grid=[limit*i/30 for i in range(31)]
 def sensitivity_grid(config, alloc_a, alloc_b, text_factor, grid_values):
@@ -343,9 +362,15 @@ z=st.session_state['_heat_z']
 fig=go.Figure(go.Heatmap(x=grid,y=grid,z=z,zmid=0,colorscale='RdBu_r',colorbar=dict(title='A − B (NOK)'),hovertemplate='Analyse %{x:.2f}×<br>Utvikling %{y:.2f}×<br>A − B: %{z:,.0f} kr<extra></extra>'))
 if min(map(min,z))<0<max(map(max,z)):
     fig.add_contour(x=grid,y=grid,z=z,contours=dict(start=0,end=0,size=1,coloring='none'),line=dict(color='black',width=2),showscale=False,hoverinfo='skip')
-fig.update_layout(xaxis_title='Analyse – faktor av grunnreferanse',yaxis_title='Utvikling – faktor av grunnreferanse',height=400,margin=dict(t=15))
+if 0<=levels['Analyse']<=limit and 0<=levels['Utvikling']<=limit:
+    fig.add_scatter(x=[levels['Analyse']],y=[levels['Utvikling']],mode='markers',name='Valgt scenario',marker=dict(color='black',size=11,symbol='diamond',line=dict(color='white',width=2)),hovertemplate='Valgt scenario<br>Analyse %{x:.2f}×<br>Utvikling %{y:.2f}×<extra></extra>')
+fig.update_layout(xaxis_title=f'Analyse (×) – 1× = {fmt_factor(analysis_ref)} mill. tokens/bruker/mnd.',yaxis_title=f'Utvikling (×) – 1× = {fmt_factor(dev_ref)} mill. tokens/bruker/mnd.',height=440,margin=dict(t=15,b=65),legend=dict(orientation='h',y=-.25))
 st.plotly_chart(fig,use_container_width=True)
-st.caption('Negative verdier: A er billigere. Positive: B er billigere. Svart linje: lik kostnad, dersom den finnes. Tekstforbruk holdes konstant. Her er aksene direkte faktorer av grunnreferansen, uavhengig av valgte analyse- og utviklingsfaktorer i sidepanelet.')
+st.caption(f'Fargene viser årlig kostnadsforskjell A − B: negative (blå) verdier betyr at {a} er billigere; positive (røde) verdier betyr at {b} er billigere. Svart grensekurve viser omtrent lik kostnad når forskjellen skifter fortegn. Diamanten markerer valgt scenario, dersom det ligger innenfor diagrammet. Aksene varierer grunnreferansene direkte, ikke de valgte faktorene i sidepanelet.')
+ca,cb=total(cfg,active[a],levels),total(cfg,active[b],levels)
+st.markdown(f'**Valgt scenario:** Analyse {fmt_factor(levels["Analyse"])}×, utvikling {fmt_factor(levels["Utvikling"])}×.')
+ma,mb,md=st.columns(3)
+ma.metric('A – kr/år',fmt(ca)); mb.metric('B – kr/år',fmt(cb)); md.metric('A − B – kr/år',fmt(ca-cb))
 
 with st.expander('4. Detaljert lisensfordeling og forbruk'):
     detail=pd.DataFrame([{'Alternativ':s,**r} for s,a in active.items() for r in usage(cfg,a,levels)])
