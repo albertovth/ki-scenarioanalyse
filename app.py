@@ -14,10 +14,27 @@ num=lambda label,v,key,step=1.,max_value=None: st.number_input(label,min_value=0
 
 from pages_extra import show_benchmarks, show_platforms
 
-# Interrupt widget cleanup so changing analysis pages preserves this session's inputs.
+# Preserve ordinary widgets across analysis pages. Data editor widget keys are
+# read-only in Streamlit: preserve their returned DataFrames separately instead.
+EDITOR_KEYS = {'w_bscores', 'w_qmatrix'}
 for _key in list(st.session_state):
-    if _key.startswith(('w_', 'multi_w_')) or _key in ('multi_preset','multi_models'):
-        st.session_state[_key]=st.session_state[_key]
+    if _key not in EDITOR_KEYS and not _key.startswith('w_editor_') and (
+        _key.startswith(('w_', 'multi_w_')) or _key in ('multi_preset', 'multi_models')
+    ):
+        st.session_state[_key] = st.session_state[_key]
+
+
+def session_data_editor(frame, *, key, **kwargs):
+    """Keep edited values across page switches without writing widget state."""
+    base_key = 'w_editor_base_' + key
+    saved_key = 'w_editor_saved_' + key
+    # Once the widget is removed, its pending edits are cleaned up by Streamlit.
+    # Restore the last completed table as the base for its next appearance.
+    if key not in st.session_state or base_key not in st.session_state:
+        st.session_state[base_key] = st.session_state.get(saved_key, frame).copy(deep=True)
+    edited = st.data_editor(st.session_state[base_key].copy(deep=True), key=key, **kwargs)
+    st.session_state[saved_key] = edited.copy(deep=True)
+    return edited
 
 page=st.sidebar.radio('Velg analyseområde',['Modellkapasitet og vekter','Funksjonstilgang og arkitektur','Kostnadssimulering'],key='app_page')
 st.sidebar.caption('Privat initiativ. Ikke registrer fortrolige opplysninger i en offentlig skyinstans.')
@@ -106,7 +123,7 @@ with st.container():
             except (AttributeError,TypeError,ValueError): return None
         bframe=pd.DataFrame([{'Modell':m,**{e:prior_score(m,e) for e in BENCHMARK['efforts']}} for m in BENCHMARK['models']])
         for e in BENCHMARK['efforts']: bframe[e]=pd.to_numeric(bframe[e],errors='coerce').astype(float)
-        bedited=st.data_editor(bframe,hide_index=True,use_container_width=True,disabled=['Modell'],num_rows='fixed',key='w_bscores',column_config={e:st.column_config.NumberColumn(min_value=0,step=.1,format='%.1f') for e in BENCHMARK['efforts']})
+        bedited=session_data_editor(bframe,hide_index=True,use_container_width=True,disabled=['Modell'],num_rows='fixed',key='w_bscores',column_config={e:st.column_config.NumberColumn(min_value=0,step=.1,format='%.1f') for e in BENCHMARK['efforts']})
     benchmark={'name':bname,'version':bversion,'date':bdate,'source':bsource,'models':{m:{'scores':{}} for m in BENCHMARK['models']}}
     if bsource==BENCHMARK['source']:
         benchmark.update({k:BENCHMARK[k] for k in ('dataset','license','license_url','attribution')})
@@ -151,7 +168,7 @@ with st.container():
             elif p in ('Copilot Premium','ChatGPT Enterprise'): candidate=('GPT-6.2 Astra','Max') if g=='Utvikling' else ('GPT-6.2 Sol','Max')
             prior=qopts.get('evidence',{}).get(g,{}).get(p,{})
             rows.append({'Profil':g,'Plattform':p,'Modell':prior.get('model',candidate[0]),'Innsats':prior.get('effort',candidate[1]),'Tilgang':prior.get('access','Uavklart'),'Oppgavetest':prior.get('test','Ikke vurdert')})
-    edited=st.data_editor(pd.DataFrame(rows),hide_index=True,use_container_width=True,disabled=['Profil','Plattform'],num_rows='fixed',key='w_qmatrix',column_config={
+    edited=session_data_editor(pd.DataFrame(rows),hide_index=True,use_container_width=True,disabled=['Profil','Plattform'],num_rows='fixed',key='w_qmatrix',column_config={
         'Modell':st.column_config.SelectboxColumn(options=MODEL_OPTIONS,required=True),
         'Innsats':st.column_config.SelectboxColumn(options=['Uavklart']+BENCHMARK['efforts'],required=True),
         'Tilgang':st.column_config.SelectboxColumn(options=ACCESS_OPTIONS,required=True),
