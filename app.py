@@ -19,7 +19,7 @@ from pages_extra import show_benchmarks, show_platforms
 EDITOR_KEYS = {'w_bscores', 'w_qmatrix'}
 for _key in list(st.session_state):
     if _key not in EDITOR_KEYS and not _key.startswith('w_editor_') and (
-        _key.startswith(('w_', 'multi_w_')) or _key in ('multi_preset', 'multi_models')
+        _key.startswith(('w_', 'multi_w_', 'portfolio_choice_')) or _key in ('multi_preset', 'multi_models', 'portfolio_detail')
     ):
         st.session_state[_key] = st.session_state[_key]
 
@@ -36,11 +36,163 @@ def session_data_editor(frame, *, key, **kwargs):
     st.session_state[saved_key] = edited.copy(deep=True)
     return edited
 
-page=st.sidebar.radio('Velg analyseområde',['Modellkapasitet og vekter','Funksjonstilgang og arkitektur','Kostnadssimulering'],key='app_page')
+# Portfolio analysis uses the same active suite and weights as module 1.
+from weighting import SUITE, PRESETS, normalise
+
+def portfolio_metrics(suite, weights, models):
+    """Max over models vs sum of benchmark-wise maxima, with explicit missing-data bounds."""
+    models=list(dict.fromkeys(models))
+    active=[(b,float(weights.get(b['id'],0))) for b in suite['benchmarks'] if weights.get(b['id'],0)>0]
+    den=sum(w for _,w in active)
+    if not models or den<=0: return None
+    lo={m:0. for m in models}; hi={m:0. for m in models}; cov={m:0. for m in models}
+    pl=ph=coverage=0.; rows=[]
+    for b,w0 in active:
+        w=w0/den; scores={m:normalise(b['values'].get(m),b) for m in models}
+        known={m:s for m,s in scores.items() if s is not None}
+        missing=len(known)<len(models)
+        for m,s in scores.items():
+            if s is None: hi[m]+=100*w
+            else: lo[m]+=w*s; hi[m]+=w*s; cov[m]+=w
+        best=max(known.values()) if known else 0.
+        upper=100. if missing else best
+        pl+=w*best; ph+=w*upper; coverage+=w if known else 0.
+        rows.append({'Benchmark':b['name'],'Vekt (%)':100*w,'Beste målte modell':', '.join(m for m,s in known.items() if s==best) if known else 'Ukjent','Beste målte score':best if known else None,'Bidrag (poeng)':w*best if known else None,'Mangler':', '.join(m for m,s in scores.items() if s is None)})
+    complete=[m for m in models if cov[m]>=1-1e-9]
+    single=max(complete,key=lambda m:lo[m]) if complete else None
+    sl=max(lo.values()); sh=max(hi.values())
+    exact=all(abs(hi[m]-lo[m])<1e-9 for m in models)
+    return {'single':lo[single] if single else None,'single_model':single,'single_lo':sl,'single_hi':sh,'port_lo':pl,'port_hi':ph,'coverage':100*coverage,'exact':exact,'gain_lo':max(0.,pl-sh),'gain_hi':max(0.,ph-sl),'rows':rows}
+
+
+def show_portfolios():
+    st.title('Modellporteføljer og komplementaritet')
+    st.markdown('**Hvor mye kan virksomheten vinne på å velge modell etter oppgave, fremfor å bruke én modell til alt?**')
+    st.caption('Samme benchmarkgrunnlag, normalisering og aktive vekter som i «Modellkapasitet og vekter». Hvis modul 1 ikke er brukt, benyttes Balansert. Resultatene beskriver modeller, ikke ferdige plattformer.')
+    suite=st.session_state.get('multi_suite',SUITE)
+    weights=st.session_state.get('multi_weights',PRESETS['Balansert'])
+    models=sorted({m for b in suite['benchmarks'] for m in b['values']})
+    with st.expander('Matematisk metode',expanded=True):
+        st.latex(r'\sum_j w_j=1,\qquad 0\leq s_{mj}\leq100')
+        st.latex(r'Q_{\mathrm{enkelt}}(M)=\max_{m\in M}\sum_j w_j s_{mj}')
+        st.latex(r'Q_{\mathrm{port}}(M)=\sum_j w_j\max_{m\in M}s_{mj}')
+        st.latex(r'\Delta Q(M)=Q_{\mathrm{port}}(M)-Q_{\mathrm{enkelt}}(M)\geq 0')
+        st.write('M er modellene i porteføljen, j er benchmark, w er normalisert vekt og s er normalisert modellscore. Enkeltmodell velger én modell for alle tester; portefølje velger beste modell for hver test. Differansen er potensial i indekspoeng, ikke prosentvis produktivitetsgevinst. Likhet kan oppstå hvis én modell er best på alle aktive tester.')
+        st.write('For manglende målinger vises matematiske grenser (ukjent score mellom 0 og 100), ikke estimerte resultater. Porteføljens øvre potensial forutsetter perfekt oppgavevalg. Benchmarkene kan ha ulike innsatsnivåer og testoppsett.')
+    den=sum(weights.get(b['id'],0) for b in suite['benchmarks'])
+    if den<=0: st.warning('Velg minst én positiv vekt i modul 1.'); return
+    st.dataframe(pd.DataFrame([{'Benchmark':b['name'],'Aktiv vekt (%)':100*weights.get(b['id'],0)/den} for b in suite['benchmarks'] if weights.get(b['id'],0)>0]),hide_index=True,use_container_width=True)
+    example=portfolio_metrics(suite,weights,[m for m in ('GPT-6.2 Astra','Claude Fable 5.2') if m in models])
+    if example and example['exact'] and all(m in models for m in ('GPT-6.2 Astra','Claude Fable 5.2')):
+        st.markdown('**Regneeksempel med to modeller (aktive vekter)**')
+        c1,c2,c3=st.columns(3)
+        c1.metric('Beste enkeltmodell',f"{example['single']:.2f}")
+        c2.metric('Porteføljepotensial',f"{example['port_lo']:.2f}")
+        c3.metric('Komplementaritet (poeng)',f"+{example['port_lo']-example['single']:.2f}")
+        st.caption('Eksemplet sammenligner Astra og Fable, og forutsetter tilgang til begge. Ved balanserte standardvekter samsvarer tallene med Word- og PowerPoint-tillegget.')
+    st.info('Forhåndsvalg er illustrative modellporteføljer, ikke bekreftede lisensrettigheter. Copilot kan ha flere leverandører, men tilgang avhenger av arbeidsflate, tenant, region, policy og eventuelt forbruk. Basic er uavklart. Velg bare modeller som kan brukes til de relevante oppgavene når du vurderer egen virksomhet.')
+    presets={'Copilot Basic':[], 'Copilot Premium':['GPT-6.2 Astra','GPT-6.2 Sol','Claude Sonnet 5.5','Claude Opus 5.5','Claude Fable 5.2'], 'ChatGPT Enterprise':['GPT-6.2 Astra','GPT-6.2 Sol'], 'Claude Enterprise':['Claude Sonnet 5.5','Claude Opus 5.5','Claude Fable 5.2']}
+    with st.form('portfolio_form'):
+        choices={}
+        for p,default in presets.items():
+            choices[p]=st.multiselect(p,models,default=[m for m in default if m in models],key='portfolio_choice_'+p)
+        st.form_submit_button('Bruk modellporteføljer',type='primary')
+    choices['ChatGPT + Claude Enterprise']=list(dict.fromkeys(choices['ChatGPT Enterprise']+choices['Claude Enterprise']))
+    results={p:portfolio_metrics(suite,weights,ms) for p,ms in choices.items()}
+    table=[]
+    fig=go.Figure()
+    for p,r in results.items():
+        if not r:
+            table.append({'Alternativ':p,'Modeller':0,'Beste komplette enkeltmodell':None,'Enkeltmodell – poeng':None,'Enkeltmodell – nedre grense':None,'Enkeltmodell – øvre grense':None,'Portefølje – målt nedre grense':None,'Portefølje – mulig øvre grense':None,'Gevinst – nedre grense':None,'Gevinst – øvre grense':None,'Vektet dekning (%)':None}); continue
+        table.append({'Alternativ':p,'Modeller':len(choices[p]),'Beste komplette enkeltmodell':r['single_model'],'Enkeltmodell – poeng':r['single'],'Enkeltmodell – nedre grense':r['single_lo'],'Enkeltmodell – øvre grense':r['single_hi'],'Portefølje – målt nedre grense':r['port_lo'],'Portefølje – mulig øvre grense':r['port_hi'],'Gevinst – nedre grense':r['gain_lo'],'Gevinst – øvre grense':r['gain_hi'],'Vektet dekning (%)':r['coverage']})
+    frame=pd.DataFrame(table)
+    for label,col,color in [('Beste komplette enkeltmodell','Enkeltmodell – poeng','#8499B2'),('Portefølje – målt nedre grense','Portefølje – målt nedre grense','#69AFA1')]:
+        sub=frame[frame[col].notna()]
+        err=None
+        if label.startswith('Portefølje'): err=dict(type='data',array=(sub['Portefølje – mulig øvre grense']-sub[col]).clip(lower=0),arrayminus=[0]*len(sub),symmetric=False)
+        fig.add_bar(y=sub['Alternativ'],x=sub[col],orientation='h',name=label,marker_color=color,error_x=err)
+    fig.update_layout(barmode='group',xaxis=dict(title='Normalisert vektet score (0–100)',range=[0,100]),height=440,legend=dict(orientation='h',y=-.25),margin=dict(b=100))
+    st.plotly_chart(fig,use_container_width=True)
+    st.dataframe(frame,hide_index=True,use_container_width=True)
+    st.caption('Stolpen for beste enkeltmodell krever full dekning for den modellen. Porteføljestolpen viser nedre grense; feilarmen viser matematisk mulig øvre grense (ikke statistisk usikkerhet). Gevinstintervallet bruker også usikkerheten i beste enkeltmodell. Tomme porteføljer er uavklarte, ikke null kapasitet. Ingen rangering av plattformene som helhet.')
+    p=st.selectbox('Vis beste målte modell per benchmark',list(choices),index=1,key='portfolio_detail')
+    if results[p]: st.dataframe(pd.DataFrame(results[p]['rows']),hide_index=True,use_container_width=True)
+    st.download_button('Porteføljeresultat (.csv)',frame.to_csv(index=False,sep=';',decimal=',').encode('utf-8-sig'),'modellportefoljer.csv','text/csv')
+    st.subheader('Fra modellkapasitet til beslutning')
+    st.write('En flermodellplattform kan gi komplementære styrker gjennom én lisens. Parallelle lisenser kan også gi dette, men har andre faste og variable kostnader. Vurder faktisk tilgang og oppgavetester i funksjonsmodulen; bruk deretter kostnadsmodulen, inkludert dobbeltlisensiering. Ingen automatisk kobling fra porteføljepoeng til kostnad eller godkjent tilgang.')
+
+
+def dual_cost(cfg, factors, shares, target):
+    """Both seats for the same persons; split one total demand across the two services."""
+    out={'Fast tilgang':0.,'Fast plattformdrift':0.,**{g:0. for g in GROUPS}}
+    used=set()
+    for g in GROUPS:
+        n=cfg['counts'][g]
+        if not n: continue
+        if target and g=='Tekst':
+            p='Copilot Basic'; used.add(p); a={h:dict.fromkeys(PLATFORMS,0) for h in GROUPS}; a[g][p]=n
+            c=cost(cfg,a,factors); out['Fast tilgang']+=c['Fast tilgang'];out[g]+=c[g];continue
+        for p,share in [('Claude Enterprise',shares[g]),('ChatGPT Enterprise',1-shares[g])]:
+            used.add(p); out['Fast tilgang']+=12*n*seat_nok(cfg,p)
+            if cfg['token_billing'][p]: out[g]+=12*n*factors[g]*share*sum(v*r for v,r in zip(cfg['tokens'][g],cfg['rates'][p][g]))*cfg['fx']
+    out['Fast plattformdrift']=sum(cfg['annual_overhead'][p] for p in used)
+    return out
+
+
+def show_dual_cost(cfg, levels, selected, xmax, gate):
+    st.subheader('Flermodellstrategi: Premium mot parallelle Enterprise-lisenser')
+    st.caption('Separat økonomisk scenario. Brukerantall, priser, forbruk og faste driftskostnader kommer fra de samme innstillingene som ovenfor. Ingen automatisk kvalifisering av modellporteføljene; sammenlign faktisk tilgang før beslutning.')
+    if gate: st.info('Dette tilleggsdiagrammet er ikke omfattet av kvalitetsfilteret ovenfor. Resultatet er kun et kostnadseksempel.')
+    target=st.radio('Omfang av tilleggslisens',['Alle ansatte','Kun spesialister (Basic til tekst)'],horizontal=True,key='w_dual_scope')!='Alle ansatte'
+    st.write('For hver gruppe med dobbeltlisens: fordel det samme samlede tokenforbruket mellom Claude og ChatGPT. Begge seter betales; forbruket telles bare én gang. Delingen gjelder både input og output.')
+    with st.form('dual_form'):
+        shares={g:st.slider(f'{g} – andel av tokenforbruk til Claude (%)',0,100,50,key='w_dual_share_'+g)/100 for g in GROUPS}
+        st.form_submit_button('Bruk forbruksfordeling')
+    st.latex(r'K_{C+G}=F_C+F_G+\sum_g\left[\alpha_g V_{Cg}+(1-\alpha_g)V_{Gg}\right]+K_{\mathrm{grunn}}')
+    st.caption('α er Claude-andelen. F inkluderer seter og fast drift; V er gruppens årlige variable kostnad dersom hele dens forbruk gikk til den aktuelle leverandøren. Grunnkostnaden gjelder Basic-brukere ved målrettet lisensiering. Eventuelle ekstra API-/integrasjonskostnader må legges inn i forutsetningene.')
+    all_scen=allocations(cfg)
+    names=[f'Basic + {p} – spesialister' if target else f'{p} – alle' for p in ('Premium','Claude','ChatGPT')]
+    funcs={name:(lambda f, a=all_scen[name]:cost(cfg,a,f)) for name in names}
+    funcs['ChatGPT + Claude (dobbeltlisens)']=lambda f:dual_cost(cfg,f,shares,target)
+    t=pd.DataFrame([{'Alternativ':n,**fn(levels)} for n,fn in funcs.items()]); t['Totalt']=t[list(COLORS)].sum(axis=1)
+    fig=go.Figure()
+    for k,col in COLORS.items(): fig.add_bar(y=t['Alternativ'],x=t[k],name=k,orientation='h',marker_color=col)
+    fig.update_layout(barmode='stack',xaxis_title='Årlig merkostnad (NOK)',height=340,legend=dict(orientation='h',y=-.25),margin=dict(b=85))
+    st.plotly_chart(fig,use_container_width=True); st.dataframe(t,hide_index=True,use_container_width=True)
+    if selected and xmax>0:
+        ks=knots(levels,selected,xmax)
+        def value(fn,x): return sum(fn(factors_at(levels,selected,x)).values())
+        fig=go.Figure()
+        for i,(n,fn) in enumerate(funcs.items()): fig.add_scatter(x=ks,y=[value(fn,x) for x in ks],name=n,mode='lines',line=dict(color=PALETTE[i+1],width=3))
+        premium=funcs[names[0]]; dual=funcs['ChatGPT + Claude (dobbeltlisens)']; roots=[]; equal=[]
+        for l,r in zip(ks,ks[1:]):
+            fl=value(dual,l)-value(premium,l); fr=value(dual,r)-value(premium,r)
+            if abs(fl)<1e-6 and abs(fr)<1e-6: equal.append((l,r));continue
+            if abs(fl)<1e-6: roots.append(l)
+            if abs(fr)<1e-6: roots.append(r)
+            if fl*fr<0: roots.append(l+(r-l)*(-fl)/(fr-fl))
+        roots=sorted(set(round(x,10) for x in roots if not any(l-1e-9<=x<=r+1e-9 for l,r in equal)))
+        if roots: fig.add_scatter(x=roots,y=[value(premium,x) for x in roots],mode='markers',name='Lik kostnad: Premium/dobbeltlisens',marker=dict(color='black',size=9,symbol='diamond'))
+        fig.update_layout(xaxis_title='Forbruksindeks x (valgte grupper i sidepanelet)',yaxis_title='NOK/år',height=440,legend=dict(orientation='h',y=-.25),margin=dict(b=100))
+        st.plotly_chart(fig,use_container_width=True)
+        st.caption('x=1 er valgt scenario, x=0 fjerner forbruk for de valgte gruppene. Samme x-definisjon og Credit-antakelser som i hoveddiagrammet. Samme aktivitet er en antakelse, ikke målt ekvivalens.')
+        if roots: st.dataframe(pd.DataFrame([{'Krysning x':x,'Lik årskostnad (NOK)':value(premium,x)} for x in roots]),hide_index=True,use_container_width=True)
+        if equal: st.write('Lik kostnad i intervall:',equal)
+        if not roots and not equal: st.caption('Ingen kryss mellom Premium og dobbeltlisens i valgt intervall.')
+        slopes=[]
+        for n,fn in funcs.items():
+            for l,r in zip(ks,ks[1:]): slopes.append({'Alternativ':n,'Fra x':l,'Til x':r,'dK/dx (NOK/år per x-enhet)':(value(fn,r)-value(fn,l))/(r-l)})
+        with st.expander('Marginalkostnader for flermodellstrategiene'): st.dataframe(pd.DataFrame(slopes),hide_index=True,use_container_width=True)
+    st.download_button('Flermodellkostnader (.csv)',t.to_csv(index=False,sep=';',decimal=',').encode('utf-8-sig'),'flermodellkostnader.csv','text/csv')
+    st.caption('Kostnadsmodellen priser forbruksandeler, ikke modellrutingen som gir høyest benchmarkscore. Sammenlign alternativer bare når krav til faktisk modelltilgang, oppgaver, funksjonalitet og sikkerhet er oppfylt.')
+
+
+page=st.sidebar.radio('Velg analyseområde',['Modellkapasitet og vekter','Modellporteføljer','Funksjonstilgang og arkitektur','Kostnadssimulering'],key='app_page')
 st.sidebar.caption('Privat initiativ. Ikke registrer fortrolige opplysninger i en offentlig skyinstans.')
 st.sidebar.caption('Ingen kontinuerlig oppdatering eller ekstern datainnhenting. Data er forhåndsutfylt; endringer skjer på forespørsel i den aktive økten.')
 if page!='Kostnadssimulering':
     if page=='Modellkapasitet og vekter': show_benchmarks()
+    elif page=='Modellporteføljer': show_portfolios()
     else: show_platforms()
     st.stop()
 
@@ -376,6 +528,13 @@ with st.expander('4. Detaljert lisensfordeling og forbruk'):
     detail=pd.DataFrame([{'Alternativ':s,**r} for s,a in active.items() for r in usage(cfg,a,levels)])
     st.dataframe(detail,hide_index=True,use_container_width=True)
     st.caption('Tokens oppgis for tokenplattformene, Credits for Microsoft. Tomme celler betyr ikke relevant måleenhet. Tokenmengdene er scenarioestimater, også når tokenbasert tillegg er slått av.')
+
+show_dual_cost(cfg, levels, selected, xmax, gate)
+
+with st.expander('Samlet vurdering og konklusjon',expanded=True):
+    st.markdown('**1. Komplementære modeller.** Modellene har ulike styrker; rangeringen avhenger av benchmarkvektene. Copilot Premium kan gi tilgang til flere modellfamilier gjennom én plattform. Parallelle Enterprise-lisenser kan gi tilsvarende porteføljebredde, men faktisk tilgang, innsats og arbeidsflate må kontrolleres. Bruk modulen Modellporteføljer.')
+    st.markdown('**2. Differensiert tilgang.** En felles grunnløsning kan suppleres med målrettede tilleggslisenser og forbruksbaserte spesialisttjenester. Også avanserte tekstbrukere kan trenge større modellkapasitet.')
+    st.markdown('**3. Kostnadsstruktur.** Når kvalitets-, funksjons- og sikkerhetskrav er oppfylt, er faste kostnader, marginalkostnader og økonomiske krysningspunkter sentrale. En løsning med høyere fast kostnad kan bli billigere ved høyt forbruk dersom marginalkostnaden er lavere. Dette avhenger av avtaler og faktisk token-/Credit-forbruk, ikke av produktnavnet.')
 
 st.subheader('Eksporter scenario')
 st.caption('Scenario-JSON inneholder også benchmarkverdiene og kildeopplysningene. Del bare data du har rett til å videreformidle. Ikke del filer med fortrolige opplysninger.')
