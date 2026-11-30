@@ -20,7 +20,7 @@ from weighting import ranking
 EDITOR_KEYS = {'w_bscores', 'w_qmatrix'}
 for _key in list(st.session_state):
     if _key not in EDITOR_KEYS and not _key.startswith('w_editor_') and (
-        _key.startswith(('w_', 'multi_w_', 'portfolio_choice_')) or _key in ('multi_preset', 'multi_models', 'portfolio_detail')
+        _key.startswith(('w_', 'multi_w_', 'portfolio_choice_')) or _key in ('multi_preset', 'multi_models', 'portfolio_detail', 'portfolio_show_bounds')
     ):
         st.session_state[_key] = st.session_state[_key]
 
@@ -237,7 +237,7 @@ def show_portfolios():
         st.latex(r'Q_{\mathrm{port}}(M)=\sum_j w_j\max_{m\in M}s_{mj}')
         st.latex(r'\Delta Q(M)=Q_{\mathrm{port}}(M)-Q_{\mathrm{enkelt}}(M)\geq 0')
         st.write('M er modellene i porteføljen, j er benchmark, w er normalisert vekt og s er normalisert modellscore. Enkeltmodell velger én modell for alle tester; portefølje velger beste modell for hver test. Differansen er potensial i indekspoeng, ikke prosentvis produktivitetsgevinst. Likhet kan oppstå hvis én modell er best på alle aktive tester.')
-        st.write('For manglende målinger vises matematiske grenser (ukjent score mellom 0 og 100), ikke estimerte resultater. Porteføljens øvre potensial forutsetter perfekt oppgavevalg. Benchmarkene kan ha ulike innsatsnivåer og testoppsett. Porteføljens gevinst er et teoretisk potensial gitt disse dataene, ikke en måling av faktisk harness- eller rutinggevinst.')
+        st.write('Ved manglende målinger kan matematiske grenser vises separat (ukjent score mellom 0 og 100), ikke estimerte resultater. Porteføljens øvre potensial forutsetter perfekt oppgavevalg. Benchmarkene kan ha ulike innsatsnivåer og testoppsett. Porteføljens gevinst er et teoretisk potensial gitt disse dataene, ikke en måling av faktisk harness- eller rutinggevinst.')
     den=sum(weights.get(b['id'],0) for b in suite['benchmarks'])
     if den<=0: st.warning('Velg minst én positiv vekt i modul 1.'); return
     st.dataframe(pd.DataFrame([{'Benchmark':b['name'],'Aktiv vekt (%)':100*weights.get(b['id'],0)/den} for b in suite['benchmarks'] if weights.get(b['id'],0)>0]),hide_index=True,use_container_width=True)
@@ -265,15 +265,44 @@ def show_portfolios():
             table.append({'Alternativ':p,'Modeller':0,'Beste komplette enkeltmodell':None,'Enkeltmodell – poeng':None,'Enkeltmodell – nedre grense':None,'Enkeltmodell – øvre grense':None,'Portefølje – målt nedre grense':None,'Portefølje – mulig øvre grense':None,'Gevinst – nedre grense':None,'Gevinst – øvre grense':None,'Vektet dekning (%)':None}); continue
         table.append({'Alternativ':p,'Modeller':len(choices[p]),'Beste komplette enkeltmodell':r['single_model'],'Enkeltmodell – poeng':r['single'],'Enkeltmodell – nedre grense':r['single_lo'],'Enkeltmodell – øvre grense':r['single_hi'],'Portefølje – målt nedre grense':r['port_lo'],'Portefølje – mulig øvre grense':r['port_hi'],'Gevinst – nedre grense':r['gain_lo'],'Gevinst – øvre grense':r['gain_hi'],'Vektet dekning (%)':r['coverage']})
     frame=pd.DataFrame(table)
-    for label,col,color in [('Beste komplette enkeltmodell','Enkeltmodell – poeng','#8499B2'),('Portefølje – målt nedre grense','Portefølje – målt nedre grense','#69AFA1')]:
-        sub=frame[frame[col].notna()]
-        err=None
-        if label.startswith('Portefølje'): err=dict(type='data',array=(sub['Portefølje – mulig øvre grense']-sub[col]).clip(lower=0),arrayminus=[0]*len(sub),symmetric=False)
-        fig.add_bar(y=sub['Alternativ'],x=sub[col],orientation='h',name=label,marker_color=color,error_x=err)
-    fig.update_layout(barmode='group',xaxis=dict(title='Normalisert vektet score (0–100)',range=[0,100]),height=440,legend=dict(orientation='h',y=-.25),margin=dict(b=100))
-    st.plotly_chart(fig,use_container_width=True)
-    st.dataframe(frame,hide_index=True,use_container_width=True)
-    st.caption('Stolpen for beste enkeltmodell krever full dekning for den modellen. Porteføljestolpen viser nedre grense; feilarmen viser matematisk mulig øvre grense (ikke statistisk usikkerhet). Gevinstintervallet bruker også usikkerheten i beste enkeltmodell. Tomme porteføljer er uavklarte, ikke null kapasitet. Ingen rangering av plattformene som helhet.')
+    st.subheader('Beste enkeltmodell og porteføljens tilleggspotensial')
+    st.write('Hver stolpe representerer én lisensstrategi og de modellene du har valgt for den. Blått er den beste enkeltmodellen med resultater på alle aktive tester. Grønt er tillegget når vi i stedet velger den beste kjente modellen for hver benchmark. Blått + grønt er porteføljens beregnede score basert på kjente resultater.')
+    st.caption('Grønt er en beregnet differanse mot den beste fullt målte enkeltmodellen, ikke en garanti for realisert gevinst. Hvis andre enkeltmodeller har manglende målinger, kan den faktiske komplementaritetsgevinsten være mindre.')
+    show_bounds=st.checkbox('Vis også matematisk øvre grense ved manglende benchmarkdata (svart linje)',value=False,key='portfolio_show_bounds')
+    # A comparison needs both a complete single model and a known result on every active benchmark.
+    sub=frame[frame['Enkeltmodell – poeng'].notna() & (frame['Vektet dekning (%)'].fillna(0)>=100-1e-7)].copy()
+    sub['Tillegg basert på kjente resultater']=(sub['Portefølje – målt nedre grense']-sub['Enkeltmodell – poeng']).clip(lower=0)
+    if not sub.empty:
+        fig.add_bar(y=sub['Alternativ'],x=sub['Enkeltmodell – poeng'],orientation='h',name='Beste fullt målte enkeltmodell',marker_color='#8499B2',customdata=sub[['Beste komplette enkeltmodell','Portefølje – målt nedre grense']].to_numpy(),hovertemplate='%{y}<br>Beste fullt målte modell: %{customdata[0]}<br>Enkeltmodell: %{x:.2f}<br>Portefølje: %{customdata[1]:.2f}<extra></extra>')
+        fig.add_bar(y=sub['Alternativ'],x=sub['Tillegg basert på kjente resultater'],orientation='h',name='Tilleggspotensial – kjente resultater',marker_color='#69AFA1',customdata=sub[['Portefølje – målt nedre grense']].to_numpy(),hovertemplate='%{y}<br>Tillegg: %{x:.2f} poeng<br>Portefølje totalt: %{customdata[0]:.2f}<extra></extra>')
+        if show_bounds:
+            # Plot the upper bound from the end of the stacked bar, not from the gain alone.
+            # It is a deterministic bound, not a confidence interval or a measured improvement.
+            unknown=sub[sub['Portefølje – mulig øvre grense']-sub['Portefølje – målt nedre grense']>1e-9]
+            if not unknown.empty:
+                xx=[]; yy=[]
+                for _,r in unknown.iterrows():
+                    xx.extend([r['Portefølje – målt nedre grense'],r['Portefølje – mulig øvre grense'],None]); yy.extend([r['Alternativ'],r['Alternativ'],None])
+                fig.add_scatter(x=xx,y=yy,mode='lines',line=dict(color='#222222',width=2),name='Matematisk øvre grense – manglende data',hoverinfo='skip')
+                fig.add_scatter(x=unknown['Portefølje – mulig øvre grense'],y=unknown['Alternativ'],mode='markers',marker=dict(color='#222222',size=9,symbol='line-ns',line=dict(width=2,color='#222222')),showlegend=False,customdata=unknown[['Portefølje – målt nedre grense']].to_numpy(),hovertemplate='%{y}<br>Øvre grense: %{x:.2f}<br>Kjente resultater: %{customdata[0]:.2f}<extra></extra>')
+            else: st.caption('Ingen positiv differanse mellom beregnet score og matematisk øvre grense for de viste porteføljene.')
+        fig.update_layout(barmode='stack',xaxis=dict(title='Normalisert vektet score (0–100)',range=[0,101],tickvals=list(range(0,101,20))),yaxis=dict(autorange='reversed'),height=max(350,100+len(sub)*75),legend=dict(orientation='h',y=-.22),margin=dict(b=110))
+        st.plotly_chart(fig,use_container_width=True)
+        summary=sub[['Alternativ','Beste komplette enkeltmodell','Enkeltmodell – poeng','Tillegg basert på kjente resultater','Portefølje – målt nedre grense']].rename(columns={'Beste komplette enkeltmodell':'Beste fullt målte modell','Enkeltmodell – poeng':'Enkeltmodell','Tillegg basert på kjente resultater':'Tillegg (poeng)','Portefølje – målt nedre grense':'Portefølje (totalt)'})
+        st.dataframe(summary.style.format({'Enkeltmodell':'{:.2f}','Tillegg (poeng)':'{:+.2f}','Portefølje (totalt)':'{:.2f}'}),hide_index=True,use_container_width=True)
+    else:
+        st.warning('Ingen valgte porteføljer har en fullt målt enkeltmodell og kjente resultater på alle aktive benchmarks. Velg andre modeller eller vekter, eller se datadekningen nedenfor.')
+    excluded=frame[~frame['Alternativ'].isin(sub['Alternativ'])]
+    if not excluded.empty:
+        st.caption('Ikke vist i hoveddiagrammet (ingen valgt modell eller utilstrekkelige benchmarkdata): '+', '.join(excluded['Alternativ'])+'. Dette betyr ikke null kapasitet.')
+    with st.expander('Hva betyr den svarte linjen og manglende benchmarkdata?',expanded=show_bounds):
+        st.write('Den svarte linjen (valgfri) starter ved porteføljens score basert på kjente resultater og slutter ved en matematisk øvre grense. For hver aktiv benchmark med minst ett manglende modellresultat beregnes øvre grense ved å sette en ukjent normalisert score til 100. Det er en yttergrense, ikke en forventet score, et konfidensintervall eller en målt forbedring.')
+        st.write('Eksempel: blått 90, grønt 3, portefølje 93. Hvis den matematiske øvre grensen er 95, strekker den svarte linjen seg fra 93 til 95. De siste 2 poengene er ikke dokumentert ytelse. Den samme mangelen på data kan også bety at den beste enkeltmodellen ennå ikke er identifisert.')
+        st.latex(r'Q_{\mathrm{port}}^{\mathrm{lo}}=\sum_j w_j \max_{m\,\mathrm{med\,kjent\,score}}s_{mj}')
+        st.latex(r'Q_{\mathrm{port}}^{\mathrm{hi}}=\sum_j w_j u_j,\quad u_j=100\;\mathrm{ved\,manglende\,score}')
+        st.caption('Hvis alle modeller har kjent score på en test, er u_j lik høyeste kjente score. Hvis ingen har kjent score, brukes 0 bare i den matematiske nedre grensen; dette er ikke et målt nullresultat. Gevinstgrensene tar også hensyn til ukjent score for enkeltmodellene. Vektet dekning angir andel av aktiv benchmarkvekt der minst én valgt modell har et kjent resultat, ikke andel komplette modellmålinger.')
+        st.dataframe(frame,hide_index=True,use_container_width=True)
+    st.caption('Modellporteføljene er scenarioer for tilgang, ikke en måling eller rangering av plattformene som helhet.')
     p=st.selectbox('Vis beste målte modell per benchmark',list(choices),index=1,key='portfolio_detail')
     if results[p]: st.dataframe(pd.DataFrame(results[p]['rows']),hide_index=True,use_container_width=True)
     st.download_button('Porteføljeresultat (.csv)',frame.to_csv(index=False,sep=';',decimal=',').encode('utf-8-sig'),'modellportefoljer.csv','text/csv')
