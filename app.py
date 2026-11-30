@@ -375,6 +375,91 @@ def show_dual_cost(cfg, levels, selected, xmax, gate):
     st.caption('Kostnadsmodellen priser forbruksandeler, ikke modellrutingen som gir høyest benchmarkscore. Sammenlign alternativer bare når krav til faktisk modelltilgang, oppgaver, funksjonalitet og sikkerhet er oppfylt.')
 
 
+
+# Standard public rates; actual contract and model access must be verified.
+# Local copy only: model.py and legacy scenario files remain compatible.
+DEFAULT = copy.deepcopy(DEFAULT)
+DEFAULT['rates']['Claude Enterprise']['Utvikling'] = [8., 40.]
+
+
+def claude_development_rates(fable_share):
+    """Share of each input/output token stream assigned to Fable (rest Opus)."""
+    return [4. + 4. * fable_share, 20. + 20. * fable_share]
+
+
+def consumption_adjusted_config(raw, multipliers):
+    """Equivalent cost coefficients for a fixed reference workload.
+
+    Rates are multiplied internally for cost calculation only; they are not
+    changed supplier prices. Credit nodes are scaled independently of tokens.
+    Fixed costs, user counts, reference volumes and original config are retained.
+    """
+    adjusted = copy.deepcopy(raw)
+    for p, profiles in raw['rates'].items():
+        for g, rates in profiles.items():
+            adjusted['rates'][p][g] = [v * multipliers[p][g] for v in rates]
+    for p, profiles in raw['credits'].items():
+        for g, nodes in profiles.items():
+            adjusted['credits'][p][g] = [v * multipliers[p][g] for v in nodes]
+    return adjusted
+
+
+def show_adjusted_cost(cfg, active, levels, selected, xmax, gate, opts):
+    st.header('Systemtilpasset forbrukssammenligning')
+    st.markdown('**Samme referansearbeidsmengde – mulig ulikt ressursforbruk.** '
+                'Her videreføres lisensfordelingen, prisene og referansevolumene fra råsammenligningen. '
+                'For hver plattform og brukergruppe kan du justere hvor mange tokens eller fakturerbare Credits '
+                'som antas å være nødvendige for denne arbeidsmengden.')
+    st.caption('1,0× = uendret forbruk; 0,5× = halvparten; 2,0× = dobbelt. '
+               'For tokenplattformene skaleres både input og output. For Microsoft skaleres fakturerbare Credits '
+               'separat; det er ingen token–Credit-omregning. Faktorene er scenarioantakelser, ikke målte effektivitetsforskjeller.')
+    with st.form('adjusted_factors'):
+        mult = {p:{} for p in PLATFORMS}
+        cols = st.columns(4)
+        for p,c in zip(PLATFORMS,cols):
+            with c:
+                st.markdown('**'+p+'**')
+                st.caption('Credits' if p in cfg['credits'] else 'Tokens')
+                for g in GROUPS:
+                    prior=opts.get('consumption_factors',{}).get(p,{}).get(g,1.)
+                    try: prior=max(0.,min(10.,float(prior)))
+                    except (TypeError,ValueError): prior=1.
+                    mult[p][g]=st.number_input(g+' – faktor',min_value=0.,max_value=10.,value=prior,step=.1,key='w_consumption_'+p+g)
+        st.form_submit_button('Bruk forbruksfaktorer',type='primary')
+    adj=consumption_adjusted_config(cfg,mult)
+    st.latex(r'V_{pg}=12\,n_{pg}\,x_g\,k_{pg}\,e\,(t_g^{in}p_{pg}^{in}+t_g^{out}p_{pg}^{out})')
+    st.caption('n = brukere, x = aktivitetsfaktor, k = relativt forbruk, e = NOK/USD, t = månedlige referansetokens i millioner, p = USD per million. For Credits skaleres den eksisterende Credit-kurven med k. Fast kostnad er uendret.')
+    rows=[]
+    for name,a in active.items():
+        raw=total(cfg,a,levels); new=total(adj,a,levels)
+        rows.append({'Alternativ':name,'Rå kostnad (NOK/år)':raw,'Systemtilpasset (NOK/år)':new,'Endring (NOK/år)':new-raw})
+    frame=pd.DataFrame(rows)
+    fig=go.Figure()
+    fig.add_bar(y=frame['Alternativ'],x=frame['Rå kostnad (NOK/år)'],name='Rå forbrukssammenligning',orientation='h',marker_color='#8499B2')
+    fig.add_bar(y=frame['Alternativ'],x=frame['Systemtilpasset (NOK/år)'],name='Systemtilpasset forbruk',orientation='h',marker_color='#69AFA1')
+    fig.update_layout(barmode='group',xaxis_title='Årlig merkostnad (NOK)',yaxis=dict(autorange='reversed'),height=max(350,65*len(frame)+90),legend=dict(orientation='h',y=-.2),margin=dict(b=80))
+    st.plotly_chart(fig,use_container_width=True)
+    st.dataframe(frame.style.format({k:lambda x:fmt(x) for k in frame.columns[1:]}),hide_index=True,use_container_width=True)
+    if selected and xmax>0:
+        st.subheader('Systemtilpassede kostnadskurver')
+        xs=knots(levels,selected,xmax)
+        fig=go.Figure()
+        for i,(name,a) in enumerate(active.items()):
+            fig.add_scatter(x=xs,y=[total(adj,a,factors_at(levels,selected,x)) for x in xs],mode='lines',name=name,line=dict(color=PALETTE[i%len(PALETTE)],width=3))
+        fig.update_layout(xaxis_title='x – referansearbeidsmengde (valgte grupper)',yaxis_title='NOK/år',height=430,legend=dict(orientation='h',y=-.25),margin=dict(b=100))
+        st.plotly_chart(fig,use_container_width=True)
+        cross=pd.DataFrame(crossings(adj,active,levels,selected,xmax))
+        if not cross.empty: st.dataframe(cross,hide_index=True,use_container_width=True)
+        else: st.caption('Ingen økonomiske krysningspunkter i valgt intervall.')
+    st.caption('Systemmodulen viser de valgte hovedlisensstrategiene. Dobbeltlisens, detaljert marginalkostnad og todimensjonal sensitivitet finnes fortsatt i råmodulen.')
+    st.caption('Sammenlign bare alternativer som kan levere samme kvalitetsnivå og oppgaveomfang. '
+               'Reell ressursbruk påvirkes blant annet av modell, resonneringsinnsats, harness, caching, iterasjoner og verktøy. '
+               'Dette er en følsomhetsanalyse, ikke en måling av kostnad per fullført oppgave. '
+               'Null fakturerbart forbruk forblir null uansett faktor. Inkluderte kvoter og ekstra verktøykostnader er ikke automatisk beregnet.')
+    st.download_button('Systemtilpassede kostnader (.csv)',frame.to_csv(index=False,sep=';',decimal=',').encode('utf-8-sig'),'systemtilpassede_kostnader.csv','text/csv')
+    return mult
+
+
 page=st.sidebar.radio('Velg analyseområde',['Modellkapasitet og vekter','Modellporteføljer','Funksjonstilgang og arkitektur','Kostnadssimulering'],key='app_page')
 st.sidebar.caption('Privat initiativ. Ikke registrer fortrolige opplysninger i en offentlig skyinstans.')
 st.sidebar.caption('Ingen kontinuerlig oppdatering eller ekstern datainnhenting. Data er forhåndsutfylt; endringer skjer på forespørsel i den aktive økten.')
@@ -387,6 +472,7 @@ if page!='Kostnadssimulering':
 if 'preset' not in st.session_state: st.session_state.preset=copy.deepcopy(DEFAULT)
 with st.sidebar:
     st.header('Scenario')
+    cost_view=st.radio('Kostnadsmodul',['Rå token- og Credit-sammenligning','Systemtilpasset forbrukssammenligning'],index=int(st.session_state.get('import_options',{}).get('cost_view')=='Systemtilpasset forbrukssammenligning'),key='w_cost_view')
     uploaded=st.file_uploader('Last inn scenario (.json)',type='json')
     if st.button('Bruk importert scenario',disabled=uploaded is None):
         try:
@@ -430,10 +516,11 @@ with st.sidebar:
     xmax=num('Maksimum x',opts.get('xmax',10.),'w_xmax',1.,100.)
     st.caption('Øvrige grupper holdes på valgt faktor. For grupper som varierer, multipliseres valgt faktor med x.')
 
-st.title('KI-plattformer – kostnadssimulator')
+st.title('KI-plattformer – '+cost_view)
+st.caption('Råmodulen sammenligner samme tokenvolum for tokenplattformene og separate Credit-antakelser for Microsoft. Systemmodulen justerer forbruket ved samme antatte arbeidsmengde. Begge er scenarioer.')
 st.caption('Virksomhetsscenarioer | NOK per år, ekskl. mva. | Ingen modell-API-kall eller database kreves.')
 st.info('Uavhengig prosjekt utviklet på privat initiativ. Representerer ingen virksomhets offisielle vurdering. Ikke oppgi fortrolige opplysninger, personopplysninger, interne avtalepriser eller faktiske interne forbruksdata i en offentlig skyinstans.')
-st.info('Standardverdiene er illustrative og bygger på et prisgrunnlag datert 29.11.2026. De er ikke live-priser eller bindende pristilbud. ChatGPTs 200 kr per sete er en antakelse; token- og Credit-volum er separate scenarioforutsetninger. Basic er ikke funksjonelt likeverdig med spesialistløsningene.')
+st.info('Standardverdiene er illustrative og bygger på et prisgrunnlag datert 29.–30.11.2026. De er ikke live-priser eller bindende pristilbud. ChatGPTs 200 kr per sete er en antakelse; token- og Credit-volum er separate scenarioforutsetninger. Basic er ikke funksjonelt likeverdig med spesialistløsningene.')
 
 with st.container():
     st.subheader('0. Modellkapasitet, tilgang og kvalitetskrav')
@@ -504,7 +591,7 @@ with st.container():
     for g in GROUPS:
         for p in PLATFORMS:
             candidate=('Uavklart / annen','Uavklart')
-            if p=='Claude Enterprise': candidate=('Claude Opus 5.5','Max') if g=='Utvikling' else ('Claude Sonnet 5.5','High')
+            if p=='Claude Enterprise': candidate=('Claude Fable 5.2','Max') if g=='Utvikling' else ('Claude Sonnet 5.5','High')
             elif p in ('Copilot Premium','ChatGPT Enterprise'): candidate=('GPT-6.2 Astra','Max') if g=='Utvikling' else ('GPT-6.2 Sol','Max')
             prior=qopts.get('evidence',{}).get(g,{}).get(p,{})
             rows.append({'Profil':g,'Plattform':p,'Modell':prior.get('model',candidate[0]),'Innsats':prior.get('effort',candidate[1]),'Tilgang':prior.get('access','Uavklart'),'Oppgavetest':prior.get('test','Ikke vurdert')})
@@ -547,8 +634,21 @@ with st.expander('2. Differensiert token- og Credit-forbruk',expanded=False):
         for g,c in zip(GROUPS,st.columns(3)):
             with c:
                 st.caption(g)
-                cfg['rates'][p][g][0]=num('Inputpris',cfg['rates'][p][g][0],'w_ratein'+p+g,.5)
-                cfg['rates'][p][g][1]=num('Outputpris',cfg['rates'][p][g][1],'w_rateout'+p+g,.5)
+                if p=='Claude Enterprise' and g=='Utvikling':
+                    rates=cfg['rates'][p][g]
+                    share=(rates[0]-4.)/4.
+                    standard=0<=share<=1 and abs(share*100-round(share*100))<1e-8 and abs(rates[1]-(20.+20.*share))<1e-8
+                    mode=st.selectbox('Utviklingsmodell / prismiks',['Opus / Fable (standardpris)','Egne avtalte priser'],index=0 if standard else 1,key='w_claude_dev_price_mode')
+                    if mode=='Opus / Fable (standardpris)':
+                        share=st.slider('Fable-andel av input og output (%)',0,100,round(100*share) if standard else 100,key='w_claude_fable_share')/100
+                        cfg['rates'][p][g]=claude_development_rates(share)
+                        st.caption(f'Opus {100*(1-share):.0f} % / Fable {100*share:.0f} %: USD {cfg["rates"][p][g][0]:.2f} input / {cfg["rates"][p][g][1]:.2f} output per million.')
+                    else:
+                        cfg['rates'][p][g][0]=num('Inputpris',rates[0],'w_ratein'+p+g,.5)
+                        cfg['rates'][p][g][1]=num('Outputpris',rates[1],'w_rateout'+p+g,.5)
+                else:
+                    cfg['rates'][p][g][0]=num('Inputpris',cfg['rates'][p][g][0],'w_ratein'+p+g,.5)
+                    cfg['rates'][p][g][1]=num('Outputpris',cfg['rates'][p][g][1],'w_rateout'+p+g,.5)
     st.markdown('**Credits per bruker per måned ved 1×, 5× og 10×**')
     for p in cfg['credits']:
         st.write(p)
@@ -558,7 +658,7 @@ with st.expander('2. Differensiert token- og Credit-forbruk',expanded=False):
                 for i,x in enumerate((1,5,10)):
                     cfg['credits'][p][g][i]=num(f'{x}×',cfg['credits'][p][g][i],f'w_cred{p}{g}{i}',100.)
                 if sorted(cfg['credits'][p][g])!=cfg['credits'][p][g]: st.error('Credits må være ikke-avtakende mellom 1×, 5× og 10×.')
-    st.caption('Credits interpoleres lineært fra 0, 1, 5 og 10×, og ekstrapoleres med siste stigning over 10×. Dette er ikke en omregning fra tokens. Standardmodellpriser tilsvarer Sonnet/Sol for tekst og analyse, Opus/Astra for utvikling, som illustrative standardverdier.')
+    st.caption('Credits interpoleres lineært fra 0, 1, 5 og 10×, og ekstrapoleres med siste stigning over 10×. Dette er ikke en omregning fra tokens. Standardmodellpriser tilsvarer Sonnet/Sol for tekst og analyse og Fable/Astra for utvikling. Sett Fable-andelen til 0 % for å gjenskape tidligere Opus/Astra-scenario. Priser avlest 30.11.2026; Fable og Astra krever relevant modelltilgang og avtale. Ingen automatisk kobling til kvalitetsvalget.')
 
 if any(v != sorted(v) for profiles in cfg['credits'].values() for v in profiles.values()):
     st.error('Korriger Credit-forutsetningene før beregning.')
@@ -599,6 +699,12 @@ if gate:
 else:
     st.caption('Kvalitetsfilter er av. Økonomiske resultater gjelder også alternativer med uavklarte eller ikke oppfylte krav.')
 active={s:scenarios[s] for s in chosen}
+if cost_view=='Systemtilpasset forbrukssammenligning':
+    mult=show_adjusted_cost(cfg,active,levels,selected,xmax,gate,opts)
+    state={'config':cfg,'custom':custom,'levels':levels,'selected':selected,'xmax':xmax,'chosen':list(qualification['Alternativ']),'quality':{'requirements':requirements,'evidence':evidence,'gate':gate,'benchmark':benchmark},'consumption_factors':mult,'cost_view':cost_view}
+    st.download_button('Systemtilpasset scenario (.json)',json.dumps(state,ensure_ascii=False,indent=2),file_name='ki_systemtilpasset_scenario.json',mime='application/json')
+    st.markdown('Prisgrunnlag: [OpenAI Enterprise rate card](https://help.openai.com/en/articles/20001415-chatgpt-rate-card-enterprise-token-based-pricing) · [Anthropic modellpriser](https://platform.claude.com/docs/en/about-claude/pricing). Standardpriser, ikke bekreftede avtalevilkår.')
+    st.stop()
 color_map={s:PALETTE[list(scenarios).index(s)%len(PALETTE)] for s in chosen}
 parts=pd.DataFrame([{'Alternativ':s,**cost(cfg,a,levels)} for s,a in active.items()]); parts['Totalt']=parts[list(COLORS)].sum(axis=1)
 
@@ -727,7 +833,7 @@ with st.expander('Samlet vurdering og konklusjon',expanded=True):
 st.subheader('Eksporter scenario')
 st.caption('Scenario-JSON inneholder også benchmarkverdiene og kildeopplysningene. Del bare data du har rett til å videreformidle. Ikke del filer med fortrolige opplysninger.')
 def csv(df): return df.to_csv(index=False,sep=';',decimal=',').encode('utf-8-sig')
-state={'config':cfg,'custom':custom,'levels':levels,'selected':selected,'xmax':xmax,'chosen':list(qualification['Alternativ']),'quality':{'requirements':requirements,'evidence':evidence,'gate':gate,'benchmark':benchmark}}
+state={'config':cfg,'custom':custom,'levels':levels,'selected':selected,'xmax':xmax,'chosen':list(qualification['Alternativ']),'quality':{'requirements':requirements,'evidence':evidence,'gate':gate,'benchmark':benchmark},'cost_view':cost_view,'consumption_factors':{p:{g:st.session_state.get('w_consumption_'+p+g,opts.get('consumption_factors',{}).get(p,{}).get(g,1.)) for g in GROUPS} for p in PLATFORMS}}
 c=st.columns(4)
 with c[0]: st.download_button('Scenario (.json)',json.dumps(state,ensure_ascii=False,indent=2),file_name='ki_scenario.json',mime='application/json')
 with c[1]: st.download_button('Kostnader (.csv)',csv(parts),'kostnader.csv','text/csv')
@@ -736,7 +842,7 @@ with c[3]: st.download_button('Kurvedata (.csv)',csv(curve_df),'kostnadskurver.c
 st.download_button('Modell- og kravvurdering (.csv)',csv(qualification),'modellkrav.csv','text/csv')
 st.download_button('Marginalkostnader (.csv)',csv(slopes),'marginalkostnader.csv','text/csv')
 with st.expander('Kilder og metodiske avgrensninger'):
-    st.markdown('''Illustrativt prisgrunnlag datert 29.11.2026. Sjekk aktuelle priser og avtaler før beslutning.
+    st.markdown('''Illustrativt prisgrunnlag datert 29.–30.11.2026. Sjekk aktuelle priser og avtaler før beslutning.
 - [Microsoft – norske organisasjonspriser](https://www.microsoft.com/nb-no/copilot/pricing/enterprise) og [Copilot Credits](https://learn.microsoft.com/en-us/microsoft-365/copilot/usage-based-billing-copilot-credits-cost)
 - [Claude – abonnement](https://claude.com/pricing) og [modellpriser](https://platform.claude.com/docs/en/about-claude/pricing)
 - [OpenAI – Enterprise](https://openai.com/business/pricing/) og [tokenbasert prisoversikt](https://help.openai.com/en/articles/20001415-chatgpt-rate-card-enterprise-token-based-pricing)
