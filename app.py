@@ -89,6 +89,7 @@ def show_marginal_costs(config, active, levels, selected, ks):
                'Faste setekostnader, fast drift og konstant forbruk faller bort ved derivasjon.')
     fixed=[g for g in GROUPS if g not in selected]
     st.write('Varierer med x: **'+', '.join(selected)+'**. Holdes konstant: **'+(', '.join(fixed) if fixed else 'ingen brukergrupper')+'**.')
+    st.write('Eksempel: hvis årskostnaden er 2 mill. ved x=1 og 2,4 mill. ved x=2, er gjennomsnittlig stigning 400 000 kr/år per x-enhet i intervallet. En horisontal marginalkostnadskurve betyr konstant stigning i totalkostnaden, ikke konstant totalkostnad. Tabellen Fra x/Til x angir intervallet der stigningen gjelder.')
     xx,series,slopes=marginal_series(config,active,levels,selected,ks)
     fig,groups=strategy_curve_chart(xx,series,width=2.5,hover='x=%{x:.3f}<br>%{y:,.0f} kr/år per x-enhet<extra>%{fullData.name}</extra>')
     fig.update_layout(xaxis_title='x – forbruksindeks',yaxis_title='NOK/år per ekstra x-enhet',height=420,legend=dict(orientation='h',y=-.25),margin=dict(t=10,b=115))
@@ -161,10 +162,50 @@ def harness_method(suite):
     st.dataframe(pd.DataFrame([{'Benchmark':b['name'],'Evalueringsmiljø':harness_group(b),'Tolkning':HARNESS.get(b['id'],('', 'Uavklart', ''))[1],'Metodekilde':HARNESS.get(b['id'],('', '',b.get('source','')))[2]} for b in suite['benchmarks']]),hide_index=True,use_container_width=True)
     st.caption('Klassifiseringen er en analytisk inndeling basert på publisert metodikk, ikke en kildesertifisering av hver måling. Datasettet mangler full kjøringskonfigurasjon. WebDev kan ha ulike harness; Text Arena og WebDev grupperes etter primært evalueringssignal. Agent Arena chat og overall overlapper.')
 
+def explain_agent_index():
+    st.markdown('**Agent Arena Index (overall): hva er et indekspoeng?**')
+    st.write('Arena vurderer modeller som styrer agenter i reelle brukerøkter. Indeksen sammenfatter fire signaler: bekreftet oppgaveløsning, positive mot negative tilbakemeldinger, evne til å følge korrigeringer og gjenoppretting etter feil i terminalkommandoer (Bash). Høyere score er bedre.')
+    st.write('Arena standardiserer signalene og forankrer skalaen til etablerte modeller. Gjennomsnittet i juli 2026 ble opprinnelig satt til omtrent 1 000 poeng. Ett indekspoeng tilsvarer 1/1 000 av et standardavvik på den standardiserte signalskalaen. 1 300 betyr derfor ikke 130 %, antall riktige svar eller summen av benchmarkene i denne appen. Indeksen har ingen fast øvre grense; 1 000 er en historisk referanse, ikke et beståttkrav.')
+    st.markdown('[Arena – beregning og skala](https://arena.ai/blog/introducing-the-agent-arena-index) · [Definisjon av signalene](https://arena.ai/resources/agent-arena-signals)')
+    st.caption('Agent Arena beskriver ytelse i Arenas agentmiljø. Det er ikke en direkte måling av en lisensiert plattform, av ren tekstkvalitet eller av oppgaveløsning i din virksomhet.')
+
+
+def platform_reading_help():
+    with st.expander('Slik leser du tilgangstabellene – begreper og avgrensninger'):
+        st.write('En rad er en bestemt funksjon eller rettighet; en kolonne er en av de sammenlignede lisensene. Bruk tabellene til å finne hva en ansatt eller virksomhet kan få tilgang til, ikke til å rangere kvalitet. Grønt betyr tilgang, ikke gratis bruk, ubegrenset kapasitet eller at funksjonen er like god hos alle. Gult betyr en konkret begrensning; oransje at en egen rettighet eller avtale kreves; rødt utilgjengelig; grått utilstrekkelig dokumentert. Kontroller cellemerknader og kilder.')
+        st.markdown("""**Modeller og arbeidsflater:** En modell er KI-motoren; en plattform er tjenesten rundt den. Resonneringsinnsats er hvor mye beregning modellen bruker på å løse en oppgave. En arbeidsflate er f.eks. chat, en kodeagent eller Word. Tilgang i én arbeidsflate betyr ikke tilgang i alle.
+
+**Agenter og integrasjon:** En agent kan planlegge og gjennomføre flere trinn med verktøy. Harness er programvaren som gir modellen instrukser, kontekst, verktøy og arbeidsflyt. En konnektor kobler til en datakilde eller tjeneste. API er et programmert grensesnitt; REST er en vanlig API-stil. MCP (Model Context Protocol) standardiserer kobling av modeller/agentmiljøer til verktøy og data. RAG (retrieval-augmented generation) henter relevant kildemateriale til modellens kontekst før svar. OAuth gir avgrenset autorisert tilgang; indeksering bygger en søkbar representasjon av data. Synkroniserte konnektorer indekserer data; fødererte konnektorer henter informasjon gjennom en kobling ved behov.
+
+**Utvikling:** Low-code betyr visuell eller deklarativ utvikling med lite kode; IDE er et utviklingsmiljø; CLI er kommandolinje; SDK er utviklerverktøy og biblioteker; Git er versjonskontroll; hosting/runtime er miljøet der en app eller agent kjører. Computer Use automatiserer et grafisk brukergrensesnitt.
+
+**Microsoft:** Graph er et grensesnitt for Microsoft 365-data og relasjoner. Work IQ er Microsofts kontekst- og verktøylag for arbeid. Copilot Studio brukes til agentutvikling; Power Platform til apper, automatisering og data; Foundry til KI-modeller, agenter og evaluering i Azure. Agent 365 gjelder styring av agenter. De er ikke nødvendigvis inkludert i samme lisens.
+
+**Sikkerhet:** Tenant er virksomhetens logiske miljø. Entra ID styrer identiteter; SSO er felles pålogging; MFA er flerfaktorautentisering. DLP er forebygging av datalekkasje; SIEM samler og analyserer sikkerhetshendelser; eDiscovery er søk og bevaring av elektronisk materiale. Purview gjelder bl.a. datastyring og etterlevelse. SAM er SharePoint Advanced Management; ALM gjelder forvaltning av applikasjoners livsløp. Lagringssted og inferenssted er forskjellige: data kan lagres ett sted og behandles i et annet. Ingen av dem er alene bevis for at virksomhetens sikkerhetskrav er oppfylt.""")
+        st.caption('Søk filtrerer rader etter tekst, og temaområder velger hvilke tabeller som vises. Filtrering endrer ikke tilgangsvurderingene. Produktopplysninger er daterte og må kontrolleres mot faktisk lisens, tenant, policy og avtale.')
+
+
 def show_benchmarks():
     st.title('Modellkapasitet – vektet sammenligning')
     st.caption('Forhåndsutfylt øyeblikksbilde, 29.11.2026. Ingen løpende datainnhenting, API-kall eller registrering. Modellmålinger er ikke målinger av abonnementene.')
     st.info('Velg en behovsprofil, eller tilpass vektene selv. En modell kan være sterk på én test og svakere på en annen. Vektet score er et brukerdefinert beslutningsmål, ikke en vitenskapelig generell intelligensindeks.')
+    st.write('Start gjerne med Balansert, uten å endre noe. En benchmark er en standardisert test eller evalueringsmetode som gir et sammenlignbart resultat innen et bestemt område. En behovsprofil er en forhåndsvalgt kombinasjon av testvekter, ikke en faktisk måling av de ansattes behov.')
+    with st.expander('Hva måler de ni benchmarkene?'):
+        st.markdown("""| Benchmark | Hva måles? | Rå måleenhet |
+|---|---|---|
+| Agent Arena – overall | Samlet agentytelse i Arenas brukerøkter, på tvers av oppgavetyper. | Indekspoeng |
+| Agent Arena – chat | Agentytelse i samtaleoppgaver; inngår i samme evalueringsfamilie som overall. | Indekspoeng |
+| Text Arena – overall | Menneskers preferanser mellom tekstresponser. | Rating (relativ vurderingsskala) |
+| ARC-AGI-2 | Evne til å utlede ukjente regler fra eksempler og løse abstrakte mønsteroppgaver. | Prosent |
+| GPQA Diamond | Vanskelige vitenskapelige flervalgsspørsmål. | Prosent riktige svar |
+| FrontierMath nivå 1–3 | Avanserte matematikkoppgaver, med beregningsverktøy i testoppsettet. | Prosent |
+| OTIS Mock AIME | Konkurransematematikk med korte svar. | Prosent |
+| Code Arena (WebDev) | Brukerpreferanser mellom genererte webapplikasjoner. | Rating |
+| SimpleQA Verified | Korte faktaspørsmål uten eksternt søk i standardoppsettet. | Prosent |
+
+Høyere resultat er bedre i alle disse testene, men råpoeng kan ikke legges sammen direkte. Tekstpreferanse er ikke det samme som faktakorrekthet. Agent Arena overall og chat overlapper delvis; vektlegging av begge kan gi agentytelse ekstra betydning.""")
+        explain_agent_index()
+    st.caption('Tips: Velg en behovsprofil og les testbeskrivelsene før du endrer vekter. Å velge en modell i visningen endrer ikke normaliseringsskalaen eller de andres score.')
     if 'multi_suite' not in st.session_state: st.session_state.multi_suite=copy.deepcopy(SUITE)
     suite=st.session_state.multi_suite; bs=suite['benchmarks']; models=sorted({m for b in bs for m in b['values']})
     preset=st.selectbox('Velg behovsprofil',list(PRESETS),key='multi_preset')
@@ -178,12 +219,14 @@ def show_benchmarks():
         for b in bs: st.session_state['multi_w_'+b['id']]=int(PRESETS[preset].get(b['id'],0))
     with st.expander('Benchmarkmiljø og harness engineering'):
         harness_method(suite)
+    st.caption('Grunnvektene angir relativ betydning. Eksempel: 20 og 10 gir den første testen dobbelt så stor betydning som den andre. Summen trenger ikke være 100. Klikk Bruk vekter for å beregne resultatene på nytt. Profilbytte erstatter tidligere manuelle vekter.')
     with st.form('multi_weight_form'):
         st.markdown('**Juster vektene** (0 = utelat testen; normaliseres til 100 %)')
         cols=st.columns(2)
         vals={}
         for i,b in enumerate(bs):
             with cols[i%2]: vals[b['id']]=st.slider(b['name'],0,100,step=1,key='multi_w_'+b['id'],help=harness_group(b)+' | '+b['dimension']+' – '+b['note'])
+        st.caption('En test med grunnvekt 0 påvirker ikke rangeringen. Text Arena, FrontierMath og SimpleQA Verified er utelatt i de brede standardprofilene fordi utdraget har begrenset datadekning. I spesialprofilene er også andre tester satt til null for å isolere én kapasitet.')
         st.markdown('**Valgfritt: vektlegg evalueringsmiljø (harness)**')
         st.caption('100 % = nøytral faktor (1×); 200 % = dobbel relativ vekt; 0 % = utelat miljøet. Faktorene multipliserer benchmarkvektene, ikke modellscoren. De er prioriteringer, ikke estimater av harness-effekt. Ved profilbytte nullstilles faktorene til 1×.')
         hcols=st.columns(2)
@@ -203,6 +246,7 @@ def show_benchmarks():
     st.markdown('**Aktive vekter etter justering av evalueringsmiljø**')
     st.latex(r'\widetilde w_j=\frac{w_j a_{g(j)}}{\sum_k w_k a_{g(k)}}')
     st.caption('w er grunnvekt, a er miljøfaktor, g(j) er benchmarkens miljø. Summen av effektive vekter er 100 %. Null i grunnvekt forblir null. Standard nullvekter skyldes manglende datadekning, ikke faglig irrelevans.')
+    st.write('Eksempel: to tester med grunnvekt 50 hver og miljøfaktor 2 og 1 får effektive vekter 66,7 % og 33,3 %. Hvis bare én test har positiv vekt, får den fortsatt 100 % uansett positiv miljøfaktor. Diagrammet over miljøfordeling viser andel av benchmarkvekten, ikke hvor mye av modellens ytelse som skyldes harness.')
     wf=pd.DataFrame([{'Benchmark':b['name'],'Evalueringsmiljø':harness_group(b),'Grunnvekt':base.get(b['id'],0),'Miljøfaktor (×)':factors.get(harness_group(b),1.),'Vekt (%)':100*weights.get(b['id'],0)/total} for b in bs])
     st.dataframe(wf,hide_index=True,use_container_width=True)
     group_frame=wf.groupby('Evalueringsmiljø',sort=False)['Vekt (%)'].sum().reindex(HARNESS_GROUPS,fill_value=0).reset_index()
@@ -212,6 +256,8 @@ def show_benchmarks():
     if not selected: st.warning('Velg minst én modell.'); return
     result=ranking(suite,weights,selected); frame=pd.DataFrame([{k:v for k,v in r.items() if k!='Bidrag'} for r in result]); full=frame[frame['Vektet score'].notna()]
     st.subheader('Vektet score og datadekning')
+    st.write('Alle testresultater omregnes først til en felles skala fra 0 til 100. Prosentresultater beholdes; rating og indekspoeng omregnes med faste, valgte ankre. Eksempel: Agent Arena har ankre 800 og 1 500; 1 150 rå indekspoeng blir 50 normaliserte poeng. Verdier utenfor ankrene avgrenses til 0 eller 100. Dette er vår verdiskala, ikke Arenas prosentresultat.')
+    st.caption('Hver farget del av stolpen er testens bidrag: normalisert score ganger effektiv vekt. Eksempel: score 90 og vekt 20 % gir 18 poeng. Summen er vektet score, ikke prosent av arbeidsoppgaver som blir løst. Dekning er andelen av aktiv vekt med kjent resultat.')
     if len(full):
         fig=go.Figure()
         for b in bs:
@@ -223,6 +269,7 @@ def show_benchmarks():
     st.dataframe(frame.style.format({'Vektet score':'{:.2f}','Dekning (%)':'{:.1f}','Nedre grense':'{:.2f}','Øvre grense':'{:.2f}'},na_rep='—'),hide_index=True,use_container_width=True)
     st.caption('Bare modeller med 100 % vektet datadekning rangeres. Grenseintervallet for øvrige viser matematisk mulig score hvis ukjente normaliserte verdier ligger mellom 0 og 100; det er ikke et statistisk konfidensintervall. Ingen manglende målinger imputeres.')
     st.subheader('Sensitivitet for evalueringsmiljø')
+    st.write('Sammenlign rangeringen med og uten de ekstra miljøfaktorene. Like søyler betyr at faktorene ikke endrer den vektede scoren. Forskjell betyr endret vekting av testene, ikke målt endring av en modell.')
     original=ranking(suite,base,selected)
     before={r['Modell']:r['Vektet score'] for r in original}
     comp=pd.DataFrame([{'Modell':r['Modell'],'Uten miljøjustering':before[r['Modell']],'Med miljøjustering':r['Vektet score']} for r in result])
@@ -234,6 +281,7 @@ def show_benchmarks():
     st.dataframe(comp,hide_index=True,use_container_width=True)
     st.caption('Endring i score skyldes endrede prioriteringer, ikke at modellen eller harness faktisk er blitt endret. Bare modeller med komplett datadekning under begge vektinger vises i diagrammet.')
     st.subheader('Benchmark for benchmark')
+    st.write('Tabellen viser opprinnelige måleenheter, mens fargekartet viser normalisert score 0–100. Mørkere blå betyr høyere normalisert score. Tomt felt betyr at resultatet ikke finnes i datasettet. Velg én benchmark nedenfor for å se de opprinnelige verdiene i dens egen enhet.')
     raw=pd.DataFrame([{'Modell':m,**{b['name']:b['values'].get(m) for b in bs}} for m in selected])
     st.dataframe(raw,hide_index=True,use_container_width=True)
     normal=pd.DataFrame([{'Modell':m,**{b['name']:normalise(b['values'].get(m),b) for b in bs}} for m in selected]).set_index('Modell')
@@ -245,6 +293,8 @@ def show_benchmarks():
     st.caption(b['note']+' | '+b['date']+' | '+b['license'])
     st.markdown(f"[Originalkilde]({b['source']}) · [Avlest utdrag]({b['via']})")
     st.subheader('Resonneringsinnsats – separat, konfigurasjonsspesifikk måling')
+    explain_agent_index()
+    st.caption('Low, Medium, High, Extra high og Max er leverandør-/testkonfigurasjoner for resonneringsinnsats. De er ikke like store beregningsmengder hos alle modeller. Manglende søyler betyr manglende observasjon; diagrammet anslår ikke resultat ved en ukjent innsats.')
     effort=pd.DataFrame([{'Modell':m,'Innsats':e,'Indekspoeng':v} for m,row in BENCHMARK['models'].items() for e,v in row['scores'].items()])
     st.plotly_chart(px.bar(effort,x='Modell',y='Indekspoeng',color='Innsats',barmode='group',category_orders={'Innsats':BENCHMARK['efforts']}),use_container_width=True)
     st.caption('Agent Arena 22.11.2026. Ikke koblet til familiepoengene over som om alle benchmarkene var kjørt på samme innsatsnivå.')
@@ -319,6 +369,7 @@ def show_portfolios():
     suite=st.session_state.get('multi_suite',SUITE)
     weights=st.session_state.get('multi_weights',PRESETS['Balansert'])
     models=sorted({m for b in suite['benchmarks'] for m in b['values']})
+    st.write('En modellportefølje er et sett av modeller som antas tilgjengelige gjennom én eller flere lisenser. Først finner vi den beste enkeltmodellen for hele testsettet. Deretter lar vi hver test få sitt beste kjente modellresultat. For eksempel: to like vektede tester, modell A scorer 90 og 70, modell B scorer 70 og 90. Beste enkeltmodell gir 80, porteføljen gir 90 og tilleggspotensialet er 10 poeng. Dette forutsetter at oppgavene kan fordeles riktig.')
     with st.expander('Matematisk metode',expanded=True):
         st.latex(r's_j=f_j(m,h,r)')
         st.latex(r'\widetilde w_j=\frac{w_j a_{g(j)}}{\sum_k w_k a_{g(k)}}')
@@ -343,6 +394,7 @@ def show_portfolios():
         st.caption('Eksemplet sammenligner Astra og Fable, og forutsetter tilgang til begge. Ved balanserte standardvekter samsvarer tallene med Word- og PowerPoint-tillegget.')
     st.info('Forhåndsvalg er illustrative modellporteføljer, ikke bekreftede lisensrettigheter. Copilot kan ha flere leverandører, men tilgang avhenger av arbeidsflate, tenant, region, policy og eventuelt forbruk. Basic er uavklart. Velg bare modeller som kan brukes til de relevante oppgavene når du vurderer egen virksomhet.')
     presets={'Copilot Basic':[], 'Copilot Premium':['GPT-6.2 Astra','GPT-6.2 Sol','Claude Sonnet 5.5','Claude Opus 5.5','Claude Fable 5.2'], 'ChatGPT Enterprise':['GPT-6.2 Astra','GPT-6.2 Sol'], 'Claude Enterprise':['Claude Sonnet 5.5','Claude Opus 5.5','Claude Fable 5.2']}
+    st.caption('Velg modellene som skal inngå i hver plattform, og trykk Bruk modellporteføljer. Tomt valg betyr uavklart eller ingen modeller i dette scenarioet, ikke at plattformen har null kvalitet. Kombinasjonen ChatGPT + Claude består automatisk av unionen av de to valgte porteføljene.')
     with st.form('portfolio_form'):
         choices={}
         for p,default in presets.items():
@@ -395,6 +447,7 @@ def show_portfolios():
         st.caption('Hvis alle modeller har kjent score på en test, er u_j lik høyeste kjente score. Hvis ingen har kjent score, brukes 0 bare i den matematiske nedre grensen; dette er ikke et målt nullresultat. Gevinstgrensene tar også hensyn til ukjent score for enkeltmodellene. Vektet dekning angir andel av aktiv benchmarkvekt der minst én valgt modell har et kjent resultat, ikke andel komplette modellmålinger.')
         st.dataframe(frame,hide_index=True,use_container_width=True)
     st.caption('Modellporteføljene er scenarioer for tilgang, ikke en måling eller rangering av plattformene som helhet.')
+    st.caption('Detaljtabellen viser hvilken modell som vinner hver test, dens normaliserte score og bidraget til porteføljens total. Vektet dekning for en portefølje kan være 100 % selv om noen enkeltmodeller mangler resultater.')
     p=st.selectbox('Vis beste målte modell per benchmark',list(choices),index=1,key='portfolio_detail')
     if results[p]: st.dataframe(pd.DataFrame(results[p]['rows']),hide_index=True,use_container_width=True)
     st.download_button('Porteføljeresultat (.csv)',frame.to_csv(index=False,sep=';',decimal=',').encode('utf-8-sig'),'modellportefoljer.csv','text/csv')
@@ -423,6 +476,7 @@ def show_dual_cost(cfg, levels, selected, xmax, gate):
     st.subheader('Flermodellstrategi: Premium mot parallelle Enterprise-lisenser')
     st.caption('Separat økonomisk scenario. Brukerantall, priser, forbruk og faste driftskostnader kommer fra de samme innstillingene som ovenfor. Ingen automatisk kvalifisering av modellporteføljene; sammenlign faktisk tilgang før beslutning.')
     if gate: st.info('Dette tilleggsdiagrammet er ikke omfattet av kvalitetsfilteret ovenfor. Resultatet er kun et kostnadseksempel.')
+    st.write('Her sammenligner vi én tilleggslisens (Premium, Claude eller ChatGPT) med to tilleggslisenser (ChatGPT og Claude) til de samme ansatte. Ved 50 % Claude går halvparten av tokenvolumet til Claude og halvparten til ChatGPT; begge lisensprisene betales. Dette er ikke det samme som Egen kombinasjon, hvor hver ansatt bare får én hovedplattform.')
     target=st.radio('Omfang av tilleggslisens',['Alle ansatte','Kun spesialister (Basic til tekst)'],horizontal=True,key='w_dual_scope')!='Alle ansatte'
     st.write('For hver gruppe med dobbeltlisens: fordel det samme samlede tokenforbruket mellom Claude og ChatGPT. Begge seter betales; forbruket telles bare én gang. Delingen gjelder både input og output.')
     with st.form('dual_form'):
@@ -518,6 +572,7 @@ def show_adjusted_cost(cfg, active, levels, selected, xmax, gate, opts):
                     except (TypeError,ValueError): prior=1.
                     mult[p][g]=st.number_input(g+' – faktor',min_value=0.,max_value=10.,value=prior,step=.1,key='w_consumption_'+p+g)
         st.form_submit_button('Bruk forbruksfaktorer',type='primary')
+    st.write('Eksempel: dersom råforbruket er 2 mill. inputtokens og 0,4 mill. outputtokens per måned, gir faktor 0,5 henholdsvis 1 og 0,2 mill. tokens. Dette forutsetter at arbeidsmengden kan løses med halvparten av ressursene; det er ikke et målt effektivitetsresultat. Faktor 1 på alle felt gjenskaper råmodulen, også for Credits. Endre først når du har en begrunnet antakelse eller vil undersøke følsomheten.')
     adj=consumption_adjusted_config(cfg,mult)
     st.latex(r'V_{pg}=12\,n_{pg}\,x_g\,k_{pg}\,e\,(t_g^{in}p_{pg}^{in}+t_g^{out}p_{pg}^{out})')
     st.caption('n = brukere, x = aktivitetsfaktor, k = relativt forbruk, e = NOK/USD, t = månedlige referansetokens i millioner, p = USD per million. For Credits skaleres den eksisterende Credit-kurven med k. Fast kostnad er uendret.')
@@ -531,8 +586,10 @@ def show_adjusted_cost(cfg, active, levels, selected, xmax, gate, opts):
     fig.add_bar(y=frame['Alternativ'],x=frame['Systemtilpasset (NOK/år)'],name='Systemtilpasset forbruk',orientation='h',marker_color='#69AFA1')
     fig.update_layout(barmode='group',xaxis_title='Årlig merkostnad (NOK)',yaxis=dict(autorange='reversed'),height=max(350,65*len(frame)+90),legend=dict(orientation='h',y=-.2),margin=dict(b=80))
     st.plotly_chart(fig,use_container_width=True)
+    st.caption('Blått og grønt i dette stolpediagrammet skiller rå og systemtilpasset beregning, ikke leverandører. Endring = systemtilpasset minus rå kostnad; negativt betyr lavere beregnet kostnad enn i råscenarioet.')
     st.dataframe(frame.style.format({k:lambda x:fmt(x) for k in frame.columns[1:]}),hide_index=True,use_container_width=True)
     if selected and xmax>0:
+        st.write('x=1 er valgt referansearbeidsmengde; forbruket følger i tillegg de plattform- og profilspesifikke faktorene over. Krysningspunkter viser lik kostnad ved samme antatte arbeidsmengde. Det er ikke en garanti for at alternativene faktisk løser like mange oppgaver.')
         st.subheader('Systemtilpassede kostnadskurver')
         xs=knots(levels,selected,xmax)
         fig, overlap = strategy_curve_chart(xs,{name:[total(adj,a,factors_at(levels,selected,x)) for x in xs] for name,a in active.items()})
@@ -553,18 +610,32 @@ def show_adjusted_cost(cfg, active, levels, selected, xmax, gate, opts):
 
 
 page=st.sidebar.radio('Velg analyseområde',['Modellkapasitet og vekter','Modellporteføljer','Funksjonstilgang og arkitektur','Kostnadssimulering'],key='app_page')
+with st.sidebar.expander('Start her – hva skal jeg velge?'):
+    st.markdown("""**1. Modellkapasitet og vekter:** Undersøk modellstyrker; standardvektene er et ferdig eksempel.
+
+**2. Modellporteføljer:** Se mulig tilleggspotensial fra flere modeller med samme vekter som i punkt 1.
+
+**3. Funksjonstilgang og arkitektur:** Undersøk hva lisensene faktisk gir rett til. Kapasitet og tilgang er forskjellige ting.
+
+**4. Kostnadssimulering:** Angi ansatte, pris og forbruk; sammenlign økonomiske scenarioer. Bruk standardverdiene først. Rå sammenligning holder referansetokens like, systemtilpasset sammenligning lar forbruk variere.
+
+Du trenger ikke fylle ut alle felt. Forhåndsinnstillingene er illustrative, ikke anbefalinger. Analysene gir støtte til en beslutning, ikke en automatisk anbefaling. Kvalitetsfilteret i kostnadsdelen er valgfritt og bruker en separat Agent Arena-indeks.""")
 st.sidebar.caption('Privat initiativ. Ikke registrer fortrolige opplysninger i en offentlig skyinstans.')
 st.sidebar.caption('Ingen kontinuerlig oppdatering eller ekstern datainnhenting. Data er forhåndsutfylt; endringer skjer på forespørsel i den aktive økten.')
 if page!='Kostnadssimulering':
     if page=='Modellkapasitet og vekter': show_benchmarks()
     elif page=='Modellporteføljer': show_portfolios()
-    else: show_platforms()
+    else:
+        platform_reading_help()
+        show_platforms()
     st.stop()
 
 if 'preset' not in st.session_state: st.session_state.preset=copy.deepcopy(DEFAULT)
 with st.sidebar:
     st.header('Scenario')
     cost_view=st.radio('Kostnadsmodul',['Rå token- og Credit-sammenligning','Systemtilpasset forbrukssammenligning'],index=int(st.session_state.get('import_options',{}).get('cost_view')=='Systemtilpasset forbrukssammenligning'),key='w_cost_view')
+    st.caption('Velg rå sammenligning for like tokenvolumer, eller systemtilpasset for å justere ressursforbruket per plattform. Begge bruker de samme prisene og brukergruppene. Du kan begynne med standardscenarioet.')
+    st.caption('Import: last opp en tidligere eksportert kostnadsscenario-JSON og trykk Bruk importert scenario. Tilbakestill gjenoppretter kostnadsdelens standardverdier; den tilbakestiller ikke modellanalysens egne benchmarkvekter.')
     uploaded=st.file_uploader('Last inn scenario (.json)',type='json')
     if st.button('Bruk importert scenario',disabled=uploaded is None):
         try:
@@ -595,6 +666,7 @@ with st.sidebar:
     cfg=copy.deepcopy(st.session_state.preset)
     opts=st.session_state.get('import_options',{})
     st.subheader('Brukergrupper')
+    st.caption('Tekst = f.eks. korrektur, oversettelse og oppsummering. Analyse = f.eks. utredning, beregninger og dataanalyse. Utvikling = f.eks. programmering, agent- og apputvikling. Fordel hver ansatt etter hovedbehov én gang; dette er forenklede brukerprofiler, ikke stillingstitler.')
     for g in GROUPS:
         cfg['counts'][g]=st.number_input(g+' – antall ansatte',min_value=0,value=int(cfg['counts'][g]),step=1,key='w_count'+g)
     N=sum(cfg['counts'].values())
@@ -604,6 +676,7 @@ with st.sidebar:
     levels={g:num(g+' – faktor',opts.get('levels',{}).get(g,1.),'w_factor'+g,.25) for g in GROUPS}
     st.caption('1× = referansevolum per bruker. Gruppene kan endres uavhengig.')
     st.subheader('Kostnadskurver')
+    st.caption('x er en dimensjonsløs multiplikator, ikke tokenantall. Ved valgt faktor 2 for Analyse er x=1 lik 2 ganger grunnreferansen, x=3 lik 6 ganger grunnreferansen. Maksimum x bestemmer hvor langt diagrammet går, ikke valgt forbruk. Velg hvilke grupper som varierer langs kurven.')
     selected=st.multiselect('Grupper som varierer med x',GROUPS,default=opts.get('selected',['Analyse','Utvikling']),key='w_selected')
     xmax=num('Maksimum x',opts.get('xmax',10.),'w_xmax',1.,100.)
     st.caption('Øvrige grupper holdes på valgt faktor. For grupper som varierer, multipliseres valgt faktor med x.')
@@ -621,6 +694,7 @@ with st.container():
     st.markdown('**Modellkapasitet ved ulik resonneringsinnsats**')
     st.caption('Forhåndsutfylt: Agent Arena Index (overall), 22.11.2026. Måler agentytelse i Arenas oppsett, ikke generell intelligens, ren tekstkvalitet eller ytelse i de fire abonnementene. Bare observerte kombinasjoner er vist. Tomt betyr manglende data, ikke null.')
     st.markdown('[Datakilde: Arena / lmarena-ai](https://huggingface.co/datasets/lmarena-ai/leaderboard-dataset/viewer/agent_capability/latest) · [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/) · Utvalg avrundet til én desimal; xHigh vises som Extra high. Ingen tilknytning til eller godkjenning fra Arena.')
+    explain_agent_index()
     qopts=opts.get('quality',{})
     imported=qopts.get('benchmark')
     # A legacy imported benchmark remains separate from the bundled Arena dataset.
@@ -675,10 +749,26 @@ with st.container():
     st.markdown('**Kvalitetskrav per brukerprofil**')
     st.caption('Velg et eventuelt minimum på samme benchmarkversjon (0 = ingen terskel). Kravet er en scenarioforutsetning, ikke en anbefalt grense. Et benchmarkresultat er ikke bevis på praktisk egnethet. Angi faktisk modell/innsats, tilgang og oppgavetest per plattform og profil. Ukjent skal ikke tolkes som godkjent.')
     qopts=opts.get('quality',{})
+    st.write('Her angis et minimum i den opprinnelige benchmarkens poeng, ikke en sum av tester og ikke den normaliserte 0–100-scoren fra modellmodulen. Standard 0 betyr at det ikke stilles noe numerisk benchmarkkrav. Et positivt tall er bare relevant dersom du vil undersøke virkningen av en bestemt terskel.')
+    st.caption(f'Aktiv referanse: {bname or "uidentifisert benchmark"} · {bversion or "ukjent versjon"} · {bdate or "udatert"}.')
+    if bname==BENCHMARK['name'] and bversion==BENCHMARK['version'] and bdate==BENCHMARK['date']:
+        st.write('For det medfølgende Agent Arena-utdraget er 1 000 et historisk referansenivå. Ved terskel 1 300 vil for eksempel en score på 1 274,5 ikke nå kravet, mens 1 342,1 når det. 1 300 er et regneeksempel, ikke en anbefaling. Se de faktiske, aktive modellverdiene nedenfor; disse kan være endret i økten.')
+    else:
+        st.info('Du bruker et annet eller endret benchmarkgrunnlag. Bruk poengskalaen til denne kilden; Arena-referansen på 1 000 og terskeleksemplet gjelder ikke automatisk.')
+    if bdata:
+        ref_scores=pd.DataFrame(bdata).sort_values('Indekspoeng',ascending=False)
+        st.caption(f'Observerte resultater i aktiv tabell: {ref_scores["Indekspoeng"].min():.1f}–{ref_scores["Indekspoeng"].max():.1f} poeng. Dette er utvalgets spenn, ikke skalaens grenser.')
+        with st.expander('Referanseverdier for å velge et minimumskrav',expanded=True):
+            st.dataframe(ref_scores.style.format({'Indekspoeng':'{:.1f}'}),hide_index=True,use_container_width=True)
+            st.write('Velg eventuelt en terskel med utgangspunkt i en modell og innsats som faktisk har vist tilstrekkelig kvalitet på virksomhetens oppgaver. Uten en slik begrunnelse kan du beholde 0. Bruk ikke en høyere terskel bare fordi en profil har flere ansatte eller fordi flere benchmarks er lagt til i en annen modul.')
+    st.caption('Med filteret avslått vises også uavklarte alternativer i økonomien. Med filteret på må hver tildelt plattform/profil oppfylle både eventuelt benchmarkkrav, tilgang og praktisk oppgavetest.')
     requirements={}
     for g,c in zip(GROUPS,st.columns(3)):
         with c: requirements[g]=st.number_input(g+' – minimum indekspoeng',min_value=0,value=int(qopts.get('requirements',{}).get(g,0)),step=10,key='w_qreq'+g)
     st.caption('Eksempelmodellene er forhåndsvalgt for å demonstrere sammenligningen, ikke som bekreftede lisensrettigheter. Basic står uavklart. Kvalitetsfilteret er av som standard, slik at økonomien kan utforskes umiddelbart.')
+    st.markdown('**Registrer dokumentasjon per plattform og brukerprofil (valgfritt)**')
+    st.write('Modell og Innsats velger hvilken målt konfigurasjon som vurderes; en tom poengverdi betyr ingen måling. Tilgang beskriver om modellen er tilgjengelig i din lisens og arbeidsflate. Velg Bekreftet begrensning bare dersom begrensningen er kjent; koden regner den som dokumentert tilgang, så oppgavetesten må avdekke om begrensningen hindrer oppgaven. Krever separat avtale eller Ikke tilgjengelig gir avslag. Oppgavetest er din egen praktiske vurdering: Bestått, Ikke bestått eller Ikke vurdert.')
+    st.caption('Ikke vurdert eller Uavklart er ikke godkjent. Eksempel: en modell kan ha nok benchmarkpoeng, men strategien er fortsatt uavklart hvis oppgavetesten ikke er gjennomført. Modell- og innsatsvalg her justerer ikke prisene automatisk.')
     rows=[]
     for g in GROUPS:
         for p in PLATFORMS:
@@ -700,6 +790,7 @@ with st.container():
     st.caption('Når filteret er aktivt, kreves bekreftet tilgang og bestått oppgavetest for alle tildelte plattform/profil-par. Valgt benchmarkterskel må også nås. Oppgavetest omfatter relevante funksjoner og øvrige virksomhetskrav. Uten filter vises alle økonomiske scenarioer, uansett egnethet. Modellvalget her endrer ikke automatisk tokenpriser eller forbruk; juster dem nedenfor ut fra avtalen og valgt modell/innsats.')
 
 with st.expander('1. Priser, avtaler og fast kostnad',expanded=False):
+    st.write('Setepris er månedlig lisenskostnad per ansatt. Fast plattformkostnad er årlig tillegg per brukt plattform, f.eks. drift eller administrasjon. Regnekursen omregner USD til NOK: 10 betyr at 1 USD regnes som 10 NOK. Credit-prisen er USD per fakturerbar Credit. Eksisterende grunnlisenser og inkludert forbruk må vurderes mot avtalen.')
     cfg['fx']=st.number_input('Regnekurs NOK per USD',min_value=.01,value=float(cfg['fx']),step=.1,key='w_fx')
     cfg['credit_usd']=num('USD per Copilot Credit',cfg['credit_usd'],'w_creditprice',.001)
     cols=st.columns(4)
@@ -714,12 +805,14 @@ with st.expander('1. Priser, avtaler og fast kostnad',expanded=False):
             st.caption(f'{seat_nok(cfg,p):,.2f} NOK per sete/mnd.')
     st.caption('Årlig plattformkostnad påløper én gang dersom minst én bruker er allokert. Slå av tokenbasert tillegg bare hvis avtalen dekker det modellerte forbruket; overforbruk er ikke automatisk beregnet.')
 with st.expander('2. Differensiert token- og Credit-forbruk',expanded=False):
+    st.write('Tokens er biter av tekst/kode som modellen behandler; de er ikke det samme som ord eller antall spørsmål. Input er det som sendes til modellen (inkludert eventuell kontekst); output er det modellen genererer, og kan omfatte fakturerbare resonneringstokens etter leverandørens vilkår. 0,2 i feltet betyr 200 000 tokens per ansatt per måned. Verdiene er illustrative referanser ved faktor 1, ikke observert forbruk.')
     st.markdown('**Referansetokens per bruker per måned (millioner)**')
     for g,c in zip(GROUPS,st.columns(3)):
         with c:
             st.write(g)
             cfg['tokens'][g][0]=num('Input',cfg['tokens'][g][0],'w_in'+g,.1)
             cfg['tokens'][g][1]=num('Output',cfg['tokens'][g][1],'w_out'+g,.05)
+    st.caption('Eksempel: 2 mill. inputtokens til 2 USD/mill. og 0,4 mill. outputtokens til 10 USD/mill. gir 8 USD per ansatt per måned før valutakurs. Årskostnaden multipliseres med 12 og antall ansatte. Caching, rabatter og inkluderte kvoter beregnes ikke automatisk.')
     st.markdown('**Tokenpriser per million tokens (USD)**')
     for p in cfg['rates']:
         st.write(p)
@@ -730,6 +823,7 @@ with st.expander('2. Differensiert token- og Credit-forbruk',expanded=False):
                     rates=cfg['rates'][p][g]
                     share=(rates[0]-4.)/4.
                     standard=0<=share<=1 and abs(share*100-round(share*100))<1e-8 and abs(rates[1]-(20.+20.*share))<1e-8
+                    st.caption('Velg hvilken andel av utviklernes tokens som prises som Fable. 0 % = bare Opus; 100 % = bare Fable (standard, samme pristrinn som Astra). 50 % gir gjennomsnitt av de to inputprisene og de to outputprisene. Dette er en tokenandel, ikke andel ansatte eller målt oppgavefordeling.')
                     mode=st.selectbox('Utviklingsmodell / prismiks',['Opus / Fable (standardpris)','Egne avtalte priser'],index=0 if standard else 1,key='w_claude_dev_price_mode')
                     if mode=='Opus / Fable (standardpris)':
                         share=st.slider('Fable-andel av input og output (%)',0,100,round(100*share) if standard else 100,key='w_claude_fable_share')/100
@@ -741,6 +835,7 @@ with st.expander('2. Differensiert token- og Credit-forbruk',expanded=False):
                 else:
                     cfg['rates'][p][g][0]=num('Inputpris',cfg['rates'][p][g][0],'w_ratein'+p+g,.5)
                     cfg['rates'][p][g][1]=num('Outputpris',cfg['rates'][p][g][1],'w_rateout'+p+g,.5)
+    st.write('Copilot Credits er Microsofts faktureringsenhet for visse agent- og kapasitetsaktiviteter; den kan ikke omregnes direkte fra tokens. Angi anslått fakturerbart forbruk per person ved aktivitetsnivå 1, 5 og 10. Appen regner mellom punktene med rette linjer og viderefører siste stigning over 10. 0 betyr ingen ekstra Credit-kostnad i scenarioet, ikke ubegrenset gratis KI eller at alle funksjoner er tilgjengelige.')
     st.markdown('**Credits per bruker per måned ved 1×, 5× og 10×**')
     for p in cfg['credits']:
         st.write(p)
@@ -777,11 +872,14 @@ with st.expander('3. Egen lisensfordeling – kombiner alle fire plattformer',ex
     if all(custom[g][PLATFORMS[0]]>=0 for g in GROUPS): scenarios['Egen kombinasjon']=custom
     else: st.error('Antall tilleggslisenser overstiger antall ansatte i minst én gruppe. Egen kombinasjon utelates.')
 
+st.write('**Lisensstrategier:** Basic – alle betyr Basic til alle ansatte. Premium/Claude/ChatGPT – alle betyr den respektive tilleggsløsningen til alle. Basic + ... – spesialister betyr Basic til Tekst og den valgte tilleggsløsningen til Analyse og Utvikling. Egen kombinasjon bruker antallene du har angitt. Hver ansatt får én hovedplattform i denne delen; dobbeltlisens behandles separat.')
+st.caption('Valgene under bestemmer hvilke strategier som vises og sammenlignes, ikke antall ansatte eller kostnad per bruker.')
 chosen=st.multiselect('Alternativer som skal sammenlignes',list(scenarios),default=[s for s in opts.get('chosen',['Basic – alle','Premium – alle','Claude – alle','ChatGPT – alle','Basic + Premium – spesialister','Basic + Claude – spesialister','Basic + ChatGPT – spesialister','Egen kombinasjon']) if s in scenarios],key='w_chosen')
 chosen=[s for s in chosen if s in scenarios]
 if not chosen: st.warning('Velg minst ett alternativ.'); st.stop()
 qualification=pd.DataFrame([{'Alternativ':name,**evaluate_scenario(scenarios[name],evidence,requirements,active_benchmark)} for name in chosen])
 st.subheader('Kvalifisering før økonomisk sammenligning')
+st.write('Oppfyller krav = alle aktive plattform/profil-par er kvalifisert. Oppfyller ikke krav = minst ett par har dokumentert avslag, ikke bestått oppgavetest eller score under positiv terskel. Uavklart = dokumentasjon mangler for minst ett par, uten påvist avslag. Tallet i parentes i tabellen er antall berørte ansatte.')
 st.dataframe(qualification,hide_index=True,use_container_width=True)
 if gate:
     chosen=[name for name in chosen if evaluate_scenario(scenarios[name],evidence,requirements,active_benchmark)['Status']=='Oppfyller krav']
@@ -799,7 +897,9 @@ if cost_view=='Systemtilpasset forbrukssammenligning':
     st.stop()
 parts=pd.DataFrame([{'Alternativ':s,**cost(cfg,a,levels)} for s,a in active.items()]); parts['Totalt']=parts[list(COLORS)].sum(axis=1)
 
+st.caption('Kostnadene vises som årlig merkostnad i NOK ekskl. mva., ikke fullstendig total eierkostnad (TCO).')
 st.subheader('Brukerprofiler og kostnadsbilde')
+st.write('Sirkelen viser fordelingen av ansatte i prosent. De stablede stolpene viser årskostnaden ved valgt forbruk: fast tilgang (seter), fast plattformdrift og variabel kostnad for hver brukergruppe. Lengden av hele stolpen er totalen; fargene i dette diagrammet er kostnadskomponenter, ikke leverandørfarger.')
 col1,col2=st.columns([1,2])
 with col1:
     group_df=pd.DataFrame({'Profil':GROUPS,'Antall':[cfg['counts'][g] for g in GROUPS]})
@@ -813,6 +913,7 @@ with col2:
     st.plotly_chart(fig,use_container_width=True)
 st.dataframe(parts.style.format({k:lambda x:fmt(x) for k in [*COLORS,'Totalt']}),hide_index=True,use_container_width=True)
 
+st.caption('Neste diagram varierer forbruket mens antall ansatte, priser og lisensfordeling holdes faste.')
 st.subheader('Kostnadskurver og økonomiske krysningspunkter')
 if not selected or xmax<=0:
     st.warning('Velg minst én gruppe og en positiv maksimumsverdi for x for å beregne kurvene.')
@@ -833,6 +934,7 @@ else:
     ref=sum(cfg['counts'][g]*levels[g]*sum(cfg['tokens'][g]) for g in selected)
     st.caption(f'x = 1 betyr valgt referanse for {", ".join(selected)}. For de valgte gruppene tilsvarer dette {fmt(ref)} mill. tokens/mnd. dersom alle bruker en tokenmodell. x = 0 slår av disse gruppenes variable forbruk, ikke setekostnadene. Øvrige grupper: konstant forbruk. Credits har egne antakelser.')
     if any(levels[g]*xmax>10 for g in selected): st.warning('Kurven går utover 10× for minst én gruppe. Credits er da lineært ekstrapolert, ikke målt.')
+    st.write('En kurve viser årskostnaden ved hvert nivå av x. Den loddrette markøren ved 1 viser valgt scenario. Et krysningspunkt (diamant) betyr at to strategier har lik beregnet årskostnad ved akkurat dette nivået. Under eller over punktet kan en av dem være billigere; se kurvene. Sammenfallende intervall betyr samme kostnad i hele det angitte området. Kolonnen Til x er slutten av intervallet. Felles tokenreferanse er ikke faktisk Copilot-forbruk.')
     if not crossing_df.empty:
         crossing_df['Mill. tokens/mnd. (felles referanse)']=crossing_df['x']*ref
         st.dataframe(crossing_df.style.format({'x':'{:.4f}','Til x':'{:.4f}','Kostnad (kr/år)':lambda x:fmt(x) if pd.notna(x) else '–','Mill. tokens/mnd. (felles referanse)':'{:,.2f}'}),hide_index=True,use_container_width=True)
@@ -848,9 +950,11 @@ else:
     st.caption('Krysningspunkter er lik kostnad gitt antakelsene, ikke lik funksjonalitet eller empirisk bekreftede terskler. Sammenfallende intervaller angis separat.')
     slopes=show_marginal_costs(cfg,active,levels,selected,ks)
     intercept=pd.DataFrame([{'Alternativ':s,'Fast tilgang':cost(cfg,a,factors_at(levels,selected,0))['Fast tilgang'],'Fast plattformdrift':cost(cfg,a,factors_at(levels,selected,0))['Fast plattformdrift'],'Konstant forbruk':sum(cost(cfg,a,factors_at(levels,selected,0))[g] for g in GROUPS),'K(0)':total(cfg,a,factors_at(levels,selected,0))} for s,a in active.items()])
+    st.write('K(0) er kostnaden når forbruket til gruppene som varierer med x, settes til null. Setepris, fast drift og forbruk i grupper som ikke varierer, består. Derfor er skjæringen med y-aksen ikke nødvendigvis bare lisenskostnaden.')
     st.markdown('**Skjæring med y-aksen – K(0)**')
     st.dataframe(intercept.style.format({k:lambda x:fmt(x) for k in intercept.columns[1:]}),hide_index=True,use_container_width=True)
 
+st.caption('I en sensitivitetsanalyse endrer vi forutsetninger for å se om kostnadskonklusjonen holder. Dette er ikke en prognose eller sannsynlighetsfordeling.')
 st.subheader('Sensitivitet: analyse og utvikling hver for seg')
 a=st.selectbox('Lisensstrategi A',chosen,key='w_heat_a')
 b=st.selectbox('Lisensstrategi B',chosen,index=min(1,len(chosen)-1),key='w_heat_b')
@@ -898,6 +1002,7 @@ ma.metric('A – kr/år',fmt(ca)); mb.metric('B – kr/år',fmt(cb)); md.metric(
 with st.expander('4. Detaljert lisensfordeling og forbruk'):
     detail=pd.DataFrame([{'Alternativ':s,**r} for s,a in active.items() for r in usage(cfg,a,levels)])
     st.dataframe(detail,hide_index=True,use_container_width=True)
+    st.write('Bruk tabellen til å kontrollere antall ansatte som er tilordnet hver plattform, og samlet månedlig forbruk for den gruppen (ikke per ansatt).')
     st.caption('Tokens oppgis for tokenplattformene, Credits for Microsoft. Tomme celler betyr ikke relevant måleenhet. Tokenmengdene er scenarioestimater, også når tokenbasert tillegg er slått av.')
 
 show_dual_cost(cfg, levels, selected, xmax, gate)
@@ -907,6 +1012,7 @@ with st.expander('Samlet vurdering og konklusjon',expanded=True):
     st.markdown('**2. Differensiert tilgang.** En felles grunnløsning kan suppleres med målrettede tilleggslisenser og forbruksbaserte spesialisttjenester. Også avanserte tekstbrukere kan trenge større modellkapasitet.')
     st.markdown('**3. Kostnadsstruktur.** Når kvalitets-, funksjons- og sikkerhetskrav er oppfylt, er faste kostnader, marginalkostnader og økonomiske krysningspunkter sentrale. En løsning med høyere fast kostnad kan bli billigere ved høyt forbruk dersom marginalkostnaden er lavere. Dette avhenger av avtaler og faktisk token-/Credit-forbruk, ikke av produktnavnet.')
 
+st.caption('JSON kan brukes til å gjenoppta kostnadsscenarioet ved import. CSV-filene er resultat-/datatabeller for videre analyse i f.eks. Excel; de er ikke scenariofiler.')
 st.subheader('Eksporter scenario')
 st.caption('Scenario-JSON inneholder også benchmarkverdiene og kildeopplysningene. Del bare data du har rett til å videreformidle. Ikke del filer med fortrolige opplysninger.')
 def csv(df): return df.to_csv(index=False,sep=';',decimal=',').encode('utf-8-sig')
