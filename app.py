@@ -12,7 +12,8 @@ PALETTE=['#858585','#315F91','#426F9E','#B46F32','#CE945A','#237D69','#55A28D','
 fmt=lambda v: f'{v:,.0f}'.replace(',',' ')
 num=lambda label,v,key,step=1.,max_value=None: st.number_input(label,min_value=0.,max_value=max_value,value=float(v),step=float(step),key=key)
 
-from pages_extra import show_benchmarks, show_platforms
+from pages_extra import show_platforms
+from weighting import ranking
 
 # Preserve ordinary widgets across analysis pages. Data editor widget keys are
 # read-only in Streamlit: preserve their returned DataFrames separately instead.
@@ -38,6 +39,160 @@ def session_data_editor(frame, *, key, **kwargs):
 
 # Portfolio analysis uses the same active suite and weights as module 1.
 from weighting import SUITE, PRESETS, normalise
+
+# Harness categories describe the published evaluation setup, not the model's internal architecture.
+HARNESS_GROUPS = ['Modellnær', 'Verktøystøttet', 'Interaktiv / brukerpreferanse', 'Agentbasert']
+HARNESS = {
+    'arc2': (HARNESS_GROUPS[0], 'Direkte oppgave → svar; ingen klientverktøy i ARC Prize-verifisert test. Intern inferens kan være ukjent.', 'https://arcprize.org/policy'),
+    'gpqa': (HARNESS_GROUPS[0], 'Standardisert vitenskapelig flervalg; kontroller konkret kjøring ved behov.', 'https://epoch.ai/benchmarks/gpqa-diamond'),
+    'aime': (HARNESS_GROUPS[0], 'Standardisert matematikkoppgave og svaruttrekk; ikke en agenttest.', 'https://epoch.ai/benchmarks/otis-mock-aime-2024-2025'),
+    'fact': (HARNESS_GROUPS[0], 'Faktaspørsmål uten eksterne verktøy i standardmetoden.', 'https://epoch.ai/benchmarks/simple-qa-verified/review'),
+    'math': (HARNESS_GROUPS[1], 'FrontierMath bruker Python-verktøy og programmatisk svar; verifiser konkret testversjon.', 'https://epoch.ai/benchmarks/frontiermath-tiers-1-3-v2'),
+    'text': (HARNESS_GROUPS[2], 'Blind sammenligning av svar etter brukerpreferanser; ikke en isolert måling av rå modellvekter.', 'https://arena.ai/faq'),
+    'webdev': (HARNESS_GROUPS[2], 'Brukerpreferanser for webapper; testvarianter kan inkludere kodeharness. Full konfigurasjon mangler i utdraget.', 'https://arena.ai/blog/webdev-arena'),
+    'agent': (HARNESS_GROUPS[3], 'Orkestratormodell i agentmiljø med verktøy og andre komponenter; kausal metode forsøker å isolere bidraget.', 'https://arena.ai/blog/agent-arena-methodology'),
+    'chat': (HARNESS_GROUPS[3], 'Samtalekategori innen Agent Arena; ikke Text Arena. Overlapper delvis overall.', 'https://arena.ai/resources/agent-arena-signals'),
+}
+
+def harness_group(b):
+    return HARNESS.get(b['id'], ('Uavklart', 'Testmiljø ikke klassifisert.', b.get('source','')))[0]
+
+def effective_harness_weights(suite, base, factors):
+    """Multiply benchmark priorities by evaluation-environment factors; normalize downstream."""
+    return {b['id']: float(base.get(b['id'],0)) * float(factors.get(harness_group(b),1.)) for b in suite['benchmarks']}
+
+def harness_method(suite):
+    st.markdown('**Hva måles egentlig?**')
+    st.write('Modellnære tester, verktøystøttede tester, interaktive preferansetester og agenttester måler ulike kombinasjoner av modell, inferens og evalueringsmiljø. Ingen av dem måler nødvendigvis den ferdige Enterprise- eller Copilot-løsningen. Harness omfatter blant annet systemprompt, kontekst, RAG, verktøy, orkestrering og verifikasjon.')
+    st.latex(r's_j=f_j(m,h,r)')
+    st.caption('m = modell/versjon, h = harness og testoppsett, r = resonneringsinnsats, j = benchmark. Interne leverandørmekanismer kan være ukjente selv i modellnære tester.')
+    st.dataframe(pd.DataFrame([{'Benchmark':b['name'],'Evalueringsmiljø':harness_group(b),'Tolkning':HARNESS.get(b['id'],('', 'Uavklart', ''))[1],'Metodekilde':HARNESS.get(b['id'],('', '',b.get('source','')))[2]} for b in suite['benchmarks']]),hide_index=True,use_container_width=True)
+    st.caption('Klassifiseringen er en analytisk inndeling basert på publisert metodikk, ikke en kildesertifisering av hver måling. Datasettet mangler full kjøringskonfigurasjon. WebDev kan ha ulike harness; Text Arena og WebDev grupperes etter primært evalueringssignal. Agent Arena chat og overall overlapper.')
+
+def show_benchmarks():
+    st.title('Modellkapasitet – vektet sammenligning')
+    st.caption('Forhåndsutfylt øyeblikksbilde, 29.11.2026. Ingen løpende datainnhenting, API-kall eller registrering. Modellmålinger er ikke målinger av abonnementene.')
+    st.info('Velg en behovsprofil, eller tilpass vektene selv. En modell kan være sterk på én test og svakere på en annen. Vektet score er et brukerdefinert beslutningsmål, ikke en vitenskapelig generell intelligensindeks.')
+    if 'multi_suite' not in st.session_state: st.session_state.multi_suite=copy.deepcopy(SUITE)
+    suite=st.session_state.multi_suite; bs=suite['benchmarks']; models=sorted({m for b in bs for m in b['values']})
+    preset=st.selectbox('Velg behovsprofil',list(PRESETS),key='multi_preset')
+    # Seed draft values once per selected preset; changes in form do not rerun the app.
+    if st.session_state.get('multi_last_preset')!=preset or 'multi_base_weights' not in st.session_state:
+        st.session_state.multi_last_preset=preset
+        st.session_state.multi_base_weights=copy.deepcopy(PRESETS[preset])
+        st.session_state.multi_weights=copy.deepcopy(PRESETS[preset])
+        st.session_state.multi_harness_factors={g:1. for g in HARNESS_GROUPS}
+        for i,g in enumerate(HARNESS_GROUPS): st.session_state['multi_w_harness_'+str(i)]=100
+        for b in bs: st.session_state['multi_w_'+b['id']]=int(PRESETS[preset].get(b['id'],0))
+    with st.expander('Benchmarkmiljø og harness engineering'):
+        harness_method(suite)
+    with st.form('multi_weight_form'):
+        st.markdown('**Juster vektene** (0 = utelat testen; normaliseres til 100 %)')
+        cols=st.columns(2)
+        vals={}
+        for i,b in enumerate(bs):
+            with cols[i%2]: vals[b['id']]=st.slider(b['name'],0,100,step=1,key='multi_w_'+b['id'],help=harness_group(b)+' | '+b['dimension']+' – '+b['note'])
+        st.markdown('**Valgfritt: vektlegg evalueringsmiljø (harness)**')
+        st.caption('100 % = nøytral faktor (1×); 200 % = dobbel relativ vekt; 0 % = utelat miljøet. Faktorene multipliserer benchmarkvektene, ikke modellscoren. De er prioriteringer, ikke estimater av harness-effekt. Ved profilbytte nullstilles faktorene til 1×.')
+        hcols=st.columns(2)
+        factors={}
+        for i,g in enumerate(HARNESS_GROUPS):
+            with hcols[i%2]: factors[g]=st.slider(g+' – relativ faktor',0,200,step=10,key='multi_w_harness_'+str(i),format='%d%%')/100
+        submitted=st.form_submit_button('Bruk vekter',type='primary')
+    if submitted:
+        candidate=effective_harness_weights(suite,vals,factors)
+        if sum(candidate.values())>0:
+            st.session_state.multi_base_weights=vals
+            st.session_state.multi_harness_factors=factors
+            st.session_state.multi_weights=candidate
+        else: st.warning('Minst én effektiv vekt må være positiv. Forrige gyldige vekter beholdes.')
+    weights=st.session_state.multi_weights; total=sum(weights.values())
+    base=st.session_state.multi_base_weights; factors=st.session_state.multi_harness_factors
+    st.markdown('**Aktive vekter etter justering av evalueringsmiljø**')
+    st.latex(r'\widetilde w_j=\frac{w_j a_{g(j)}}{\sum_k w_k a_{g(k)}}')
+    st.caption('w er grunnvekt, a er miljøfaktor, g(j) er benchmarkens miljø. Summen av effektive vekter er 100 %. Null i grunnvekt forblir null. Standard nullvekter skyldes manglende datadekning, ikke faglig irrelevans.')
+    wf=pd.DataFrame([{'Benchmark':b['name'],'Evalueringsmiljø':harness_group(b),'Grunnvekt':base.get(b['id'],0),'Miljøfaktor (×)':factors.get(harness_group(b),1.),'Vekt (%)':100*weights.get(b['id'],0)/total} for b in bs])
+    st.dataframe(wf,hide_index=True,use_container_width=True)
+    group_frame=wf.groupby('Evalueringsmiljø',sort=False)['Vekt (%)'].sum().reindex(HARNESS_GROUPS,fill_value=0).reset_index()
+    st.plotly_chart(px.bar(group_frame,x='Vekt (%)',y='Evalueringsmiljø',orientation='h',range_x=[0,100]),use_container_width=True)
+    st.plotly_chart(px.bar(wf[wf['Vekt (%)']>0],x='Vekt (%)',y='Benchmark',orientation='h',range_x=[0,100]),use_container_width=True)
+    selected=st.multiselect('Modeller i visningen',models,default=models,key='multi_models')
+    if not selected: st.warning('Velg minst én modell.'); return
+    result=ranking(suite,weights,selected); frame=pd.DataFrame([{k:v for k,v in r.items() if k!='Bidrag'} for r in result]); full=frame[frame['Vektet score'].notna()]
+    st.subheader('Vektet score og datadekning')
+    if len(full):
+        fig=go.Figure()
+        for b in bs:
+            if weights.get(b['id'],0)>0:
+                fig.add_bar(y=full['Modell'],x=[next(r for r in result if r['Modell']==m)['Bidrag'][b['id']] for m in full['Modell']],name=b['name'],orientation='h')
+        fig.update_layout(barmode='stack',xaxis=dict(title='Vektet score, 0–100',range=[0,100]),yaxis=dict(autorange='reversed'),height=max(350,55*len(full)),legend=dict(orientation='h',y=-.25),margin=dict(b=110))
+        st.plotly_chart(fig,use_container_width=True)
+    else: st.warning('Ingen valgte modeller har full datadekning for disse vektene. Slå av tester med manglende data, eller velg andre modeller.')
+    st.dataframe(frame.style.format({'Vektet score':'{:.2f}','Dekning (%)':'{:.1f}','Nedre grense':'{:.2f}','Øvre grense':'{:.2f}'},na_rep='—'),hide_index=True,use_container_width=True)
+    st.caption('Bare modeller med 100 % vektet datadekning rangeres. Grenseintervallet for øvrige viser matematisk mulig score hvis ukjente normaliserte verdier ligger mellom 0 og 100; det er ikke et statistisk konfidensintervall. Ingen manglende målinger imputeres.')
+    st.subheader('Sensitivitet for evalueringsmiljø')
+    original=ranking(suite,base,selected)
+    before={r['Modell']:r['Vektet score'] for r in original}
+    comp=pd.DataFrame([{'Modell':r['Modell'],'Uten miljøjustering':before[r['Modell']],'Med miljøjustering':r['Vektet score']} for r in result])
+    comp['Endring (poeng)']=pd.to_numeric(comp['Med miljøjustering'],errors='coerce')-pd.to_numeric(comp['Uten miljøjustering'],errors='coerce')
+    paired=comp.dropna(subset=['Uten miljøjustering','Med miljøjustering'])
+    if not paired.empty:
+        st.plotly_chart(px.bar(paired.melt(id_vars='Modell',value_vars=['Uten miljøjustering','Med miljøjustering'],var_name='Vekting',value_name='Poeng'),x='Poeng',y='Modell',color='Vekting',barmode='group',orientation='h',range_x=[0,100]),use_container_width=True)
+    else: st.caption('Ingen modeller har full dekning under begge vektinger.')
+    st.dataframe(comp,hide_index=True,use_container_width=True)
+    st.caption('Endring i score skyldes endrede prioriteringer, ikke at modellen eller harness faktisk er blitt endret. Bare modeller med komplett datadekning under begge vektinger vises i diagrammet.')
+    st.subheader('Benchmark for benchmark')
+    raw=pd.DataFrame([{'Modell':m,**{b['name']:b['values'].get(m) for b in bs}} for m in selected])
+    st.dataframe(raw,hide_index=True,use_container_width=True)
+    normal=pd.DataFrame([{'Modell':m,**{b['name']:normalise(b['values'].get(m),b) for b in bs}} for m in selected]).set_index('Modell')
+    st.plotly_chart(px.imshow(normal.astype(float),zmin=0,zmax=100,color_continuous_scale='Blues',aspect='auto',labels={'color':'Normalisert score'}),use_container_width=True)
+    bid=st.selectbox('Velg enkeltbenchmark', [b['id'] for b in bs],format_func=lambda id:next(b['name'] for b in bs if b['id']==id))
+    b=next(b for b in bs if b['id']==bid)
+    sub=pd.DataFrame([{'Modell':m,'Resultat':b['values'][m]} for m in selected if m in b['values']])
+    if not sub.empty: st.plotly_chart(px.bar(sub.sort_values('Resultat',ascending=True),x='Resultat',y='Modell',orientation='h',labels={'Resultat':b['unit']}),use_container_width=True)
+    st.caption(b['note']+' | '+b['date']+' | '+b['license'])
+    st.markdown(f"[Originalkilde]({b['source']}) · [Avlest utdrag]({b['via']})")
+    st.subheader('Resonneringsinnsats – separat, konfigurasjonsspesifikk måling')
+    effort=pd.DataFrame([{'Modell':m,'Innsats':e,'Indekspoeng':v} for m,row in BENCHMARK['models'].items() for e,v in row['scores'].items()])
+    st.plotly_chart(px.bar(effort,x='Modell',y='Indekspoeng',color='Innsats',barmode='group',category_orders={'Innsats':BENCHMARK['efforts']}),use_container_width=True)
+    st.caption('Agent Arena 22.11.2026. Ikke koblet til familiepoengene over som om alle benchmarkene var kjørt på samme innsatsnivå.')
+    with st.expander('Normalisering, kilder og avgrensninger'):
+        st.write('Prosenttester beholdes på sin opprinnelige 0–100-skala. Arena-ratings og indekser transformeres lineært med faste illustrative ankre, avgrenset til 0–100. Dette er en eksplisitt verdiskala, ikke sannsynlighet eller prosent riktige svar. Valg av ankre påvirker samlet rangering. Modeller filtreres uten å endre ankrene.')
+        st.dataframe(pd.DataFrame([{'Benchmark':b['name'],'Enhet':b['unit'],'Ankre':str(b['anchor'] or [0,100]),'Dato':b['date'],'Kilde':b['source'],'Avlest via':b['via'],'Lisens':b['license'],'Merknad':b['note']} for b in bs]),hide_index=True,use_container_width=True)
+        st.write('Modellfamilieutdragene bruker publiserte modellvarianter, ofte beste målte kjøring, men innsats, harness og evalueringsdato kan variere. Overlappende tester kan dobbelttelle en kapasitet. Vektene er illustrative, ikke empirisk estimert. Ingen praktisk kvalitet eller abonnementstilgang kan utledes fra en slik score alene.')
+    with st.expander('Oppdater benchmarkverdier ved behov (valgfritt)'):
+        st.caption('Lokal, manuell endring for denne økten. Ingen automatisk nettinnhenting. Bruk kun sammenlignbare verdier og data du har rett til å bruke. Oppgi kilde og dato i eksporten.')
+        with st.form('multi_edit'):
+            eframe=pd.DataFrame([{'Modell':m,**{b['id']:b['values'].get(m) for b in bs}} for m in models])
+            edit=st.data_editor(eframe,hide_index=True,num_rows='dynamic',use_container_width=True,key='multi_editor')
+            source=st.text_input('Kilde / dato for egne endringer')
+            save=st.form_submit_button('Lagre endringer for denne økten')
+        if save:
+            try:
+                if not source.strip(): raise ValueError('Oppgi kilde og dato.')
+                names=edit['Modell'].fillna('').astype(str).str.strip()
+                if names.eq('').any() or names.duplicated().any(): raise ValueError('Modellnavn må være unike og utfylt.')
+                new=copy.deepcopy(suite)
+                for b in new['benchmarks']:
+                    d={}
+                    for name,value in zip(names,edit[b['id']]):
+                        if pd.isna(value): continue
+                        v=float(value)
+                        if v<0 or normalise(v,b) is None: raise ValueError('Ugyldig verdi for '+b['name'])
+                        d[name]=v
+                    b['values']=d
+                new['user_edits']=source; st.session_state.multi_suite=new
+                if 'multi_models' in st.session_state: del st.session_state.multi_models
+                st.rerun()
+            except (ValueError,TypeError) as e: st.error(str(e))
+        if st.button('Gjenopprett publisert datagrunnlag'):
+            st.session_state.multi_suite=copy.deepcopy(SUITE)
+            for k in ['multi_models','multi_editor']: st.session_state.pop(k,None)
+            st.rerun()
+    if suite.get('user_edits'): st.warning('Egendefinerte benchmarkverdier: '+suite['user_edits'])
+    st.download_button('Eksporter vektet resultat (CSV)',frame.to_csv(index=False,sep=';',decimal=',').encode('utf-8-sig'),'vektet_benchmark.csv','text/csv')
+    st.download_button('Eksporter benchmarkgrunnlag og vekter (JSON)',json.dumps({'suite':suite,'weights':weights,'base_weights':base,'harness_factors':factors,'harness_classification':{b['id']:harness_group(b) for b in bs}},ensure_ascii=False,indent=2),'benchmark_scenario.json','application/json')
+
 
 def portfolio_metrics(suite, weights, models):
     """Max over models vs sum of benchmark-wise maxima, with explicit missing-data bounds."""
@@ -68,17 +223,21 @@ def portfolio_metrics(suite, weights, models):
 def show_portfolios():
     st.title('Modellporteføljer og komplementaritet')
     st.markdown('**Hvor mye kan virksomheten vinne på å velge modell etter oppgave, fremfor å bruke én modell til alt?**')
-    st.caption('Samme benchmarkgrunnlag, normalisering og aktive vekter som i «Modellkapasitet og vekter». Hvis modul 1 ikke er brukt, benyttes Balansert. Resultatene beskriver modeller, ikke ferdige plattformer.')
+    st.caption('Samme benchmarkgrunnlag, normalisering og effektive vekter (inkludert miljøfaktorer) som i «Modellkapasitet og vekter». Hvis modul 1 ikke er brukt, benyttes Balansert. Resultatene beskriver modeller, ikke ferdige plattformer.')
     suite=st.session_state.get('multi_suite',SUITE)
     weights=st.session_state.get('multi_weights',PRESETS['Balansert'])
     models=sorted({m for b in suite['benchmarks'] for m in b['values']})
     with st.expander('Matematisk metode',expanded=True):
-        st.latex(r'\sum_j w_j=1,\qquad 0\leq s_{mj}\leq100')
+        st.latex(r's_j=f_j(m,h,r)')
+        st.latex(r'\widetilde w_j=\frac{w_j a_{g(j)}}{\sum_k w_k a_{g(k)}}')
+        st.latex(r'\sum_j \widetilde w_j=1,\qquad 0\leq s_j(c)\leq100')
+        st.latex(r'Q_{\mathrm{port}}(C)=\sum_j \widetilde w_j\max_{c\in C_j}s_j(c)')
+        st.write('c = (m,h,r) er en konkret konfigurasjon; C_j er de konfigurasjonene som faktisk er tilgjengelige for oppgave j. Full konfigurasjon er ikke registrert i datasettet, så beregningen nedenfor bruker modellfamilienes målte verdier som en tilnærming. Den verifiserer ikke tilgang eller kvalitet i en ferdig plattform.')
         st.latex(r'Q_{\mathrm{enkelt}}(M)=\max_{m\in M}\sum_j w_j s_{mj}')
         st.latex(r'Q_{\mathrm{port}}(M)=\sum_j w_j\max_{m\in M}s_{mj}')
         st.latex(r'\Delta Q(M)=Q_{\mathrm{port}}(M)-Q_{\mathrm{enkelt}}(M)\geq 0')
         st.write('M er modellene i porteføljen, j er benchmark, w er normalisert vekt og s er normalisert modellscore. Enkeltmodell velger én modell for alle tester; portefølje velger beste modell for hver test. Differansen er potensial i indekspoeng, ikke prosentvis produktivitetsgevinst. Likhet kan oppstå hvis én modell er best på alle aktive tester.')
-        st.write('For manglende målinger vises matematiske grenser (ukjent score mellom 0 og 100), ikke estimerte resultater. Porteføljens øvre potensial forutsetter perfekt oppgavevalg. Benchmarkene kan ha ulike innsatsnivåer og testoppsett.')
+        st.write('For manglende målinger vises matematiske grenser (ukjent score mellom 0 og 100), ikke estimerte resultater. Porteføljens øvre potensial forutsetter perfekt oppgavevalg. Benchmarkene kan ha ulike innsatsnivåer og testoppsett. Porteføljens gevinst er et teoretisk potensial gitt disse dataene, ikke en måling av faktisk harness- eller rutinggevinst.')
     den=sum(weights.get(b['id'],0) for b in suite['benchmarks'])
     if den<=0: st.warning('Velg minst én positiv vekt i modul 1.'); return
     st.dataframe(pd.DataFrame([{'Benchmark':b['name'],'Aktiv vekt (%)':100*weights.get(b['id'],0)/den} for b in suite['benchmarks'] if weights.get(b['id'],0)>0]),hide_index=True,use_container_width=True)
