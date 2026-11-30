@@ -8,9 +8,101 @@ from model import (GROUPS, PLATFORMS, DEFAULT, allocations, cost, total, factors
 
 st.set_page_config(page_title='KI-plattformer | Scenarioanalyse', layout='wide')
 COLORS={'Fast tilgang':'#8499B2','Fast plattformdrift':'#BFC5CE','Tekst':'#A7C9DF','Analyse':'#69AFA1','Utvikling':'#DAA65D'}
-PALETTE=['#858585','#315F91','#426F9E','#B46F32','#CE945A','#237D69','#55A28D','#7359A4']
+# Fixed by strategy name, independent of selection, filter or display order.
+STRATEGY_COLORS = {
+    'Basic – alle':'#858585',
+    'Premium – alle':'#315F91',
+    'Basic + Premium – spesialister':'#426F9E',
+    'Claude – alle':'#B46F32',
+    'Basic + Claude – spesialister':'#CE945A',
+    'ChatGPT – alle':'#237D69',
+    'Basic + ChatGPT – spesialister':'#55A28D',
+    'Egen kombinasjon':'#7359A4',
+    'ChatGPT + Claude (dobbeltlisens)':'#7359A4',
+}
+STRATEGY_DASH = {name: ('dash' if 'spesialister' in name else 'dot' if name == 'Egen kombinasjon' else 'dashdot' if 'dobbeltlisens' in name else 'solid') for name in STRATEGY_COLORS}
+
+
+def coincident_curves(series):
+    """Group entire identical curves (not single crossings); values in NOK."""
+    groups = []
+    for name, values in series.items():
+        values = list(values)
+        for group in groups:
+            ref = series[group[0]]
+            if len(values) == len(ref) and all((a is None and b is None) or (a is not None and b is not None and abs(a-b) <= 1e-6) for a,b in zip(values,ref)):
+                group.append(name)
+                break
+        else:
+            groups.append([name])
+    return groups
+
+
+def strategy_curve_chart(xs, series, *, width=3, hover=None):
+    """Use wider underlying strokes for coincident traces, without moving data."""
+    fig = go.Figure()
+    groups = coincident_curves(series)
+    order = {name:i for i,name in enumerate(series)}
+    for group in groups:
+        # Layer widest first; the outer bands remain visible at the true y value.
+        for i,name in enumerate(group):
+            fig.add_scatter(x=xs,y=series[name],mode='lines',name=name,
+                legendrank=order[name],line=dict(color=STRATEGY_COLORS[name],
+                    width=width+4*(len(group)-i-1),dash=STRATEGY_DASH[name]),
+                hovertemplate=hover or 'x=%{x:.3f}<br>%{y:,.0f} kr/år<extra>%{fullData.name}</extra>')
+    fig.update_layout(hovermode='x unified')
+    return fig,groups
+
+
+def explain_curve_overlap(groups):
+    n = sum(map(len,groups))
+    st.caption(f'{n} valgte lisensstrategier – {len(groups)} forskjellige kurver i hele det viste intervallet. Farger er faste; stiplede linjer viser spesialiststrategier, prikket linje egen kombinasjon. Klikk i tegnforklaringen for å skjule eller vise en strategi.')
+    shared = [g for g in groups if len(g)>1]
+    if shared:
+        st.info('Sammenfallende kurver har nøyaktig samme beregnede verdi (innen 0,000001 NOK) i hele intervallet. De tegnes med ulik linjetykkelse på samme koordinater; ingen kostnader er forskjøvet. ' + ' | '.join(' = '.join(g) for g in shared))
+    st.caption('Kurver kan også sammenfalle i deler av intervallet eller krysse hverandre.')
+
 fmt=lambda v: f'{v:,.0f}'.replace(',',' ')
 num=lambda label,v,key,step=1.,max_value=None: st.number_input(label,min_value=0.,max_value=max_value,value=float(v),step=float(step),key=key)
+
+
+def marginal_series(config, active, levels, selected, ks):
+    """Exact slopes on open affine intervals; no artificial vertical jumps."""
+    xx=[]
+    for l,r in zip(ks,ks[1:]):
+        xx.extend([l,r,None])
+    rows=[]; series={}
+    for name,a in active.items():
+        vals=[total(config,a,factors_at(levels,selected,x)) for x in ks]
+        ys=[]
+        for l,r,vl,vr in zip(ks,ks[1:],vals,vals[1:]):
+            slope=(vr-vl)/(r-l)
+            rows.append({'Alternativ':name,'Fra x':l,'Til x':r,'dK/dx (kr/år per x-enhet)':slope})
+            ys.extend([slope,slope,None])
+        series[name]=ys
+    return xx,series,pd.DataFrame(rows)
+
+
+def show_marginal_costs(config, active, levels, selected, ks):
+    st.subheader('Marginalkostnad – dK/dx')
+    st.caption('Stigningen i total årskostnad per ekstra x-enhet, ikke pris per token. '
+               'Faste setekostnader, fast drift og konstant forbruk faller bort ved derivasjon.')
+    fixed=[g for g in GROUPS if g not in selected]
+    st.write('Varierer med x: **'+', '.join(selected)+'**. Holdes konstant: **'+(', '.join(fixed) if fixed else 'ingen brukergrupper')+'**.')
+    xx,series,slopes=marginal_series(config,active,levels,selected,ks)
+    fig,groups=strategy_curve_chart(xx,series,width=2.5,hover='x=%{x:.3f}<br>%{y:,.0f} kr/år per x-enhet<extra>%{fullData.name}</extra>')
+    fig.update_layout(xaxis_title='x – forbruksindeks',yaxis_title='NOK/år per ekstra x-enhet',height=420,legend=dict(orientation='h',y=-.25),margin=dict(t=10,b=115))
+    st.plotly_chart(fig,use_container_width=True)
+    explain_curve_overlap(groups)
+    if any(len(g)>1 for g in groups):
+        st.caption('Like marginalkostnader betyr ikke nødvendigvis lik total kostnad. Når bare spesialistforbruket varierer, '
+                   'kan en strategi med tilleggslisens til alle og en strategi med tilleggslisens kun til spesialister '
+                   'ha lik stigning. Like tokenpriser og forbruksantakelser kan også gi lik stigning mellom leverandører.')
+    if any(all(v is None or abs(v)<=1e-6 for v in ys) for ys in series.values()):
+        st.caption('En nullkurve betyr at valgt scenario ikke har økende fakturert forbruk. Det er ikke dokumentasjon på ubegrenset eller kostnadsfri kapasitet.')
+    st.dataframe(slopes.style.format({'Fra x':'{:.4f}','Til x':'{:.4f}','dK/dx (kr/år per x-enhet)':lambda x:fmt(x)}),hide_index=True,use_container_width=True)
+    st.caption('Ved endring i stigning er den deriverte ikke entydig i knekkpunktet. Horisontale segmenter viser stigning i de åpne intervallene.')
+    return slopes
 
 from pages_extra import show_platforms
 from weighting import ranking
@@ -350,8 +442,7 @@ def show_dual_cost(cfg, levels, selected, xmax, gate):
     if selected and xmax>0:
         ks=knots(levels,selected,xmax)
         def value(fn,x): return sum(fn(factors_at(levels,selected,x)).values())
-        fig=go.Figure()
-        for i,(n,fn) in enumerate(funcs.items()): fig.add_scatter(x=ks,y=[value(fn,x) for x in ks],name=n,mode='lines',line=dict(color=PALETTE[i+1],width=3))
+        fig, overlap = strategy_curve_chart(ks,{n:[value(fn,x) for x in ks] for n,fn in funcs.items()})
         premium=funcs[names[0]]; dual=funcs['ChatGPT + Claude (dobbeltlisens)']; roots=[]; equal=[]
         for l,r in zip(ks,ks[1:]):
             fl=value(dual,l)-value(premium,l); fr=value(dual,r)-value(premium,r)
@@ -363,6 +454,7 @@ def show_dual_cost(cfg, levels, selected, xmax, gate):
         if roots: fig.add_scatter(x=roots,y=[value(premium,x) for x in roots],mode='markers',name='Lik kostnad: Premium/dobbeltlisens',marker=dict(color='black',size=9,symbol='diamond'))
         fig.update_layout(xaxis_title='Forbruksindeks x (valgte grupper i sidepanelet)',yaxis_title='NOK/år',height=440,legend=dict(orientation='h',y=-.25),margin=dict(b=100))
         st.plotly_chart(fig,use_container_width=True)
+        explain_curve_overlap(overlap)
         st.caption('x=1 er valgt scenario, x=0 fjerner forbruk for de valgte gruppene. Samme x-definisjon og Credit-antakelser som i hoveddiagrammet. Samme aktivitet er en antakelse, ikke målt ekvivalens.')
         if roots: st.dataframe(pd.DataFrame([{'Krysning x':x,'Lik årskostnad (NOK)':value(premium,x)} for x in roots]),hide_index=True,use_container_width=True)
         if equal: st.write('Lik kostnad i intervall:',equal)
@@ -443,15 +535,15 @@ def show_adjusted_cost(cfg, active, levels, selected, xmax, gate, opts):
     if selected and xmax>0:
         st.subheader('Systemtilpassede kostnadskurver')
         xs=knots(levels,selected,xmax)
-        fig=go.Figure()
-        for i,(name,a) in enumerate(active.items()):
-            fig.add_scatter(x=xs,y=[total(adj,a,factors_at(levels,selected,x)) for x in xs],mode='lines',name=name,line=dict(color=PALETTE[i%len(PALETTE)],width=3))
+        fig, overlap = strategy_curve_chart(xs,{name:[total(adj,a,factors_at(levels,selected,x)) for x in xs] for name,a in active.items()})
         fig.update_layout(xaxis_title='x – referansearbeidsmengde (valgte grupper)',yaxis_title='NOK/år',height=430,legend=dict(orientation='h',y=-.25),margin=dict(b=100))
         st.plotly_chart(fig,use_container_width=True)
+        explain_curve_overlap(overlap)
         cross=pd.DataFrame(crossings(adj,active,levels,selected,xmax))
         if not cross.empty: st.dataframe(cross,hide_index=True,use_container_width=True)
         else: st.caption('Ingen økonomiske krysningspunkter i valgt intervall.')
-    st.caption('Systemmodulen viser de valgte hovedlisensstrategiene. Dobbeltlisens, detaljert marginalkostnad og todimensjonal sensitivitet finnes fortsatt i råmodulen.')
+        show_marginal_costs(adj,active,levels,selected,xs)
+    st.caption('Systemmodulen viser de valgte hovedlisensstrategiene. Dobbeltlisens og todimensjonal sensitivitet finnes fortsatt i råmodulen.')
     st.caption('Sammenlign bare alternativer som kan levere samme kvalitetsnivå og oppgaveomfang. '
                'Reell ressursbruk påvirkes blant annet av modell, resonneringsinnsats, harness, caching, iterasjoner og verktøy. '
                'Dette er en følsomhetsanalyse, ikke en måling av kostnad per fullført oppgave. '
@@ -685,7 +777,7 @@ with st.expander('3. Egen lisensfordeling – kombiner alle fire plattformer',ex
     if all(custom[g][PLATFORMS[0]]>=0 for g in GROUPS): scenarios['Egen kombinasjon']=custom
     else: st.error('Antall tilleggslisenser overstiger antall ansatte i minst én gruppe. Egen kombinasjon utelates.')
 
-chosen=st.multiselect('Alternativer som skal sammenlignes',list(scenarios),default=[s for s in opts.get('chosen',['Basic – alle','Premium – alle','Claude – alle','ChatGPT – alle','Basic + Premium – spesialister','Basic + Claude – spesialister','Basic + ChatGPT – spesialister']) if s in scenarios],key='w_chosen')
+chosen=st.multiselect('Alternativer som skal sammenlignes',list(scenarios),default=[s for s in opts.get('chosen',['Basic – alle','Premium – alle','Claude – alle','ChatGPT – alle','Basic + Premium – spesialister','Basic + Claude – spesialister','Basic + ChatGPT – spesialister','Egen kombinasjon']) if s in scenarios],key='w_chosen')
 chosen=[s for s in chosen if s in scenarios]
 if not chosen: st.warning('Velg minst ett alternativ.'); st.stop()
 qualification=pd.DataFrame([{'Alternativ':name,**evaluate_scenario(scenarios[name],evidence,requirements,active_benchmark)} for name in chosen])
@@ -705,7 +797,6 @@ if cost_view=='Systemtilpasset forbrukssammenligning':
     st.download_button('Systemtilpasset scenario (.json)',json.dumps(state,ensure_ascii=False,indent=2),file_name='ki_systemtilpasset_scenario.json',mime='application/json')
     st.markdown('Prisgrunnlag: [OpenAI Enterprise rate card](https://help.openai.com/en/articles/20001415-chatgpt-rate-card-enterprise-token-based-pricing) · [Anthropic modellpriser](https://platform.claude.com/docs/en/about-claude/pricing). Standardpriser, ikke bekreftede avtalevilkår.')
     st.stop()
-color_map={s:PALETTE[list(scenarios).index(s)%len(PALETTE)] for s in chosen}
 parts=pd.DataFrame([{'Alternativ':s,**cost(cfg,a,levels)} for s,a in active.items()]); parts['Totalt']=parts[list(COLORS)].sum(axis=1)
 
 st.subheader('Brukerprofiler og kostnadsbilde')
@@ -732,13 +823,13 @@ else:
     cross=crossings(cfg,active,levels,selected,xmax)
     crossing_df=pd.DataFrame(cross)
     curve_df=pd.DataFrame([{'x':x,**{s:total(cfg,a,factors_at(levels,selected,x)) for s,a in active.items()}} for x in xs])
-    fig=go.Figure()
-    for s in chosen: fig.add_scatter(x=curve_df.x,y=curve_df[s],mode='lines',name=s,line=dict(color=color_map[s],width=3),hovertemplate='x=%{x:.3f}<br>%{y:,.0f} kr/år<extra>%{fullData.name}</extra>')
+    fig, overlap = strategy_curve_chart(curve_df.x,{s:curve_df[s].tolist() for s in chosen})
     point=[r for r in cross if r['Type']=='Lik kostnad']
     if point: fig.add_scatter(x=[r['x'] for r in point],y=[r['Kostnad (kr/år)'] for r in point],mode='markers',name='Krysningspunkter',marker=dict(color='#444444',size=7,symbol='diamond'),text=[r['Alternativ A']+' / '+r['Alternativ B'] for r in point],hovertemplate='%{text}<br>x=%{x:.4f}<br>%{y:,.0f} kr/år<extra></extra>')
     if xmax>=1: fig.add_vline(x=1,line_dash='dot',line_color='gray',annotation_text='Valgt scenario (x=1)')
     fig.update_layout(xaxis_title='x – dimensjonsløs multiplikator for valgte grupper',yaxis_title='Total årlig merkostnad (NOK)',height=490,legend=dict(orientation='h',y=-.23),margin=dict(l=5,r=5,t=15,b=100))
     st.plotly_chart(fig,use_container_width=True)
+    explain_curve_overlap(overlap)
     ref=sum(cfg['counts'][g]*levels[g]*sum(cfg['tokens'][g]) for g in selected)
     st.caption(f'x = 1 betyr valgt referanse for {", ".join(selected)}. For de valgte gruppene tilsvarer dette {fmt(ref)} mill. tokens/mnd. dersom alle bruker en tokenmodell. x = 0 slår av disse gruppenes variable forbruk, ikke setekostnadene. Øvrige grupper: konstant forbruk. Credits har egne antakelser.')
     if any(levels[g]*xmax>10 for g in selected): st.warning('Kurven går utover 10× for minst én gruppe. Credits er da lineært ekstrapolert, ikke målt.')
@@ -755,21 +846,7 @@ else:
                 st.caption('Månedlige scenarioenheter for de to alternativene ved samme aktivitetsindeks. Ikke observerte forbrukstall.')
     else: st.caption('Ingen krysningspunkter i valgt intervall.')
     st.caption('Krysningspunkter er lik kostnad gitt antakelsene, ikke lik funksjonalitet eller empirisk bekreftede terskler. Sammenfallende intervaller angis separat.')
-    st.subheader('Marginalkostnad – dK/dx')
-    slope_rows=[]
-    fig=go.Figure()
-    for s,a in active.items():
-        ys=[]; xx=[]
-        for l,r in zip(ks,ks[1:]):
-            m=(total(cfg,a,factors_at(levels,selected,r))-total(cfg,a,factors_at(levels,selected,l)))/(r-l)
-            slope_rows.append({'Alternativ':s,'Fra x':l,'Til x':r,'dK/dx (kr/år per x-enhet)':m})
-            xx.extend([l,r]); ys.extend([m,m])
-        fig.add_scatter(x=xx,y=ys,mode='lines',name=s,line=dict(color=color_map[s],width=2))
-    slopes=pd.DataFrame(slope_rows)
-    fig.update_layout(xaxis_title='x – forbruksindeks',yaxis_title='NOK/år per ekstra x-enhet',height=340,legend=dict(orientation='h',y=-.28),margin=dict(t=10,b=90))
-    st.plotly_chart(fig,use_container_width=True)
-    st.dataframe(slopes.style.format({'Fra x':'{:.4f}','Til x':'{:.4f}','dK/dx (kr/år per x-enhet)':lambda x:fmt(x)}),hide_index=True,use_container_width=True)
-    st.caption('Derivert er ikke entydig i knekkpunkter. Tabellen viser stigning i åpne intervaller.')
+    slopes=show_marginal_costs(cfg,active,levels,selected,ks)
     intercept=pd.DataFrame([{'Alternativ':s,'Fast tilgang':cost(cfg,a,factors_at(levels,selected,0))['Fast tilgang'],'Fast plattformdrift':cost(cfg,a,factors_at(levels,selected,0))['Fast plattformdrift'],'Konstant forbruk':sum(cost(cfg,a,factors_at(levels,selected,0))[g] for g in GROUPS),'K(0)':total(cfg,a,factors_at(levels,selected,0))} for s,a in active.items()])
     st.markdown('**Skjæring med y-aksen – K(0)**')
     st.dataframe(intercept.style.format({k:lambda x:fmt(x) for k in intercept.columns[1:]}),hide_index=True,use_container_width=True)
