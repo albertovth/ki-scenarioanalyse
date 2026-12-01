@@ -416,7 +416,8 @@
           "sources": [
             "https://docs.cloud.google.com/gemini/enterprise/docs/connectors/custom-mcp-server/set-up-custom-mcp-server",
             "https://docs.cloud.google.com/gemini/enterprise/docs/manage-web-app-features",
-            "https://docs.cloud.google.com/gemini/enterprise/docs/assistant-chat"
+            "https://docs.cloud.google.com/gemini/enterprise/docs/assistant-chat",
+            "https://cloud.google.com/blog/topics/developers-practitioners/devs-guide-to-mcp-apps-in-gemini"
           ],
           "date": "2026-12-01",
           "evidence": "Avgrenset vurdering – ikke fullt verifisert",
@@ -436,7 +437,8 @@
           "assessment": "Brukeren kan velge registrerte MCP-konnektorer i assistentchat uten å opprette egen agent.",
           "sources": [
             "https://docs.cloud.google.com/gemini/enterprise/docs/connectors/custom-mcp-server/set-up-custom-mcp-server",
-            "https://docs.cloud.google.com/gemini/enterprise/docs/assistant-chat"
+            "https://docs.cloud.google.com/gemini/enterprise/docs/assistant-chat",
+            "https://cloud.google.com/blog/topics/developers-practitioners/devs-guide-to-mcp-apps-in-gemini"
           ],
           "date": "2026-12-01",
           "evidence": "Avgrenset vurdering – ikke fullt verifisert",
@@ -1103,7 +1105,8 @@
             "https://docs.cloud.google.com/gemini/enterprise/docs/connectors/ms-365",
             "https://learn.microsoft.com/en-us/microsoft-365/copilot/microsoft-365-copilot-licensing",
             "https://docs.cloud.google.com/gemini/enterprise/docs/editions",
-            "https://docs.cloud.google.com/gemini/enterprise/docs/assistant-chat"
+            "https://docs.cloud.google.com/gemini/enterprise/docs/assistant-chat",
+            "https://docs.cloud.google.com/gemini/enterprise/docs/connectors/ms-365?hl=en"
           ],
           "date": "2026-12-01",
           "evidence": "Produktavgrensning – detaljrettighet må kontrolleres",
@@ -1231,7 +1234,8 @@
           "sources": [
             "https://docs.cloud.google.com/gemini/enterprise/docs/connectors/ms-365",
             "https://learn.microsoft.com/en-us/microsoft-365/copilot/microsoft-365-copilot-licensing",
-            "https://docs.cloud.google.com/gemini/enterprise/docs/assistant-chat"
+            "https://docs.cloud.google.com/gemini/enterprise/docs/assistant-chat",
+            "https://docs.cloud.google.com/gemini/enterprise/docs/connectors/ms-365?hl=en"
           ],
           "date": "2026-12-01",
           "evidence": "Produktavgrensning – detaljrettighet må kontrolleres",
@@ -1267,7 +1271,7 @@
           "sources": [
             "https://docs.cloud.google.com/gemini/enterprise/docs/workflow-builder",
             "https://learn.microsoft.com/en-us/microsoft-copilot-studio/billing-licensing",
-            "https://docs.cloud.google.com/gemini/enterprise/docs/workflow-builder/workflows",
+            "https://docs.cloud.google.com/gemini/enterprise/docs/workflow-builder/use-chat-agent",
             "https://docs.cloud.google.com/gemini/enterprise/docs/editions"
           ],
           "date": "2026-12-01",
@@ -1337,7 +1341,7 @@
           },
           "assessment": "Workflow Builder med arbeidsflyter og agentsteg; ikke Copilot Studio.",
           "sources": [
-            "https://docs.cloud.google.com/gemini/enterprise/docs/workflow-builder/workflows",
+            "https://docs.cloud.google.com/gemini/enterprise/docs/workflow-builder/use-chat-agent",
             "https://learn.microsoft.com/en-us/microsoft-copilot-studio/billing-licensing"
           ],
           "date": "2026-12-01",
@@ -2722,8 +2726,7 @@
           "sources": [
             "https://docs.mistral.ai/vibe/work/web/connectors/mcp-connectors",
             "https://docs.mistral.ai/resources/release-notes/2026-09-22-a-simpler-vibe-experience",
-            "https://docs.mistral.ai/vibe/choose-chat-work-code",
-            "https://docs.mistral.ai/vibe/work/web/connectors"
+            "https://docs.mistral.ai/vibe/choose-chat-work-code"
           ],
           "date": "2026-12-01",
           "evidence": "Produktdokumentasjon; avtale, migrering og tenant ikke testet",
@@ -2742,8 +2745,7 @@
           "assessment": "MCP brukes i Work uten å bygge egen agent; tilgang i eldre Enterprise-chat avhenger av migrering.",
           "sources": [
             "https://docs.mistral.ai/vibe/work/web/connectors/mcp-connectors",
-            "https://docs.mistral.ai/vibe/choose-chat-work-code",
-            "https://docs.mistral.ai/vibe/work/web/connectors"
+            "https://docs.mistral.ai/vibe/choose-chat-work-code"
           ],
           "date": "2026-12-01",
           "evidence": "Produktdokumentasjon; avtale, migrering og tenant ikke testet",
@@ -2790,9 +2792,7 @@
           "assessment": "Lokal MCP i Vibe Code CLI; Work krever tilgjengelig nettverksendepunkt.",
           "sources": [
             "https://docs.mistral.ai/vibe/code/cli/mcp-servers",
-            "https://docs.mistral.ai/vibe/work/web/connectors/mcp-connectors",
-            "https://docs.mistral.ai/vibe/code/cli/configuration-reference",
-            "https://docs.mistral.ai/vibe/work/web/connectors"
+            "https://docs.mistral.ai/vibe/work/web/connectors/mcp-connectors"
           ],
           "date": "2026-12-01",
           "evidence": "Delvis dokumentert; må verifiseres før import",
@@ -3382,7 +3382,7 @@
           "assessment": "Outlook e-post og kalender via konnektorer; ikke innebygd Copilot i Outlook.",
           "sources": [
             "https://docs.mistral.ai/studio/connectors/providers/microsoft",
-            "https://docs.mistral.ai/vibe/work/web/connectors"
+            "https://docs.mistral.ai/vibe/work/web/connectors/mcp-connectors"
           ],
           "date": "2026-12-01",
           "evidence": "Delvis dokumentert; må verifiseres før import",
@@ -3820,8 +3820,7 @@
           "assessment": "Egne MCP-konnektorer i Vibe Work; ikke Copilot Federated Connectors.",
           "sources": [
             "https://docs.mistral.ai/vibe/work/web/connectors/mcp-connectors",
-            "https://docs.mistral.ai/studio/connectors/providers/microsoft",
-            "https://docs.mistral.ai/vibe/work/web/connectors"
+            "https://docs.mistral.ai/studio/connectors/providers/microsoft"
           ],
           "date": "2026-12-01",
           "evidence": "Delvis dokumentert; må verifiseres før import",
@@ -10137,7 +10136,8 @@
           "sources": [
             "https://cohere.com/blog/introducing-north-2",
             "https://cohere.com/pricing",
-            "https://docs.cohere.com/docs/welcome"
+            "https://cohere.com/north",
+            "https://cohere.com/north/agent-studio"
           ],
           "date": "2026-12-01",
           "evidence": "Separat produkt eller rettighet; ikke bekreftet inkludert",
@@ -10409,7 +10409,7 @@
           "sources": [
             "https://cohere.com/blog/introducing-north-2",
             "https://cohere.com/pricing",
-            "https://docs.cohere.com/docs/welcome"
+            "https://cohere.com/north"
           ],
           "date": "2026-12-01",
           "evidence": "Separat produkt eller rettighet; ikke bekreftet inkludert",
@@ -10449,7 +10449,8 @@
           "sources": [
             "https://cohere.com/blog/introducing-north-2",
             "https://cohere.com/pricing",
-            "https://docs.cohere.com/docs/welcome"
+            "https://cohere.com/north",
+            "https://cohere.com/north/agent-studio"
           ],
           "date": "2026-12-01",
           "evidence": "Separat produkt eller rettighet; ikke bekreftet inkludert",
