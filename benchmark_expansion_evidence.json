@@ -5,7 +5,7 @@
   "license": "CC BY 4.0",
   "license_url": "https://creativecommons.org/licenses/by/4.0/",
   "changes": "Selected non-Chinese candidate models and categories; field names organized; raw published precision retained; no imputation or score transformation.",
-  "status": "Candidate evidence archive. Gemini Neon and Carbon accepted in benchmark_suite.json after source checks; other candidates not admitted.",
+  "status": "Candidate evidence archive. Gemini Neon and Carbon and Grok 4.7 admitted in benchmark_suite.json. Mistral Large 4 not admitted: ARC-AGI-2 result unverified. FrontierMath v2 not mixed with prior benchmark version.",
   "observations": [
     {
       "benchmark": "agent",
