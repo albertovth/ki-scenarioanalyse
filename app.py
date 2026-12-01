@@ -187,7 +187,7 @@ def platform_reading_help():
 
 def show_benchmarks():
     st.title('Modellkapasitet – vektet sammenligning')
-    st.caption('Opprinnelig øyeblikksbilde 29.11.2026; Gemini-tillegg kontrollert 01.12.2026. Ingen løpende datainnhenting, API-kall eller registrering. Modellmålinger er ikke målinger av abonnementene.')
+    st.caption('Opprinnelig øyeblikksbilde 29.11.2026; Gemini- og Grok-tillegg kontrollert 01.12.2026. Ingen løpende datainnhenting, API-kall eller registrering. Modellmålinger er ikke målinger av abonnementene.')
     st.info('Velg en behovsprofil, eller tilpass vektene selv. En modell kan være sterk på én test og svakere på en annen. Vektet score er et brukerdefinert beslutningsmål, ikke en vitenskapelig generell intelligensindeks.')
     st.write('Start gjerne med Balansert, uten å endre noe. En benchmark er en standardisert test eller evalueringsmetode som gir et sammenlignbart resultat innen et bestemt område. En behovsprofil er en forhåndsvalgt kombinasjon av testvekter, ikke en faktisk måling av de ansattes behov.')
     with st.expander('Hva måler de ni benchmarkene?'):
