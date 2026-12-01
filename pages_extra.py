@@ -103,7 +103,7 @@ def show_benchmarks():
 def show_platforms():
     st.title('Plattformsammenligning – modell- og funksjonstilgang')
     data=json.loads((ROOT/'platform_access.json').read_text(encoding='utf8'))
-    st.caption('Opprinnelige fire lisenser: 29.11.2026. Nye lisenser: første dokumentgjennomgang 01.12.2026, ikke bekreftede avtalerettigheter.')
+    st.caption('Opprinnelige fire lisenser: 29.11.2026. Nye lisenser: dokumentgjennomgang og konsistenskontroll 01.12.2026, ikke bekreftede avtalerettigheter.')
     from access_expansion import expand_tables, select_columns
     audit = json.loads((ROOT/'platform_access_audit.json').read_text(encoding='utf8'))
     data, originals, additions = expand_tables(data, audit)
@@ -112,7 +112,7 @@ def show_platforms():
         st.warning('Velg minst én lisens.')
         return
     if any(e in selected for e in additions):
-        st.caption('Nye kolonner: foreløpige produktvurderinger med kildehenvisninger. Delvis dokumentert tilgang vises grått inntil en konkret begrensning kan bekreftes. Avtale, region og administratorinnstillinger må kontrolleres.')
+        st.caption('Nye kolonner: foreløpige produktvurderinger med kildehenvisninger. Gult betyr dokumentert konkret begrensning; ufullstendig dokumentasjon vises grått. Funksjonelle paralleller teller når raden gjelder en generell funksjon; native Microsoft-rettigheter og integrasjoner må skilles. Avtale, region og administratorinnstillinger må kontrolleres.')
     st.markdown('Grønt = tilgang (også ved forbruksbetaling); gult = konkret begrensning; oransje = separat rettighet; rødt = ikke tilgjengelig; grått = utilstrekkelig dokumentert. Produktorganisering og pris påvirker ikke tilgangsfargen.')
     query=st.text_input('Søk på funksjon eller produkt (valgfritt)').strip().lower()
     chosen=st.multiselect('Temaområder', [t['title'] for t in data['tables']],default=[t['title'] for t in data['tables']])
