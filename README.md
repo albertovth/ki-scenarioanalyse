@@ -1,6 +1,6 @@
-# KI-plattformer – kostnadssimulator
+# KI-plattformer – scenarioanalyse
 
-Et uavhengig, generelt analyse- og simuleringsverktøy utviklet på privat initiativ. Applikasjonen representerer ingen virksomhets offisielle vurderinger. Den sammenligner modelltilgang, brukerprofiler og årlige merkostnader for fire KI-plattformer. Prisgrunnlaget er datert 29.11.2026; forbruk og brukerfordeling er illustrative scenarioforutsetninger, ikke virksomhetsdata.
+Et uavhengig, generelt analyse- og simuleringsverktøy utviklet på privat initiativ. Applikasjonen representerer ingen virksomhets offisielle vurderinger. Den sammenligner modellkapasitet, modellporteføljer, funksjonstilgang og økonomiske scenarioer. Markedsdekningen varierer mellom modulene: 13 benchmarkmodeller, 12 lisensalternativer i tilgangstabellene og fire plattformalternativer i kostnadsmotoren. Prisgrunnlaget er datert 29.11.2026; forbruk og brukerfordeling er illustrative scenarioforutsetninger, ikke virksomhetsdata.
 
 **Ikke legg inn fortrolige virksomhetsopplysninger, personopplysninger, ikke-offentlige avtalepriser eller interne forbruksdata i en offentlig skyinstans.** Ingen API-nøkkel, modellendepunkt eller database kreves. Bruk Python 3.10 eller nyere. Appen har ferdig utfylte pris-, forbruks- og benchmarkdata og kan brukes uten egne undersøkelser.
 
@@ -14,6 +14,15 @@ python -m streamlit run app.py
 ```
 
 Appen åpnes normalt på `http://localhost:8501`. For å stoppe: Ctrl+C. Bruk gjerne en eksisterende Conda- eller venv-installasjon. Installasjon av pakker krever tilgang til en pakkeindeks, men selve appen kan kjøres lokalt uten nett.
+
+## Selektiv markedsutvidelse (01.12.2026)
+
+- Modellkapasitet: Gemini 4 Neon, Gemini 4 Carbon og Grok 4.7 er lagt til; alle har full dekning under Balansert. De ti opprinnelige modellene er fortsatt standardvalg. Ikke alle ni tester har målinger for alle modeller.
+- Modellporteføljer: valgfri Gemini Enterprise-portefølje (illustrativ modelltilgang). Grok kan velges manuelt; egen lisensportefølje er ikke bekreftet.
+- Funksjonstilgang og arkitektur: 11 tabeller, 141 kriterier, 12 lisensalternativer fra åtte leverandører. De fire opprinnelige alternativene er standardvalg. Nye vurderinger er dokumentbaserte og foreløpige, ikke avtalebekreftelser; grått betyr uavklart tilgang.
+- Økonomi: de opprinnelige fire alternativene og beregningsmetoden er beholdt. Ekstra leverandører er ikke automatisk inkludert når priser eller faktureringsregimer ikke kan sammenlignes på eksisterende forutsetninger.
+
+Se [DATA_SOURCES.md](DATA_SOURCES.md) for kildegrunnlag, attribusjon, utvalg og avgrensninger.
 
 ## Bruk av kostnadsmodulen
 
@@ -42,7 +51,7 @@ Velg «Kostnadssimulering» i navigasjonen.
 - `test_model.py`: regresjonstester mot Word-rapporten, krysningspunkter og andre modellfunksjoner
 - `requirements.txt`: nødvendige pakker
 
-Kjør testene med `python -m unittest -v test_model.py`. Disse krever bare standardbiblioteket. Full Streamlit-kjøring er ikke testet i produksjonsmiljø.
+Kjør testene med `python -m unittest -v test_model.py`. Disse krever bare standardbiblioteket. Streamlit-interaksjoner testes med AppTest; visuell kontroll i produksjonsmiljø må fortsatt gjennomføres.
 
 ## Modellkapasitet og krav
 
@@ -54,7 +63,7 @@ Brukeren kan starte umiddelbart med de ferdige diagrammene og kostnadsscenarioen
 
 1. Pakk ut ZIP-filen og last opp innholdet (ikke selve ZIP-filen) i roten av et nytt GitHub-repository. Bruk `main`. README, LICENSE og `.gitignore` er allerede med; ikke opprett dem på nytt. Hvis iOS skjuler `.gitignore`, kan du opprette filen i GitHub med innholdet fra avsnittet nedenfor eller laste den opp senere.
 2. Gå til https://share.streamlit.io/, logg inn, velg Create app, velg repository, `main` og `app.py`.
-3. Velg Deploy. Ingen Secrets eller eksterne API-nøkler er nødvendig. Kontroller at alle tre analyseområdene åpnes, og at vektendringer, tabeller og økonomidiagrammer vises.
+3. Velg Deploy. Ingen Secrets eller eksterne API-nøkler er nødvendig. Kontroller at alle fire analyseområdene åpnes, og at vektendringer, tabeller og økonomidiagrammer vises.
 4. Bruk bare fiktive/offentlige opplysninger i skyversjonen. Lokal kjøring anbefales for ikke-offentlige scenarioer, innenfor virksomhetens godkjente miljø.
 
 ## Lisens og kildehenvisning
@@ -63,7 +72,7 @@ Applikasjonens egen kode og dokumentasjon er lisensiert under **MIT**, se `LICEN
 
 ## Tester
 
-`python -m unittest discover -v` kjører kostnads- og kvalitetstestene. Grensesnittet bør i tillegg testes etter utrulling på Community Cloud.
+Kjør `python -m pip install pytest` og `python -m pytest -q` for hele testpakken. GitHub Actions kjører kompilering, beregnings- og grensesnittstester. Regresjon mot den opprinnelige versjonen krever Git-historikken (full checkout i CI). Grensesnittet bør i tillegg kontrolleres visuelt etter utrulling på Community Cloud.
 
 ## Hvis iPhone skjuler .gitignore
 
