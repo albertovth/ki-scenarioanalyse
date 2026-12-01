@@ -57,3 +57,26 @@ def test_reject_missing_criterion_and_unknown_status():
     audit["suppliers"][0]["records"][0]["status"][audit["suppliers"][0]["editions"][0]] = "unknown"
     with pytest.raises(ValueError):
         expand_tables(base, audit)
+
+def test_review_distinguishes_limits_from_uncertainty():
+    base, audit = load()
+    expanded, originals, additions = expand_tables(base, audit)
+    assert FILLS["Dokumentert konkret begrensning"] == "FFF1BF"
+    assert FILLS["Begrenset / delvis dokumentert"] == "E5E5E5"
+    assert FILLS["Uavklart"] == "E5E5E5"
+    assert audit["review"]["date"] == "2026-12-01"
+    review = json.loads((ROOT/"licensing_review_2026-12-01.json").read_text(encoding="utf8"))
+    lookup = {(s["editions"][0], r["id"]):r for s in audit["suppliers"] for r in s["records"]}
+    assert len(review["changes"]) == audit["review"]["changes"]
+    assert len({(r["supplier"],r["id"]) for r in review["changes"]}) == len(review["changes"])
+    for entry in review["changes"]:
+        record = lookup[entry["supplier"],entry["id"]]
+        assert record["status"] == entry["after"]["status"]
+        assert record["assessment"] == entry["after"]["assessment"]
+        assert record["review"]["reason"]
+        assert all(u.startswith("https://") for u in record["sources"])
+    google = next(s for s in audit["suppliers"] if s["editions"][0].startswith("Gemini"))
+    assert all(v == "Dokumentert tilgang" for r in google["records"] if r["id"] in {"3.08","3.09"} for v in r["status"].values())
+    aws = next(s for s in audit["suppliers"] if s["editions"][0].startswith("AWS"))
+    row = next(r for r in aws["records"] if r["id"] == "5.02")
+    assert [row["status"][e] for e in aws["editions"]] == ["Dokumentert konkret begrensning", "Dokumentert konkret begrensning", "Dokumentert tilgang"]
