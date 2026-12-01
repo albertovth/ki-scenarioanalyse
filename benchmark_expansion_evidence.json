@@ -5,7 +5,7 @@
   "license": "CC BY 4.0",
   "license_url": "https://creativecommons.org/licenses/by/4.0/",
   "changes": "Selected non-Chinese candidate models and categories; field names organized; raw published precision retained; no imputation or score transformation.",
-  "status": "Staging only; not used in rankings. Agent overall/chat and text rows rechecked against original dataset; WebDev candidate pending repeat verification. Full balanced coverage not established.",
+  "status": "Candidate evidence archive. Gemini Neon and Carbon accepted in benchmark_suite.json after source checks; other candidates not admitted.",
   "observations": [
     {
       "benchmark": "agent",
@@ -18,7 +18,7 @@
       "category": "overall",
       "split": "latest",
       "publish_date": "2026-11-22",
-      "source": "https://huggingface.co/datasets/lmarena-ai/leaderboard-dataset",
+      "source": "https://huggingface.co/datasets/lmarena-ai/leaderboard-dataset/viewer/agent_capability/latest",
       "license": "CC BY 4.0",
       "license_url": "https://creativecommons.org/licenses/by/4.0/",
       "validation": "verified_original_dataset"
@@ -34,7 +34,7 @@
       "category": "chat",
       "split": "latest",
       "publish_date": "2026-11-22",
-      "source": "https://huggingface.co/datasets/lmarena-ai/leaderboard-dataset",
+      "source": "https://huggingface.co/datasets/lmarena-ai/leaderboard-dataset/viewer/agent_capability/latest",
       "license": "CC BY 4.0",
       "license_url": "https://creativecommons.org/licenses/by/4.0/",
       "validation": "verified_original_dataset"
@@ -66,7 +66,7 @@
       "category": "overall",
       "split": "latest",
       "publish_date": "2026-11-22",
-      "source": "https://huggingface.co/datasets/lmarena-ai/leaderboard-dataset",
+      "source": "https://huggingface.co/datasets/lmarena-ai/leaderboard-dataset/viewer/agent_capability/latest",
       "license": "CC BY 4.0",
       "license_url": "https://creativecommons.org/licenses/by/4.0/",
       "validation": "verified_original_dataset"
@@ -82,7 +82,7 @@
       "category": "chat",
       "split": "latest",
       "publish_date": "2026-11-22",
-      "source": "https://huggingface.co/datasets/lmarena-ai/leaderboard-dataset",
+      "source": "https://huggingface.co/datasets/lmarena-ai/leaderboard-dataset/viewer/agent_capability/latest",
       "license": "CC BY 4.0",
       "license_url": "https://creativecommons.org/licenses/by/4.0/",
       "validation": "verified_original_dataset"
@@ -257,11 +257,11 @@
       "subset": "webdev",
       "category": "overall",
       "split": "latest",
-      "publish_date": null,
+      "publish_date": "2026-11-23",
       "source": "https://huggingface.co/datasets/lmarena-ai/leaderboard-dataset/viewer/webdev/latest",
       "license": "CC BY 4.0",
       "license_url": "https://creativecommons.org/licenses/by/4.0/",
-      "validation": "pending_repeat_verification"
+      "validation": "verified_original_dataset"
     }
   ]
 }
