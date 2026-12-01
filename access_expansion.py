@@ -4,6 +4,7 @@ from copy import deepcopy
 # Partial documentation alone is not proof of a concrete limitation.
 FILLS = {
     "Dokumentert tilgang": "D8EAD6",
+    "Dokumentert konkret begrensning": "FFF1BF",
     "Begrenset / delvis dokumentert": "E5E5E5",
     "Uavklart": "E5E5E5",
     "Separat rettighet / produkt": "FAD9BB",
