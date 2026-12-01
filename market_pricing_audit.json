@@ -1,0 +1,1123 @@
+{
+  "date": "2026-12-01",
+  "status": "First-pass documentary evidence only; not used by cost calculation. Null means unresolved, never zero.",
+  "datasets": [
+    {
+      "file": "gemini_enterprise_pricing_audit_2026-12-01.csv",
+      "records": [
+        {
+          "resource": "Seat price",
+          "standard": null,
+          "plus": null,
+          "unit": "USD/user/month",
+          "billing_rule": "Public starting price for combined Standard/Plus offering is $30; edition-specific binding prices not verified. Contact sales.",
+          "source": "https://gemini.google/subscriptions/?for=pricing",
+          "checked": "2026-12-01"
+        },
+        {
+          "resource": "Public starting price",
+          "standard": "30.0",
+          "plus": null,
+          "unit": "USD/user/month",
+          "billing_rule": "Combined Standard/Plus starting price only; not confirmed Plus tariff.",
+          "source": "https://gemini.google/subscriptions/?for=pricing",
+          "checked": "2026-12-01"
+        },
+        {
+          "resource": "Assistant quota",
+          "standard": "160.0",
+          "plus": "200.0",
+          "unit": "queries/day per seat",
+          "billing_rule": "Daily pool within edition, project and region; Gemini overage at Agent Platform rates if enabled.",
+          "source": "https://docs.cloud.google.com/gemini/enterprise/docs/quotas-and-pay-as-you-go-usage",
+          "checked": "2026-12-01"
+        },
+        {
+          "resource": "Agent creation quota",
+          "standard": "1.0",
+          "plus": "10.0",
+          "unit": "agents/day per seat",
+          "billing_rule": "Daily pooled; no standalone published overage price.",
+          "source": "https://docs.cloud.google.com/gemini/enterprise/docs/quotas-and-pay-as-you-go-usage",
+          "checked": "2026-12-01"
+        },
+        {
+          "resource": "Deep Research quota",
+          "standard": "3.0",
+          "plus": "10.0",
+          "unit": "requests/day per seat",
+          "billing_rule": "Daily pooled.",
+          "source": "https://docs.cloud.google.com/gemini/enterprise/docs/quotas-and-pay-as-you-go-usage",
+          "checked": "2026-12-01"
+        },
+        {
+          "resource": "Image quota",
+          "standard": "5.0",
+          "plus": "10.0",
+          "unit": "images/day per seat",
+          "billing_rule": "Daily pooled; overage at Agent Platform prices.",
+          "source": "https://docs.cloud.google.com/gemini/enterprise/docs/quotas-and-pay-as-you-go-usage",
+          "checked": "2026-12-01"
+        },
+        {
+          "resource": "Video quota",
+          "standard": "2.0",
+          "plus": "3.0",
+          "unit": "requests/day per seat",
+          "billing_rule": "Daily pooled; overage at Agent Platform prices.",
+          "source": "https://docs.cloud.google.com/gemini/enterprise/docs/quotas-and-pay-as-you-go-usage",
+          "checked": "2026-12-01"
+        },
+        {
+          "resource": "Storage and indexing quota",
+          "standard": "30.0",
+          "plus": "75.0",
+          "unit": "GiB per seat",
+          "billing_rule": "Pooled across editions in project/location.",
+          "source": "https://docs.cloud.google.com/gemini/enterprise/docs/quotas-and-pay-as-you-go-usage",
+          "checked": "2026-12-01"
+        },
+        {
+          "resource": "Storage and indexing overage",
+          "standard": "5.0",
+          "plus": "5.0",
+          "unit": "USD/GiB/month",
+          "billing_rule": "Automatically charged above combined pool, prorated.",
+          "source": "https://docs.cloud.google.com/gemini/enterprise/docs/quotas-and-pay-as-you-go-usage",
+          "checked": "2026-12-01"
+        },
+        {
+          "resource": "Antigravity first-party model credits",
+          "standard": "10.0",
+          "plus": "15.0",
+          "unit": "USD credit/user/month",
+          "billing_rule": "Weekly shared pool = monthly credit × seats / 4; no rollover; Gemini only.",
+          "source": "https://docs.cloud.google.com/gemini/enterprise/docs/quotas-and-pay-as-you-go-usage",
+          "checked": "2026-12-01"
+        },
+        {
+          "resource": "Claude Sonnet 5.5 global input",
+          "standard": "2.0",
+          "plus": "2.0",
+          "unit": "USD/million tokens",
+          "billing_rule": "Always consumption billed; must enable pay-as-you-go and accept model terms; caching separately priced.",
+          "source": "https://docs.cloud.google.com/gemini/enterprise/docs/quotas-and-pay-as-you-go-usage",
+          "checked": "2026-12-01"
+        },
+        {
+          "resource": "Claude Sonnet 5.5 global output",
+          "standard": "10.0",
+          "plus": "10.0",
+          "unit": "USD/million tokens",
+          "billing_rule": "Always consumption billed; must enable pay-as-you-go and accept model terms; caching separately priced.",
+          "source": "https://docs.cloud.google.com/gemini/enterprise/docs/quotas-and-pay-as-you-go-usage",
+          "checked": "2026-12-01"
+        },
+        {
+          "resource": "Claude Opus 5.5 global input",
+          "standard": "4.0",
+          "plus": "4.0",
+          "unit": "USD/million tokens",
+          "billing_rule": "Always consumption billed; must enable pay-as-you-go and accept model terms; caching separately priced.",
+          "source": "https://docs.cloud.google.com/gemini/enterprise/docs/quotas-and-pay-as-you-go-usage",
+          "checked": "2026-12-01"
+        },
+        {
+          "resource": "Claude Opus 5.5 global output",
+          "standard": "20.0",
+          "plus": "20.0",
+          "unit": "USD/million tokens",
+          "billing_rule": "Always consumption billed; must enable pay-as-you-go and accept model terms; caching separately priced.",
+          "source": "https://docs.cloud.google.com/gemini/enterprise/docs/quotas-and-pay-as-you-go-usage",
+          "checked": "2026-12-01"
+        },
+        {
+          "resource": "Claude Sonnet 5.5 EU input",
+          "standard": "2.2",
+          "plus": "2.2",
+          "unit": "USD/million tokens",
+          "billing_rule": "Always consumption billed; must enable pay-as-you-go and accept model terms; caching separately priced.",
+          "source": "https://docs.cloud.google.com/gemini/enterprise/docs/quotas-and-pay-as-you-go-usage",
+          "checked": "2026-12-01"
+        },
+        {
+          "resource": "Claude Sonnet 5.5 EU output",
+          "standard": "11.0",
+          "plus": "11.0",
+          "unit": "USD/million tokens",
+          "billing_rule": "Always consumption billed; must enable pay-as-you-go and accept model terms; caching separately priced.",
+          "source": "https://docs.cloud.google.com/gemini/enterprise/docs/quotas-and-pay-as-you-go-usage",
+          "checked": "2026-12-01"
+        },
+        {
+          "resource": "Claude Opus 5.5 EU input",
+          "standard": "4.4",
+          "plus": "4.4",
+          "unit": "USD/million tokens",
+          "billing_rule": "Always consumption billed; must enable pay-as-you-go and accept model terms; caching separately priced.",
+          "source": "https://docs.cloud.google.com/gemini/enterprise/docs/quotas-and-pay-as-you-go-usage",
+          "checked": "2026-12-01"
+        },
+        {
+          "resource": "Claude Opus 5.5 EU output",
+          "standard": "22.0",
+          "plus": "22.0",
+          "unit": "USD/million tokens",
+          "billing_rule": "Always consumption billed; must enable pay-as-you-go and accept model terms; caching separately priced.",
+          "source": "https://docs.cloud.google.com/gemini/enterprise/docs/quotas-and-pay-as-you-go-usage",
+          "checked": "2026-12-01"
+        },
+        {
+          "resource": "Gemini usage above quota",
+          "standard": null,
+          "plus": null,
+          "unit": "model-specific",
+          "billing_rule": "Agent Platform model prices apply; no universal token rate assumed.",
+          "source": "https://cloud.google.com/gemini-enterprise-agent-platform/generative-ai/pricing",
+          "checked": "2026-12-01"
+        },
+        {
+          "resource": "Separate Agent Platform",
+          "standard": null,
+          "plus": null,
+          "unit": "consumption",
+          "billing_rule": "Separate purchase; do not add workplace subscription by default.",
+          "source": "https://cloud.google.com/gemini-enterprise/faq",
+          "checked": "2026-12-01"
+        },
+        {
+          "resource": "System-adjusted consumption factors",
+          "standard": null,
+          "plus": null,
+          "unit": "dimensionless",
+          "billing_rule": "No equivalent-work measurement; retain scenario assumptions.",
+          "source": "https://docs.cloud.google.com/gemini/enterprise/docs/quotas-and-pay-as-you-go-usage",
+          "checked": "2026-12-01"
+        }
+      ]
+    },
+    {
+      "file": "mistral_enterprise_pricing_audit_2026-12-01.csv",
+      "records": [
+        {
+          "ressurs": "Enterprise setepris",
+          "pris": null,
+          "enhet": "USD/sete/mnd",
+          "omfang": "Enterprise",
+          "kilde": "https://mistral.ai/pricing/",
+          "kontrollert": "2026-12-01",
+          "merknad": "Kontakt salg; ikke offentlig tall. Ikke sett til null."
+        },
+        {
+          "ressurs": "Team setepris",
+          "pris": "24.99",
+          "enhet": "USD/sete/mnd",
+          "omfang": "Team",
+          "kilde": "https://mistral.ai/pricing/",
+          "kontrollert": "2026-12-01",
+          "merknad": "Ekskl. skatt; ikke Enterprise-pris."
+        },
+        {
+          "ressurs": "Pro setepris",
+          "pris": "14.99",
+          "enhet": "USD/mnd",
+          "omfang": "Pro",
+          "kilde": "https://mistral.ai/pricing/",
+          "kontrollert": "2026-12-01",
+          "merknad": "Ekskl. skatt; ikke Enterprise-pris."
+        },
+        {
+          "ressurs": "Mistral Large 4 input",
+          "pris": "0.7",
+          "enhet": "USD/mill. tokens",
+          "omfang": "Standard API, global",
+          "kilde": "https://docs.mistral.ai/inference/pricing?currency=usd",
+          "kontrollert": "2026-12-01",
+          "merknad": "Ikke automatisk enterprise marginalpris; sjekk avtale og inkludert forbruk."
+        },
+        {
+          "ressurs": "Mistral Large 4 output",
+          "pris": "2.1",
+          "enhet": "USD/mill. tokens",
+          "omfang": "Standard API, global",
+          "kilde": "https://docs.mistral.ai/inference/pricing?currency=usd",
+          "kontrollert": "2026-12-01",
+          "merknad": "Ikke automatisk enterprise marginalpris; sjekk avtale og inkludert forbruk."
+        },
+        {
+          "ressurs": "Mistral Large 4 cached input",
+          "pris": "0.07",
+          "enhet": "USD/mill. tokens",
+          "omfang": "Standard API, global",
+          "kilde": "https://docs.mistral.ai/inference/pricing?currency=usd",
+          "kontrollert": "2026-12-01",
+          "merknad": "Ikke automatisk enterprise marginalpris; sjekk avtale og inkludert forbruk."
+        },
+        {
+          "ressurs": "Mistral Small 4 input",
+          "pris": "0.15",
+          "enhet": "USD/mill. tokens",
+          "omfang": "Standard API, global",
+          "kilde": "https://docs.mistral.ai/inference/pricing?currency=usd",
+          "kontrollert": "2026-12-01",
+          "merknad": "Ikke automatisk enterprise marginalpris; sjekk avtale og inkludert forbruk."
+        },
+        {
+          "ressurs": "Mistral Small 4 output",
+          "pris": "0.6",
+          "enhet": "USD/mill. tokens",
+          "omfang": "Standard API, global",
+          "kilde": "https://docs.mistral.ai/inference/pricing?currency=usd",
+          "kontrollert": "2026-12-01",
+          "merknad": "Ikke automatisk enterprise marginalpris; sjekk avtale og inkludert forbruk."
+        },
+        {
+          "ressurs": "Ministral 3 14B input",
+          "pris": "0.2",
+          "enhet": "USD/mill. tokens",
+          "omfang": "Standard API, global",
+          "kilde": "https://docs.mistral.ai/inference/pricing?currency=usd",
+          "kontrollert": "2026-12-01",
+          "merknad": "Ikke automatisk enterprise marginalpris; sjekk avtale og inkludert forbruk."
+        },
+        {
+          "ressurs": "Ministral 3 14B output",
+          "pris": "0.2",
+          "enhet": "USD/mill. tokens",
+          "omfang": "Standard API, global",
+          "kilde": "https://docs.mistral.ai/inference/pricing?currency=usd",
+          "kontrollert": "2026-12-01",
+          "merknad": "Ikke automatisk enterprise marginalpris; sjekk avtale og inkludert forbruk."
+        },
+        {
+          "ressurs": "Ministral 3 8B input",
+          "pris": "0.15",
+          "enhet": "USD/mill. tokens",
+          "omfang": "Standard API, global",
+          "kilde": "https://docs.mistral.ai/inference/pricing?currency=usd",
+          "kontrollert": "2026-12-01",
+          "merknad": "Ikke automatisk enterprise marginalpris; sjekk avtale og inkludert forbruk."
+        },
+        {
+          "ressurs": "Ministral 3 8B output",
+          "pris": "0.15",
+          "enhet": "USD/mill. tokens",
+          "omfang": "Standard API, global",
+          "kilde": "https://docs.mistral.ai/inference/pricing?currency=usd",
+          "kontrollert": "2026-12-01",
+          "merknad": "Ikke automatisk enterprise marginalpris; sjekk avtale og inkludert forbruk."
+        },
+        {
+          "ressurs": "Ministral 3 3B input",
+          "pris": "0.1",
+          "enhet": "USD/mill. tokens",
+          "omfang": "Standard API, global",
+          "kilde": "https://docs.mistral.ai/inference/pricing?currency=usd",
+          "kontrollert": "2026-12-01",
+          "merknad": "Ikke automatisk enterprise marginalpris; sjekk avtale og inkludert forbruk."
+        },
+        {
+          "ressurs": "Ministral 3 3B output",
+          "pris": "0.1",
+          "enhet": "USD/mill. tokens",
+          "omfang": "Standard API, global",
+          "kilde": "https://docs.mistral.ai/inference/pricing?currency=usd",
+          "kontrollert": "2026-12-01",
+          "merknad": "Ikke automatisk enterprise marginalpris; sjekk avtale og inkludert forbruk."
+        },
+        {
+          "ressurs": "Magistral Small input",
+          "pris": "0.5",
+          "enhet": "USD/mill. tokens",
+          "omfang": "Standard API, global",
+          "kilde": "https://docs.mistral.ai/inference/pricing?currency=usd",
+          "kontrollert": "2026-12-01",
+          "merknad": "Ikke automatisk enterprise marginalpris; sjekk avtale og inkludert forbruk."
+        },
+        {
+          "ressurs": "Magistral Small output",
+          "pris": "1.5",
+          "enhet": "USD/mill. tokens",
+          "omfang": "Standard API, global",
+          "kilde": "https://docs.mistral.ai/inference/pricing?currency=usd",
+          "kontrollert": "2026-12-01",
+          "merknad": "Ikke automatisk enterprise marginalpris; sjekk avtale og inkludert forbruk."
+        },
+        {
+          "ressurs": "Magistral Medium input",
+          "pris": "2.0",
+          "enhet": "USD/mill. tokens",
+          "omfang": "Standard API, global",
+          "kilde": "https://docs.mistral.ai/inference/pricing?currency=usd",
+          "kontrollert": "2026-12-01",
+          "merknad": "Ikke automatisk enterprise marginalpris; sjekk avtale og inkludert forbruk."
+        },
+        {
+          "ressurs": "Magistral Medium output",
+          "pris": "5.0",
+          "enhet": "USD/mill. tokens",
+          "omfang": "Standard API, global",
+          "kilde": "https://docs.mistral.ai/inference/pricing?currency=usd",
+          "kontrollert": "2026-12-01",
+          "merknad": "Ikke automatisk enterprise marginalpris; sjekk avtale og inkludert forbruk."
+        },
+        {
+          "ressurs": "Regional inferens",
+          "pris": "10.0",
+          "enhet": "% tillegg",
+          "omfang": "Støttede API-modeller",
+          "kilde": "https://docs.mistral.ai/inference/pricing?currency=usd",
+          "kontrollert": "2026-12-01",
+          "merknad": "EU-endepunkt; ikke universell Vibe-residensgaranti."
+        },
+        {
+          "ressurs": "OCR 4.1",
+          "pris": "4.0",
+          "enhet": "USD/1000 sider",
+          "omfang": "API",
+          "kilde": "https://docs.mistral.ai/inference/pricing?currency=usd",
+          "kontrollert": "2026-12-01",
+          "merknad": "Separat måleenhet."
+        },
+        {
+          "ressurs": "Mistral Embed",
+          "pris": "0.1",
+          "enhet": "USD/mill. tokens",
+          "omfang": "API",
+          "kilde": "https://docs.mistral.ai/inference/pricing?currency=usd",
+          "kontrollert": "2026-12-01",
+          "merknad": "Embedding, ikke chat."
+        },
+        {
+          "ressurs": "Voxtral Mini Transcribe 3",
+          "pris": "0.0035",
+          "enhet": "USD/min",
+          "omfang": "API",
+          "kilde": "https://docs.mistral.ai/inference/pricing?currency=usd",
+          "kontrollert": "2026-12-01",
+          "merknad": "Lydtranskripsjon, separat måleenhet."
+        },
+        {
+          "ressurs": "Vibe & Studio inkludert bruk",
+          "pris": null,
+          "enhet": "Avtalespesifikk",
+          "omfang": "Enterprise",
+          "kilde": "https://docs.mistral.ai/admin/billing-usage/subscriptions",
+          "kontrollert": "2026-12-01",
+          "merknad": "Ikke offentlig tall; hold adskilt fra API-listepris."
+        },
+        {
+          "ressurs": "API inkludert bruk",
+          "pris": null,
+          "enhet": "Avtalespesifikk",
+          "omfang": "Enterprise",
+          "kilde": "https://docs.mistral.ai/admin/billing-usage/subscriptions",
+          "kontrollert": "2026-12-01",
+          "merknad": "Ikke offentlig tall; hold adskilt fra API-listepris."
+        },
+        {
+          "ressurs": "Privat drift / on-prem",
+          "pris": null,
+          "enhet": "Avtalespesifikk",
+          "omfang": "Enterprise",
+          "kilde": "https://mistral.ai/products/vibe/",
+          "kontrollert": "2026-12-01",
+          "merknad": "Ikke offentlig tall; hold adskilt fra API-listepris."
+        },
+        {
+          "ressurs": "Vibe Code egne seter",
+          "pris": null,
+          "enhet": "Avtalespesifikk",
+          "omfang": "Enterprise",
+          "kilde": "https://docs.mistral.ai/admin/billing-usage/subscriptions",
+          "kontrollert": "2026-12-01",
+          "merknad": "Ikke offentlig tall; hold adskilt fra API-listepris."
+        },
+        {
+          "ressurs": "PAYG etter inkludert bruk",
+          "pris": null,
+          "enhet": "Forhåndsbetalte kreditter",
+          "omfang": "Enterprise",
+          "kilde": "https://docs.mistral.ai/admin/billing-usage/subscriptions",
+          "kontrollert": "2026-12-01",
+          "merknad": "Må aktiveres; forbruk trekkes fra relevante budsjetter først."
+        }
+      ]
+    },
+    {
+      "file": "xai_enterprise_pricing_audit_2026-12-01.csv",
+      "records": [
+        {
+          "ressurs": "Enterprise setepris",
+          "pris": null,
+          "enhet": "USD/sete/mnd",
+          "omfang": "X Subscription Enterprise",
+          "kilde": "https://x.ai/pricing?refer=similarlabs_general-assistants_grok",
+          "kontrollert": "2026-12-01",
+          "merknad": "Avtalepris; ikke null."
+        },
+        {
+          "ressurs": "Teams startpris",
+          "pris": "30.0",
+          "enhet": "USD/sete/mnd",
+          "omfang": "X Subscription Teams",
+          "kilde": "https://x.ai/pricing?refer=similarlabs_general-assistants_grok",
+          "kontrollert": "2026-12-01",
+          "merknad": "Fra-pris, ikke Enterprise-pris."
+        },
+        {
+          "ressurs": "Business eldre tilbud",
+          "pris": "30.0",
+          "enhet": "USD/sete/mnd",
+          "omfang": "Grok Business",
+          "kilde": "https://x.ai/grok/business",
+          "kontrollert": "2026-12-01",
+          "merknad": "Eldre produktoversikt; ikke bruk som Enterprise-pris."
+        },
+        {
+          "ressurs": "Enterprise inkludert forbruk",
+          "pris": null,
+          "enhet": "Forbrukspott",
+          "omfang": "Enterprise",
+          "kilde": "https://x.ai/news/x-subscription",
+          "kontrollert": "2026-12-01",
+          "merknad": "Felles pott Grok/Cursor; beløp og tidsperiode i avtale må verifiseres."
+        },
+        {
+          "ressurs": "Enterprise overforbruk",
+          "pris": null,
+          "enhet": "Avtaleenhet",
+          "omfang": "Enterprise",
+          "kilde": "https://x.ai/pricing?refer=similarlabs_general-assistants_grok",
+          "kontrollert": "2026-12-01",
+          "merknad": "Ikke lik offentlig API-pris uten avtalegrunnlag."
+        },
+        {
+          "ressurs": "Tredjepartsmodeller",
+          "pris": null,
+          "enhet": "Modellspesifikk API-listepris",
+          "omfang": "Cursor",
+          "kilde": "https://x.ai/pricing?refer=similarlabs_general-assistants_grok",
+          "kontrollert": "2026-12-01",
+          "merknad": "Separat betalt; ikke automatisk inkludert i Grok-pott."
+        },
+        {
+          "ressurs": "Grok 4.7 input",
+          "pris": "2.0",
+          "enhet": "USD/mill. tokens",
+          "omfang": "Global API <200k prompttokens",
+          "kilde": "https://docs.x.ai/developers/pricing",
+          "kontrollert": "2026-12-01",
+          "merknad": "Offentlig listepris, ikke bekreftet arbeidsplassavtale."
+        },
+        {
+          "ressurs": "Grok 4.7 cached input",
+          "pris": "0.5",
+          "enhet": "USD/mill. tokens",
+          "omfang": "Global API <200k prompttokens",
+          "kilde": "https://docs.x.ai/developers/pricing",
+          "kontrollert": "2026-12-01",
+          "merknad": "Offentlig listepris, ikke bekreftet arbeidsplassavtale."
+        },
+        {
+          "ressurs": "Grok 4.7 output",
+          "pris": "6.0",
+          "enhet": "USD/mill. tokens",
+          "omfang": "Global API <200k prompttokens",
+          "kilde": "https://docs.x.ai/developers/pricing",
+          "kontrollert": "2026-12-01",
+          "merknad": "Offentlig listepris, ikke bekreftet arbeidsplassavtale."
+        },
+        {
+          "ressurs": "Grok 4.7 input",
+          "pris": "4.0",
+          "enhet": "USD/mill. tokens",
+          "omfang": "Global API ≥200k prompttokens",
+          "kilde": "https://docs.x.ai/developers/pricing",
+          "kontrollert": "2026-12-01",
+          "merknad": "Offentlig listepris, ikke bekreftet arbeidsplassavtale."
+        },
+        {
+          "ressurs": "Grok 4.7 cached input",
+          "pris": "1.0",
+          "enhet": "USD/mill. tokens",
+          "omfang": "Global API ≥200k prompttokens",
+          "kilde": "https://docs.x.ai/developers/pricing",
+          "kontrollert": "2026-12-01",
+          "merknad": "Offentlig listepris, ikke bekreftet arbeidsplassavtale."
+        },
+        {
+          "ressurs": "Grok 4.7 output",
+          "pris": "12.0",
+          "enhet": "USD/mill. tokens",
+          "omfang": "Global API ≥200k prompttokens",
+          "kilde": "https://docs.x.ai/developers/pricing",
+          "kontrollert": "2026-12-01",
+          "merknad": "Offentlig listepris, ikke bekreftet arbeidsplassavtale."
+        },
+        {
+          "ressurs": "Grok 4.7 input",
+          "pris": "2.2",
+          "enhet": "USD/mill. tokens",
+          "omfang": "US regional API <200k prompttokens",
+          "kilde": "https://docs.x.ai/developers/pricing",
+          "kontrollert": "2026-12-01",
+          "merknad": "Offentlig listepris, ikke bekreftet arbeidsplassavtale."
+        },
+        {
+          "ressurs": "Grok 4.7 cached input",
+          "pris": "0.55",
+          "enhet": "USD/mill. tokens",
+          "omfang": "US regional API <200k prompttokens",
+          "kilde": "https://docs.x.ai/developers/pricing",
+          "kontrollert": "2026-12-01",
+          "merknad": "Offentlig listepris, ikke bekreftet arbeidsplassavtale."
+        },
+        {
+          "ressurs": "Grok 4.7 output",
+          "pris": "6.6",
+          "enhet": "USD/mill. tokens",
+          "omfang": "US regional API <200k prompttokens",
+          "kilde": "https://docs.x.ai/developers/pricing",
+          "kontrollert": "2026-12-01",
+          "merknad": "Offentlig listepris, ikke bekreftet arbeidsplassavtale."
+        },
+        {
+          "ressurs": "Grok 4.7 input",
+          "pris": "4.4",
+          "enhet": "USD/mill. tokens",
+          "omfang": "US regional API ≥200k prompttokens",
+          "kilde": "https://docs.x.ai/developers/pricing",
+          "kontrollert": "2026-12-01",
+          "merknad": "Offentlig listepris, ikke bekreftet arbeidsplassavtale."
+        },
+        {
+          "ressurs": "Grok 4.7 cached input",
+          "pris": "1.1",
+          "enhet": "USD/mill. tokens",
+          "omfang": "US regional API ≥200k prompttokens",
+          "kilde": "https://docs.x.ai/developers/pricing",
+          "kontrollert": "2026-12-01",
+          "merknad": "Offentlig listepris, ikke bekreftet arbeidsplassavtale."
+        },
+        {
+          "ressurs": "Grok 4.7 output",
+          "pris": "13.2",
+          "enhet": "USD/mill. tokens",
+          "omfang": "US regional API ≥200k prompttokens",
+          "kilde": "https://docs.x.ai/developers/pricing",
+          "kontrollert": "2026-12-01",
+          "merknad": "Offentlig listepris, ikke bekreftet arbeidsplassavtale."
+        },
+        {
+          "ressurs": "Grok 4.7 input",
+          "pris": "4.0",
+          "enhet": "USD/mill. tokens",
+          "omfang": "Fast Build/Cursor <200k prompttokens",
+          "kilde": "https://docs.x.ai/developers/pricing",
+          "kontrollert": "2026-12-01",
+          "merknad": "Langkontekstpris gjelder alle tokens i forespørselen ved terskel. Fast er ikke offentlig API."
+        },
+        {
+          "ressurs": "Grok 4.7 cached input",
+          "pris": "1.0",
+          "enhet": "USD/mill. tokens",
+          "omfang": "Fast Build/Cursor <200k prompttokens",
+          "kilde": "https://docs.x.ai/developers/pricing",
+          "kontrollert": "2026-12-01",
+          "merknad": "Langkontekstpris gjelder alle tokens i forespørselen ved terskel. Fast er ikke offentlig API."
+        },
+        {
+          "ressurs": "Grok 4.7 output",
+          "pris": "12.0",
+          "enhet": "USD/mill. tokens",
+          "omfang": "Fast Build/Cursor <200k prompttokens",
+          "kilde": "https://docs.x.ai/developers/pricing",
+          "kontrollert": "2026-12-01",
+          "merknad": "Langkontekstpris gjelder alle tokens i forespørselen ved terskel. Fast er ikke offentlig API."
+        },
+        {
+          "ressurs": "Grok 4.7 input",
+          "pris": "6.0",
+          "enhet": "USD/mill. tokens",
+          "omfang": "Fast Build/Cursor ≥200k prompttokens",
+          "kilde": "https://docs.x.ai/developers/pricing",
+          "kontrollert": "2026-12-01",
+          "merknad": "Langkontekstpris gjelder alle tokens i forespørselen ved terskel. Fast er ikke offentlig API."
+        },
+        {
+          "ressurs": "Grok 4.7 cached input",
+          "pris": "1.5",
+          "enhet": "USD/mill. tokens",
+          "omfang": "Fast Build/Cursor ≥200k prompttokens",
+          "kilde": "https://docs.x.ai/developers/pricing",
+          "kontrollert": "2026-12-01",
+          "merknad": "Langkontekstpris gjelder alle tokens i forespørselen ved terskel. Fast er ikke offentlig API."
+        },
+        {
+          "ressurs": "Grok 4.7 output",
+          "pris": "18.0",
+          "enhet": "USD/mill. tokens",
+          "omfang": "Fast Build/Cursor ≥200k prompttokens",
+          "kilde": "https://docs.x.ai/developers/pricing",
+          "kontrollert": "2026-12-01",
+          "merknad": "Langkontekstpris gjelder alle tokens i forespørselen ved terskel. Fast er ikke offentlig API."
+        },
+        {
+          "ressurs": "Batch-rabatt Grok 4.7",
+          "pris": "20.0",
+          "enhet": "% rabatt",
+          "omfang": "API",
+          "kilde": "https://docs.x.ai/developers/pricing",
+          "kontrollert": "2026-12-01",
+          "merknad": "Asynkron batch."
+        },
+        {
+          "ressurs": "Priority processing",
+          "pris": "2.0",
+          "enhet": "× standardpris",
+          "omfang": "API",
+          "kilde": "https://docs.x.ai/developers/pricing",
+          "kontrollert": "2026-12-01",
+          "merknad": "Gjelder bekreftet prioritert tekstbehandling."
+        },
+        {
+          "ressurs": "Vault tillegg",
+          "pris": null,
+          "enhet": "Avtalepris",
+          "omfang": "Enterprise",
+          "kilde": "https://x.ai/news/grok-business",
+          "kontrollert": "2026-12-01",
+          "merknad": "Særskilt sikkerhetsalternativ; pris ikke publisert."
+        },
+        {
+          "ressurs": "Grok Bot",
+          "pris": null,
+          "enhet": "Forbrukspott",
+          "omfang": "Enterprise",
+          "kilde": "https://x.ai/news/x-subscription",
+          "kontrollert": "2026-12-01",
+          "merknad": "Forbruk fra felles pott; ikke tokenlikhet på tvers av plattformer."
+        }
+      ]
+    },
+    {
+      "file": "aws_quick_pricing_audit_2026-12-01.csv",
+      "records": [
+        {
+          "resource": "Quick setepris",
+          "essentials": "3.0",
+          "professional": "20.0",
+          "enterprise": "40.0",
+          "unit": "USD/bruker/mnd",
+          "billing_rule": "Fast pris",
+          "source": "https://aws.amazon.com/quick/pricing/",
+          "checked": "2026-12-01"
+        },
+        {
+          "resource": "Quick infrastruktur",
+          "essentials": "250.0",
+          "professional": "250.0",
+          "enterprise": "250.0",
+          "unit": "USD/konto/mnd",
+          "billing_rule": "Én avgift per konto",
+          "source": "https://aws.amazon.com/quick/pricing/",
+          "checked": "2026-12-01"
+        },
+        {
+          "resource": "Inkluderte agenttimer",
+          "essentials": "1.0",
+          "professional": "8.0",
+          "enterprise": "18.0",
+          "unit": "timer/bruker/mnd",
+          "billing_rule": "Essentials 3 t til 31.01.2027",
+          "source": "https://aws.amazon.com/quick/pricing/",
+          "checked": "2026-12-01"
+        },
+        {
+          "resource": "Midlertidige agenttimer",
+          "essentials": "3.0",
+          "professional": null,
+          "enterprise": null,
+          "unit": "timer/bruker/mnd",
+          "billing_rule": "Essentials til 31.01.2027",
+          "source": "https://aws.amazon.com/quick/pricing/",
+          "checked": "2026-12-01"
+        },
+        {
+          "resource": "Ekstra agenttimer",
+          "essentials": "3.0",
+          "professional": "3.0",
+          "enterprise": "3.0",
+          "unit": "USD/time",
+          "billing_rule": "Essentials/Professional krever Limit Profile; Enterprise kan overskride uten profil; per sekund",
+          "source": "https://aws.amazon.com/quick/pricing/",
+          "checked": "2026-12-01"
+        },
+        {
+          "resource": "Inkludert indekslagring",
+          "essentials": "1.0",
+          "professional": "25.0",
+          "enterprise": "50.0",
+          "unit": "GB/bruker",
+          "billing_rule": "Organisasjonspool",
+          "source": "https://aws.amazon.com/quick/pricing/",
+          "checked": "2026-12-01"
+        },
+        {
+          "resource": "Ekstra indekslagring",
+          "essentials": "5.0",
+          "professional": "5.0",
+          "enterprise": "5.0",
+          "unit": "USD/GB/mnd",
+          "billing_rule": "Over samlet organisasjonskvote",
+          "source": "https://aws.amazon.com/quick/pricing/",
+          "checked": "2026-12-01"
+        },
+        {
+          "resource": "SPICE",
+          "essentials": null,
+          "professional": null,
+          "enterprise": "0.38",
+          "unit": "USD/GB/mnd",
+          "billing_rule": "Valgfritt BI-tillegg; faktisk utgaverettighet må bekreftes",
+          "source": "https://aws.amazon.com/quick/pricing/",
+          "checked": "2026-12-01"
+        },
+        {
+          "resource": "Pixel-perfect reports",
+          "essentials": null,
+          "professional": null,
+          "enterprise": "1.0",
+          "unit": "USD/rapportenhet/mnd",
+          "billing_rule": "Minimum 500 enheter; valgfritt tillegg",
+          "source": "https://aws.amazon.com/quick/pricing/",
+          "checked": "2026-12-01"
+        },
+        {
+          "resource": "Ergo input",
+          "essentials": null,
+          "professional": null,
+          "enterprise": null,
+          "unit": "USD/mill. tokens",
+          "billing_rule": "Separat Bedrock: $1; ikke Quick-agenttimer",
+          "source": "https://docs.aws.amazon.com/bedrock/latest/userguide/model-card-amazon-ergo-1-0.html",
+          "checked": "2026-12-01"
+        },
+        {
+          "resource": "Ergo output",
+          "essentials": null,
+          "professional": null,
+          "enterprise": null,
+          "unit": "USD/mill. tokens",
+          "billing_rule": "Separat Bedrock: $3; ikke Quick-agenttimer",
+          "source": "https://docs.aws.amazon.com/bedrock/latest/userguide/model-card-amazon-ergo-1-0.html",
+          "checked": "2026-12-01"
+        }
+      ]
+    },
+    {
+      "file": "cohere_north_pricing_audit_2026-12-01.csv",
+      "records": [
+        {
+          "produkt": "North",
+          "prispost": "Enterprise",
+          "enhet": "USD / bruker / måned",
+          "pris_usd": null,
+          "ordinær_pris_usd": null,
+          "forbehold": "Avtalespesifikk; faktureringsenhet og kvoter ukjent",
+          "kilde": "https://cohere.com/pricing",
+          "kontrollert": "2026-12-01"
+        },
+        {
+          "produkt": "Compass",
+          "prispost": "Enterprise",
+          "enhet": "USD / måned",
+          "pris_usd": null,
+          "ordinær_pris_usd": null,
+          "forbehold": "Avtalespesifikk; separat produkt",
+          "kilde": "https://cohere.com/pricing",
+          "kontrollert": "2026-12-01"
+        },
+        {
+          "produkt": "Command A",
+          "prispost": "Input",
+          "enhet": "USD / million tokens",
+          "pris_usd": "2.5",
+          "ordinær_pris_usd": null,
+          "forbehold": "API-pris, ikke North marginalpris",
+          "kilde": "https://docs.cohere.com/docs/command-a",
+          "kontrollert": "2026-12-01"
+        },
+        {
+          "produkt": "Command A",
+          "prispost": "Output",
+          "enhet": "USD / million tokens",
+          "pris_usd": "10.0",
+          "ordinær_pris_usd": null,
+          "forbehold": "API-pris, ikke North marginalpris",
+          "kilde": "https://docs.cohere.com/docs/command-a",
+          "kontrollert": "2026-12-01"
+        },
+        {
+          "produkt": "Command R+ 08-2024",
+          "prispost": "Input",
+          "enhet": "USD / million tokens",
+          "pris_usd": "2.5",
+          "ordinær_pris_usd": null,
+          "forbehold": "API-pris, ikke North marginalpris",
+          "kilde": "https://cohere.com/pricing",
+          "kontrollert": "2026-12-01"
+        },
+        {
+          "produkt": "Command R+ 08-2024",
+          "prispost": "Output",
+          "enhet": "USD / million tokens",
+          "pris_usd": "10.0",
+          "ordinær_pris_usd": null,
+          "forbehold": "API-pris, ikke North marginalpris",
+          "kilde": "https://cohere.com/pricing",
+          "kontrollert": "2026-12-01"
+        },
+        {
+          "produkt": "Command R 03-2024",
+          "prispost": "Input",
+          "enhet": "USD / million tokens",
+          "pris_usd": "0.5",
+          "ordinær_pris_usd": null,
+          "forbehold": "API-pris, ikke North marginalpris",
+          "kilde": "https://cohere.com/pricing",
+          "kontrollert": "2026-12-01"
+        },
+        {
+          "produkt": "Command R 03-2024",
+          "prispost": "Output",
+          "enhet": "USD / million tokens",
+          "pris_usd": "1.5",
+          "ordinær_pris_usd": null,
+          "forbehold": "API-pris, ikke North marginalpris",
+          "kilde": "https://cohere.com/pricing",
+          "kontrollert": "2026-12-01"
+        },
+        {
+          "produkt": "Command",
+          "prispost": "Input",
+          "enhet": "USD / million tokens",
+          "pris_usd": "1.0",
+          "ordinær_pris_usd": null,
+          "forbehold": "API-pris, ikke North marginalpris",
+          "kilde": "https://cohere.com/pricing",
+          "kontrollert": "2026-12-01"
+        },
+        {
+          "produkt": "Command",
+          "prispost": "Output",
+          "enhet": "USD / million tokens",
+          "pris_usd": "2.0",
+          "ordinær_pris_usd": null,
+          "forbehold": "API-pris, ikke North marginalpris",
+          "kilde": "https://cohere.com/pricing",
+          "kontrollert": "2026-12-01"
+        },
+        {
+          "produkt": "Command-light",
+          "prispost": "Input",
+          "enhet": "USD / million tokens",
+          "pris_usd": "0.3",
+          "ordinær_pris_usd": null,
+          "forbehold": "API-pris, ikke North marginalpris",
+          "kilde": "https://cohere.com/pricing",
+          "kontrollert": "2026-12-01"
+        },
+        {
+          "produkt": "Command-light",
+          "prispost": "Output",
+          "enhet": "USD / million tokens",
+          "pris_usd": "0.6",
+          "ordinær_pris_usd": null,
+          "forbehold": "API-pris, ikke North marginalpris",
+          "kilde": "https://cohere.com/pricing",
+          "kontrollert": "2026-12-01"
+        },
+        {
+          "produkt": "Aya Expanse 8B/32B",
+          "prispost": "Input",
+          "enhet": "USD / million tokens",
+          "pris_usd": "0.5",
+          "ordinær_pris_usd": null,
+          "forbehold": "API-pris, ikke North marginalpris",
+          "kilde": "https://cohere.com/pricing",
+          "kontrollert": "2026-12-01"
+        },
+        {
+          "produkt": "Aya Expanse 8B/32B",
+          "prispost": "Output",
+          "enhet": "USD / million tokens",
+          "pris_usd": "1.5",
+          "ordinær_pris_usd": null,
+          "forbehold": "API-pris, ikke North marginalpris",
+          "kilde": "https://cohere.com/pricing",
+          "kontrollert": "2026-12-01"
+        },
+        {
+          "produkt": "Command A+",
+          "prispost": "API innen rategrense",
+          "enhet": "USD",
+          "pris_usd": "0.0",
+          "ordinær_pris_usd": null,
+          "forbehold": "Gratis innen oppgitt rategrense; produksjonsvilkår/Vault avklares; ikke ubegrenset gratis",
+          "kilde": "https://docs.cohere.com/docs/command-a-plus",
+          "kontrollert": "2026-12-01"
+        },
+        {
+          "produkt": "Command A Reasoning",
+          "prispost": "API innen rategrense",
+          "enhet": "USD",
+          "pris_usd": "0.0",
+          "ordinær_pris_usd": null,
+          "forbehold": "Gratis innen oppgitt rategrense; produksjonsvilkår/Vault avklares; ikke ubegrenset gratis",
+          "kilde": "https://docs.cohere.com/docs/command-a-reasoning",
+          "kontrollert": "2026-12-01"
+        },
+        {
+          "produkt": "North Mini Code",
+          "prispost": "API innen rategrense",
+          "enhet": "USD",
+          "pris_usd": "0.0",
+          "ordinær_pris_usd": null,
+          "forbehold": "Gratis innen oppgitt rategrense; produksjonsvilkår/Vault avklares; ikke ubegrenset gratis",
+          "kilde": "https://docs.cohere.com/docs/north-mini-code-1.0",
+          "kontrollert": "2026-12-01"
+        },
+        {
+          "produkt": "Command A Translate",
+          "prispost": "API innen rategrense",
+          "enhet": "USD",
+          "pris_usd": "0.0",
+          "ordinær_pris_usd": null,
+          "forbehold": "Gratis innen oppgitt rategrense; produksjonsvilkår/Vault avklares; ikke ubegrenset gratis",
+          "kilde": "https://docs.cohere.com/docs/command-a-translate",
+          "kontrollert": "2026-12-01"
+        },
+        {
+          "produkt": "Model Vault",
+          "prispost": "L4 24GB",
+          "enhet": "USD / GPU-time",
+          "pris_usd": "1.0",
+          "ordinær_pris_usd": "3.0",
+          "forbehold": "Kampanje til 31.03.2027; total = GPU-er × replikaer × timer; sjekk region og modell",
+          "kilde": "https://cohere.com/pricing",
+          "kontrollert": "2026-12-01"
+        },
+        {
+          "produkt": "Model Vault",
+          "prispost": "A100 40GB",
+          "enhet": "USD / GPU-time",
+          "pris_usd": "2.25",
+          "ordinær_pris_usd": "3.25",
+          "forbehold": "Kampanje til 31.03.2027; total = GPU-er × replikaer × timer; sjekk region og modell",
+          "kilde": "https://cohere.com/pricing",
+          "kontrollert": "2026-12-01"
+        },
+        {
+          "produkt": "Model Vault",
+          "prispost": "A100 80GB",
+          "enhet": "USD / GPU-time",
+          "pris_usd": "2.25",
+          "ordinær_pris_usd": "3.5",
+          "forbehold": "Kampanje til 31.03.2027; total = GPU-er × replikaer × timer; sjekk region og modell",
+          "kilde": "https://cohere.com/pricing",
+          "kontrollert": "2026-12-01"
+        },
+        {
+          "produkt": "Model Vault",
+          "prispost": "MI300X 192GB",
+          "enhet": "USD / GPU-time",
+          "pris_usd": "4.0",
+          "ordinær_pris_usd": "6.0",
+          "forbehold": "Kampanje til 31.03.2027; total = GPU-er × replikaer × timer; sjekk region og modell",
+          "kilde": "https://cohere.com/pricing",
+          "kontrollert": "2026-12-01"
+        },
+        {
+          "produkt": "Model Vault",
+          "prispost": "H100 80GB",
+          "enhet": "USD / GPU-time",
+          "pris_usd": "4.25",
+          "ordinær_pris_usd": "6.25",
+          "forbehold": "Kampanje til 31.03.2027; total = GPU-er × replikaer × timer; sjekk region og modell",
+          "kilde": "https://cohere.com/pricing",
+          "kontrollert": "2026-12-01"
+        },
+        {
+          "produkt": "Model Vault",
+          "prispost": "H200 141GB",
+          "enhet": "USD / GPU-time",
+          "pris_usd": "5.5",
+          "ordinær_pris_usd": "7.25",
+          "forbehold": "Kampanje til 31.03.2027; total = GPU-er × replikaer × timer; sjekk region og modell",
+          "kilde": "https://cohere.com/pricing",
+          "kontrollert": "2026-12-01"
+        },
+        {
+          "produkt": "Model Vault",
+          "prispost": "H100 80GB Encrypted",
+          "enhet": "USD / GPU-time",
+          "pris_usd": "4.25",
+          "ordinær_pris_usd": "9.0",
+          "forbehold": "Kampanje til 31.03.2027; total = GPU-er × replikaer × timer; sjekk region og modell",
+          "kilde": "https://cohere.com/pricing",
+          "kontrollert": "2026-12-01"
+        },
+        {
+          "produkt": "Model Vault",
+          "prispost": "B200 192GB",
+          "enhet": "USD / GPU-time",
+          "pris_usd": "8.0",
+          "ordinær_pris_usd": "9.75",
+          "forbehold": "Kampanje til 31.03.2027; total = GPU-er × replikaer × timer; sjekk region og modell",
+          "kilde": "https://cohere.com/pricing",
+          "kontrollert": "2026-12-01"
+        },
+        {
+          "produkt": "Model Vault",
+          "prispost": "B200 192GB Encrypted",
+          "enhet": "USD / GPU-time",
+          "pris_usd": "8.0",
+          "ordinær_pris_usd": "12.0",
+          "forbehold": "Kampanje til 31.03.2027; total = GPU-er × replikaer × timer; sjekk region og modell",
+          "kilde": "https://cohere.com/pricing",
+          "kontrollert": "2026-12-01"
+        },
+        {
+          "produkt": "Model Vault",
+          "prispost": "GB200 192GB",
+          "enhet": "USD / GPU-time",
+          "pris_usd": "10.0",
+          "ordinær_pris_usd": "12.5",
+          "forbehold": "Kampanje til 31.03.2027; total = GPU-er × replikaer × timer; sjekk region og modell",
+          "kilde": "https://cohere.com/pricing",
+          "kontrollert": "2026-12-01"
+        }
+      ]
+    },
+    {
+      "file": "amazon_ergo_model_audit_2026-12-01.csv",
+      "records": [
+        {
+          "model": "Amazon Ergo 1.0",
+          "launch": "2026-12-01",
+          "total_parameters": "1100000000000",
+          "active_parameters": "55000000000",
+          "context_tokens": "1000000",
+          "input_usd_per_million": "1",
+          "output_usd_per_million": "3",
+          "availability": "Bedrock US/global; downloadable weights; Quick access unverified",
+          "benchmark_status": "No independently verified observations across existing nine tests",
+          "source": "https://docs.aws.amazon.com/bedrock/latest/userguide/model-card-amazon-ergo-1-0.html",
+          "checked": "2026-12-01"
+        }
+      ]
+    }
+  ]
+}

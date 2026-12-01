@@ -187,7 +187,7 @@ def platform_reading_help():
 
 def show_benchmarks():
     st.title('Modellkapasitet – vektet sammenligning')
-    st.caption('Forhåndsutfylt øyeblikksbilde, 29.11.2026. Ingen løpende datainnhenting, API-kall eller registrering. Modellmålinger er ikke målinger av abonnementene.')
+    st.caption('Opprinnelig øyeblikksbilde 29.11.2026; Gemini- og Grok-tillegg kontrollert 01.12.2026. Ingen løpende datainnhenting, API-kall eller registrering. Modellmålinger er ikke målinger av abonnementene.')
     st.info('Velg en behovsprofil, eller tilpass vektene selv. En modell kan være sterk på én test og svakere på en annen. Vektet score er et brukerdefinert beslutningsmål, ikke en vitenskapelig generell intelligensindeks.')
     st.write('Start gjerne med Balansert, uten å endre noe. En benchmark er en standardisert test eller evalueringsmetode som gir et sammenlignbart resultat innen et bestemt område. En behovsprofil er en forhåndsvalgt kombinasjon av testvekter, ikke en faktisk måling av de ansattes behov.')
     with st.expander('Hva måler de ni benchmarkene?'):
@@ -252,7 +252,7 @@ Høyere resultat er bedre i alle disse testene, men råpoeng kan ikke legges sam
     group_frame=wf.groupby('Evalueringsmiljø',sort=False)['Vekt (%)'].sum().reindex(HARNESS_GROUPS,fill_value=0).reset_index()
     st.plotly_chart(px.bar(group_frame,x='Vekt (%)',y='Evalueringsmiljø',orientation='h',range_x=[0,100]),use_container_width=True)
     st.plotly_chart(px.bar(wf[wf['Vekt (%)']>0],x='Vekt (%)',y='Benchmark',orientation='h',range_x=[0,100]),use_container_width=True)
-    selected=st.multiselect('Modeller i visningen',models,default=models,key='multi_models')
+    selected=st.multiselect('Modeller i visningen',models,default=[m for m in models if m in suite.get('original_models',models)] if not suite.get('user_edits') else models,key='multi_models')
     if not selected: st.warning('Velg minst én modell.'); return
     result=ranking(suite,weights,selected); frame=pd.DataFrame([{k:v for k,v in r.items() if k!='Bidrag'} for r in result]); full=frame[frame['Vektet score'].notna()]
     st.subheader('Vektet score og datadekning')
@@ -292,6 +292,9 @@ Høyere resultat er bedre i alle disse testene, men råpoeng kan ikke legges sam
     if not sub.empty: st.plotly_chart(px.bar(sub.sort_values('Resultat',ascending=True),x='Resultat',y='Modell',orientation='h',labels={'Resultat':b['unit']}),use_container_width=True)
     st.caption(b['note']+' | '+b['date']+' | '+b['license'])
     st.markdown(f"[Originalkilde]({b['source']}) · [Avlest utdrag]({b['via']})")
+    for obs in suite.get('expansion_observations', []):
+        if obs['benchmark'] == bid and obs['model'] in selected:
+            st.markdown(f"{obs['model']}: [{obs['attribution']}]({obs['source']}) · {obs['effort']} · {obs['publish_date'] if obs.get('publish_date') else obs['checked']} · {obs['license']}")
     st.subheader('Resonneringsinnsats – separat, konfigurasjonsspesifikk måling')
     explain_agent_index()
     st.caption('Low, Medium, High, Extra high og Max er leverandør-/testkonfigurasjoner for resonneringsinnsats. De er ikke like store beregningsmengder hos alle modeller. Manglende søyler betyr manglende observasjon; diagrammet anslår ikke resultat ved en ukjent innsats.')
@@ -395,6 +398,9 @@ def show_portfolios():
     st.info('Forhåndsvalg er illustrative modellporteføljer, ikke bekreftede lisensrettigheter. Copilot kan ha flere leverandører, men tilgang avhenger av arbeidsflate, tenant, region, policy og eventuelt forbruk. Basic er uavklart. Velg bare modeller som kan brukes til de relevante oppgavene når du vurderer egen virksomhet.')
     presets={'Copilot Basic':[], 'Copilot Premium':['GPT-6.2 Astra','GPT-6.2 Sol','Claude Sonnet 5.5','Claude Opus 5.5','Claude Fable 5.2'], 'ChatGPT Enterprise':['GPT-6.2 Astra','GPT-6.2 Sol'], 'Claude Enterprise':['Claude Sonnet 5.5','Claude Opus 5.5','Claude Fable 5.2']}
     st.caption('Velg modellene som skal inngå i hver plattform, og trykk Bruk modellporteføljer. Tomt valg betyr uavklart eller ingen modeller i dette scenarioet, ikke at plattformen har null kvalitet. Kombinasjonen ChatGPT + Claude består automatisk av unionen av de to valgte porteføljene.')
+    if st.checkbox('Inkluder Gemini Enterprise (Standard / Plus)', value=False, key='portfolio_add_gemini'):
+        presets['Gemini Enterprise (Standard / Plus)']=['Gemini 4 Neon','Gemini 4 Carbon','Claude Sonnet 5.5','Claude Opus 5.5']
+        st.caption('Modellvelger og modellene må aktiveres av administrator; Claude krever forbruksbetaling. Tilgang i chat er ikke bekreftet for alle arbeidsflater. [Google: modelltilgang](https://docs.cloud.google.com/gemini/enterprise/docs/manage-web-app-features).')
     with st.form('portfolio_form'):
         choices={}
         for p,default in presets.items():
@@ -804,6 +810,7 @@ with st.expander('1. Priser, avtaler og fast kostnad',expanded=False):
                 cfg['token_billing'][p]=st.checkbox('Tokenbasert tillegg',value=cfg['token_billing'][p],key='w_billing'+p)
             st.caption(f'{seat_nok(cfg,p):,.2f} NOK per sete/mnd.')
     st.caption('Årlig plattformkostnad påløper én gang dersom minst én bruker er allokert. Slå av tokenbasert tillegg bare hvis avtalen dekker det modellerte forbruket; overforbruk er ikke automatisk beregnet.')
+    st.markdown("**Gemini Enterprise – prisgrunnlag, ikke kostnadskurve:** Google oppgir en startpris på 30 USD per sete per måned for Standard/Plus samlet som tilbudskategori, ikke en bekreftet pris for hver utgave. I dokumentert kvoteregime gir Standard og Plus henholdsvis 160 og 200 assistentforespørsler per sete per dag til en felles kvotepool. Overforbruk og tredjepartsmodeller kan faktureres separat. Antall forespørsler kan ikke omregnes til fakturerbare tokens uten antakelser om oppgavemiks, daglig forbruk og avtale. Derfor inngår ikke Gemini i kostnadskurvene; ukjent kostnad behandles ikke som null. Se [prisoversikt](https://gemini.google/us/subscriptions/?Fdc=gemini_lp&Gdc=owned&hl=en), [kvoter og fakturering](https://docs.cloud.google.com/gemini/enterprise/docs/quotas-and-pay-as-you-go-usage) og [avtaleinformasjon](https://cloud.google.com/gemini-enterprise/faq). Kontrollert 01.12.2026.")
 with st.expander('2. Differensiert token- og Credit-forbruk',expanded=False):
     st.write('Tokens er biter av tekst/kode som modellen behandler; de er ikke det samme som ord eller antall spørsmål. Input er det som sendes til modellen (inkludert eventuell kontekst); output er det modellen genererer, og kan omfatte fakturerbare resonneringstokens etter leverandørens vilkår. 0,2 i feltet betyr 200 000 tokens per ansatt per måned. Verdiene er illustrative referanser ved faktor 1, ikke observert forbruk.')
     st.markdown('**Referansetokens per bruker per måned (millioner)**')

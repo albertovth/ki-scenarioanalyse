@@ -1,0 +1,1435 @@
+{
+  "date": "2026-12-01",
+  "scope": {
+    "date": "2026-12-01",
+    "scope": "Structural checks of all 705 records; cross-criterion and cross-supplier consistency review, targeted primary-document checks; not independent verification of every contractual entitlement.",
+    "changes": 63,
+    "legacy": "Original four columns retained as dated baseline; not independently re-audited in this expansion."
+  },
+  "changes": [
+    {
+      "supplier": "Gemini Enterprise Standard",
+      "id": "3.08",
+      "criterion": "Egen MCP-konnektor direkte i generell chat",
+      "before": {
+        "status": {
+          "Gemini Enterprise Standard": "Begrenset / delvis dokumentert",
+          "Gemini Enterprise Plus": "Begrenset / delvis dokumentert"
+        },
+        "assessment": "App-tilknyttet MCP-datalager med aktiverte handlinger; generell chatflate må testes."
+      },
+      "after": {
+        "status": {
+          "Gemini Enterprise Standard": "Dokumentert tilgang",
+          "Gemini Enterprise Plus": "Dokumentert tilgang"
+        },
+        "assessment": "Egen MCP-server kan registreres som konnektor i appen og brukes direkte i assistentchat. Administrator må konfigurere tilgang."
+      },
+      "reason": "Direkte chatbruk er uttrykkelig dokumentert.",
+      "sources": [
+        "https://docs.cloud.google.com/gemini/enterprise/docs/assistant-chat",
+        "https://docs.cloud.google.com/gemini/enterprise/docs/connectors/custom-mcp-server/set-up-custom-mcp-server"
+      ]
+    },
+    {
+      "supplier": "Gemini Enterprise Standard",
+      "id": "3.09",
+      "criterion": "MCP uten separat agent",
+      "before": {
+        "status": {
+          "Gemini Enterprise Standard": "Begrenset / delvis dokumentert",
+          "Gemini Enterprise Plus": "Begrenset / delvis dokumentert"
+        },
+        "assessment": "MCP konfigureres på appnivå; bekreft konkret bruk uten egen agent i tenant."
+      },
+      "after": {
+        "status": {
+          "Gemini Enterprise Standard": "Dokumentert tilgang",
+          "Gemini Enterprise Plus": "Dokumentert tilgang"
+        },
+        "assessment": "Brukeren kan velge registrerte MCP-konnektorer i assistentchat uten å opprette egen agent."
+      },
+      "reason": "Ingen separat agent nødvendig.",
+      "sources": [
+        "https://docs.cloud.google.com/gemini/enterprise/docs/assistant-chat",
+        "https://docs.cloud.google.com/gemini/enterprise/docs/connectors/custom-mcp-server/set-up-custom-mcp-server"
+      ]
+    },
+    {
+      "supplier": "Gemini Enterprise Standard",
+      "id": "3.12",
+      "criterion": "Lokale MCP-servere",
+      "before": {
+        "status": {
+          "Gemini Enterprise Standard": "Begrenset / delvis dokumentert",
+          "Gemini Enterprise Plus": "Begrenset / delvis dokumentert"
+        },
+        "assessment": "Privat nettverksruting dokumentert; ikke lokal stdio direkte i webappen."
+      },
+      "after": {
+        "status": {
+          "Gemini Enterprise Standard": "Dokumentert konkret begrensning",
+          "Gemini Enterprise Plus": "Dokumentert konkret begrensning"
+        },
+        "assessment": "Privat MCP-endepunkt via Agent Gateway i støttede regioner; ikke direkte lokal stdio i webchat."
+      },
+      "reason": "Dokumentert transport- og regionbegrensning.",
+      "sources": [
+        "https://docs.cloud.google.com/gemini/enterprise/docs/connectors/custom-mcp-server/set-up-custom-mcp-server"
+      ]
+    },
+    {
+      "supplier": "Gemini Enterprise Standard",
+      "id": "10.05",
+      "criterion": "Europeisk datalagring",
+      "before": {
+        "status": {
+          "Gemini Enterprise Standard": "Begrenset / delvis dokumentert",
+          "Gemini Enterprise Plus": "Begrenset / delvis dokumentert"
+        },
+        "assessment": "EU multi-region støttes; funksjons- og dataavgrensninger, særlig nettsøk."
+      },
+      "after": {
+        "status": {
+          "Gemini Enterprise Standard": "Dokumentert konkret begrensning",
+          "Gemini Enterprise Plus": "Dokumentert konkret begrensning"
+        },
+        "assessment": "EU-region støtter lagring av basistjenesten; funksjoner som global Google Search og enkelte Notebook-funksjoner har avvik."
+      },
+      "reason": "Dokumentert begrensning, ikke bare usikkerhet.",
+      "sources": [
+        "https://docs.cloud.google.com/gemini/enterprise/docs/locations"
+      ]
+    },
+    {
+      "supplier": "Gemini Enterprise Standard",
+      "id": "10.06",
+      "criterion": "Europeisk modellinferens",
+      "before": {
+        "status": {
+          "Gemini Enterprise Standard": "Begrenset / delvis dokumentert",
+          "Gemini Enterprise Plus": "Begrenset / delvis dokumentert"
+        },
+        "assessment": "EU-endepunkt støtter MLP under begrensninger; ikke bruk global fallback ved krav."
+      },
+      "after": {
+        "status": {
+          "Gemini Enterprise Standard": "Dokumentert konkret begrensning",
+          "Gemini Enterprise Plus": "Dokumentert konkret begrensning"
+        },
+        "assessment": "EU-prosessering støttes for basistjenesten; flere funksjoner og globalt tilgjengelige modeller har andre vilkår."
+      },
+      "reason": "Dokumentert avgrensning av prosesseringssted.",
+      "sources": [
+        "https://docs.cloud.google.com/gemini/enterprise/docs/locations"
+      ]
+    },
+    {
+      "supplier": "Gemini Enterprise Standard",
+      "id": "6.05",
+      "criterion": "Outlook – e-post, tråder, kalender og møteplanlegging",
+      "before": {
+        "status": {
+          "Gemini Enterprise Standard": "Separat rettighet / produkt",
+          "Gemini Enterprise Plus": "Separat rettighet / produkt"
+        },
+        "assessment": "Native Outlook-KI separat; Gemini-konnektor kan søke og utføre handlinger."
+      },
+      "after": {
+        "status": {
+          "Gemini Enterprise Standard": "Dokumentert tilgang",
+          "Gemini Enterprise Plus": "Dokumentert tilgang"
+        },
+        "assessment": "Outlook e-post og kalender gjennom konnektor; ikke innebygd Copilot i Outlook."
+      },
+      "reason": "Samme funksjonelle konnektorstandard som opprinnelige kolonner.",
+      "sources": [
+        "https://docs.cloud.google.com/gemini/enterprise/docs/editions",
+        "https://docs.cloud.google.com/gemini/enterprise/docs/assistant-chat"
+      ]
+    },
+    {
+      "supplier": "Gemini Enterprise Standard",
+      "id": "6.13",
+      "criterion": "OneDrive – filer og arbeidskontekst",
+      "before": {
+        "status": {
+          "Gemini Enterprise Standard": "Separat rettighet / produkt",
+          "Gemini Enterprise Plus": "Separat rettighet / produkt"
+        },
+        "assessment": "Native OneDrive-arbeidsflate separat; Gemini-konnektor har tilgang etter samtykke."
+      },
+      "after": {
+        "status": {
+          "Gemini Enterprise Standard": "Dokumentert tilgang",
+          "Gemini Enterprise Plus": "Dokumentert tilgang"
+        },
+        "assessment": "OneDrive Business-filer i assistentchat; kildetillatelser gjelder."
+      },
+      "reason": "Dokumentert arbeidskontekst via filer.",
+      "sources": [
+        "https://docs.cloud.google.com/gemini/enterprise/docs/assistant-chat"
+      ]
+    },
+    {
+      "supplier": "Gemini Enterprise Standard",
+      "id": "7.01",
+      "criterion": "Agent Builder – enkle deklarative agenter",
+      "before": {
+        "status": {
+          "Gemini Enterprise Standard": "Begrenset / delvis dokumentert",
+          "Gemini Enterprise Plus": "Begrenset / delvis dokumentert"
+        },
+        "assessment": "Google har no-code-agentbygger; Microsofts Agent Builder følger Microsoft-vilkår."
+      },
+      "after": {
+        "status": {
+          "Gemini Enterprise Standard": "Dokumentert tilgang",
+          "Gemini Enterprise Plus": "Dokumentert tilgang"
+        },
+        "assessment": "Egne chatagenter via Googles agentbygger; ikke Microsoft Agent Builder."
+      },
+      "reason": "Funksjonell parallell som for de opprinnelige ikke-Microsoft-lisensene.",
+      "sources": [
+        "https://docs.cloud.google.com/gemini/enterprise/docs/workflow-builder/workflows",
+        "https://docs.cloud.google.com/gemini/enterprise/docs/editions"
+      ]
+    },
+    {
+      "supplier": "Gemini Enterprise Standard",
+      "id": "7.05",
+      "criterion": "Studio: agent flows, workflows og prompts",
+      "before": {
+        "status": {
+          "Gemini Enterprise Standard": "Begrenset / delvis dokumentert",
+          "Gemini Enterprise Plus": "Begrenset / delvis dokumentert"
+        },
+        "assessment": "Google arbeidsflyter inkludert; Studio-rettighet separat."
+      },
+      "after": {
+        "status": {
+          "Gemini Enterprise Standard": "Dokumentert tilgang",
+          "Gemini Enterprise Plus": "Dokumentert tilgang"
+        },
+        "assessment": "Workflow Builder med arbeidsflyter og agentsteg; ikke Copilot Studio."
+      },
+      "reason": "Funksjonell parallell.",
+      "sources": [
+        "https://docs.cloud.google.com/gemini/enterprise/docs/workflow-builder/workflows"
+      ]
+    },
+    {
+      "supplier": "Gemini Enterprise Standard",
+      "id": "8.04",
+      "criterion": "Semantisk indeks og Copilot Search",
+      "before": {
+        "status": {
+          "Gemini Enterprise Standard": "Begrenset / delvis dokumentert",
+          "Gemini Enterprise Plus": "Begrenset / delvis dokumentert"
+        },
+        "assessment": "Google egen søkeindeks; Microsoft Copilot Search ikke inkludert."
+      },
+      "after": {
+        "status": {
+          "Gemini Enterprise Standard": "Dokumentert tilgang",
+          "Gemini Enterprise Plus": "Dokumentert tilgang"
+        },
+        "assessment": "Eget virksomhetssøk og indeksering av tilkoblede datakilder, ikke Copilot Search."
+      },
+      "reason": "Funksjonell parallell.",
+      "sources": [
+        "https://docs.cloud.google.com/gemini/enterprise/docs/editions"
+      ]
+    },
+    {
+      "supplier": "Gemini Enterprise Standard",
+      "id": "8.05",
+      "criterion": "Synced Copilot Connectors / Graph connectors",
+      "before": {
+        "status": {
+          "Gemini Enterprise Standard": "Begrenset / delvis dokumentert",
+          "Gemini Enterprise Plus": "Begrenset / delvis dokumentert"
+        },
+        "assessment": "Google synkroniserte konnektorer; ikke Microsoft Copilot Connectors-rettighet."
+      },
+      "after": {
+        "status": {
+          "Gemini Enterprise Standard": "Dokumentert tilgang",
+          "Gemini Enterprise Plus": "Dokumentert tilgang"
+        },
+        "assessment": "Egne konnektorer med datainnhenting og indeksering, ikke Graph connectors."
+      },
+      "reason": "Funksjonell parallell.",
+      "sources": [
+        "https://docs.cloud.google.com/gemini/enterprise/docs/editions"
+      ]
+    },
+    {
+      "supplier": "Gemini Enterprise Standard",
+      "id": "8.06",
+      "criterion": "Federated Copilot Connectors (MCP)",
+      "before": {
+        "status": {
+          "Gemini Enterprise Standard": "Begrenset / delvis dokumentert",
+          "Gemini Enterprise Plus": "Begrenset / delvis dokumentert"
+        },
+        "assessment": "Google føderert søk og MCP; ikke Microsoft Copilot Connectors."
+      },
+      "after": {
+        "status": {
+          "Gemini Enterprise Standard": "Dokumentert tilgang",
+          "Gemini Enterprise Plus": "Dokumentert tilgang"
+        },
+        "assessment": "Fødererte konnektorer og egne MCP-servere, ikke Copilot Federated Connectors."
+      },
+      "reason": "Funksjonell parallell.",
+      "sources": [
+        "https://docs.cloud.google.com/gemini/enterprise/docs/editions",
+        "https://docs.cloud.google.com/gemini/enterprise/docs/connectors/custom-mcp-server/set-up-custom-mcp-server"
+      ]
+    },
+    {
+      "supplier": "Gemini Enterprise Standard",
+      "id": "8.11",
+      "criterion": "Viva Insights / Copilot Dashboard / Analytics",
+      "before": {
+        "status": {
+          "Gemini Enterprise Standard": "Separat rettighet / produkt",
+          "Gemini Enterprise Plus": "Separat rettighet / produkt"
+        },
+        "assessment": "Microsoft-spesifikke produkter; Google egen bruksoversikt."
+      },
+      "after": {
+        "status": {
+          "Gemini Enterprise Standard": "Dokumentert tilgang",
+          "Gemini Enterprise Plus": "Dokumentert tilgang"
+        },
+        "assessment": "Egen bruksoversikt i Google Cloud Console; ikke Microsoft Viva Insights."
+      },
+      "reason": "Egen statistikk vurderes på lik linje med opprinnelige kolonner.",
+      "sources": [
+        "https://docs.cloud.google.com/gemini/enterprise/docs/feature-usage"
+      ]
+    },
+    {
+      "supplier": "Mistral Enterprise",
+      "id": "1.03",
+      "criterion": "Manuell kontroll over resonneringsinnsats",
+      "before": {
+        "status": {
+          "Mistral Enterprise": "Begrenset / delvis dokumentert"
+        },
+        "assessment": "Fast/Think dokumentert etter migrering; ikke dokumentert tilsvarende fem innsatsnivåer."
+      },
+      "after": {
+        "status": {
+          "Mistral Enterprise": "Dokumentert konkret begrensning"
+        },
+        "assessment": "Fast/Think i samme samtale etter migrering; eldre Enterprise-arbeidsflate kan fortsatt gjelde. Ikke dokumentert som samme modellspesifikke femtrinnsskala."
+      },
+      "reason": "Dokumentert kontroll med konkret migreringsbegrensning.",
+      "sources": [
+        "https://docs.mistral.ai/vibe/choose-chat-work-code"
+      ]
+    },
+    {
+      "supplier": "Mistral Enterprise",
+      "id": "2.12",
+      "criterion": "Minne og personalisering",
+      "before": {
+        "status": {
+          "Mistral Enterprise": "Dokumentert tilgang"
+        },
+        "assessment": "Knowledge erstatter Memories etter migrering; administrativ policy må bekreftes."
+      },
+      "after": {
+        "status": {
+          "Mistral Enterprise": "Dokumentert konkret begrensning"
+        },
+        "assessment": "Personlig Knowledge i Vibe Work etter migrering; Enterprise-administrator styrer innføring og policy."
+      },
+      "reason": "Migreringsbegrensning konkretisert.",
+      "sources": [
+        "https://docs.mistral.ai/vibe/work/web/knowledge",
+        "https://docs.mistral.ai/vibe/choose-chat-work-code"
+      ]
+    },
+    {
+      "supplier": "Mistral Enterprise",
+      "id": "3.08",
+      "criterion": "Egen MCP-konnektor direkte i generell chat",
+      "before": {
+        "status": {
+          "Mistral Enterprise": "Dokumentert tilgang"
+        },
+        "assessment": "Egen MCP-konnektor i Vibe Work; ny samlet chat etter migrering."
+      },
+      "after": {
+        "status": {
+          "Mistral Enterprise": "Dokumentert konkret begrensning"
+        },
+        "assessment": "Egen MCP-konnektor i Vibe Work; for Enterprise i migreringsperioden må riktig arbeidsflate være aktivert."
+      },
+      "reason": "Dokumentert funksjon med konkret utrullingsbegrensning.",
+      "sources": [
+        "https://docs.mistral.ai/vibe/choose-chat-work-code",
+        "https://docs.mistral.ai/vibe/work/web/connectors"
+      ]
+    },
+    {
+      "supplier": "Mistral Enterprise",
+      "id": "3.09",
+      "criterion": "MCP uten separat agent",
+      "before": {
+        "status": {
+          "Mistral Enterprise": "Dokumentert tilgang"
+        },
+        "assessment": "Konnektor kan brukes i Work uten å bygge separat agent."
+      },
+      "after": {
+        "status": {
+          "Mistral Enterprise": "Dokumentert konkret begrensning"
+        },
+        "assessment": "MCP brukes i Work uten å bygge egen agent; tilgang i eldre Enterprise-chat avhenger av migrering."
+      },
+      "reason": "Samme avgrensning som direkte chat.",
+      "sources": [
+        "https://docs.mistral.ai/vibe/choose-chat-work-code",
+        "https://docs.mistral.ai/vibe/work/web/connectors"
+      ]
+    },
+    {
+      "supplier": "Mistral Enterprise",
+      "id": "3.12",
+      "criterion": "Lokale MCP-servere",
+      "before": {
+        "status": {
+          "Mistral Enterprise": "Begrenset / delvis dokumentert"
+        },
+        "assessment": "Lokal MCP i CLI; Work krever tilgjengelig HTTPS-endepunkt."
+      },
+      "after": {
+        "status": {
+          "Mistral Enterprise": "Dokumentert konkret begrensning"
+        },
+        "assessment": "Lokal MCP i Vibe Code CLI; Work krever tilgjengelig nettverksendepunkt."
+      },
+      "reason": "Dokumentert forskjell mellom CLI og chat.",
+      "sources": [
+        "https://docs.mistral.ai/vibe/code/cli/configuration-reference",
+        "https://docs.mistral.ai/vibe/work/web/connectors"
+      ]
+    },
+    {
+      "supplier": "Mistral Enterprise",
+      "id": "4.13",
+      "criterion": "Programmatisk modelltilgang fra egne apper",
+      "before": {
+        "status": {
+          "Mistral Enterprise": "Dokumentert tilgang"
+        },
+        "assessment": "Studio API under felles plan; separat forbruksbudsjett og nøkkel."
+      },
+      "after": {
+        "status": {
+          "Mistral Enterprise": "Dokumentert tilgang"
+        },
+        "assessment": "Vibe, Studio og API omfattes av felles Mistral-plan; API-budsjett og overforbruk følger avtalen."
+      },
+      "reason": "Forbruksbetaling i samme plan er ikke separat lisens.",
+      "sources": [
+        "https://docs.mistral.ai/admin/billing-usage"
+      ]
+    },
+    {
+      "supplier": "Mistral Enterprise",
+      "id": "5.02",
+      "criterion": "Analyst – avansert analyseagent",
+      "before": {
+        "status": {
+          "Mistral Enterprise": "Begrenset / delvis dokumentert"
+        },
+        "assessment": "Python-analyse og diagrammer; ikke Microsoft Analyst-produktet."
+      },
+      "after": {
+        "status": {
+          "Mistral Enterprise": "Dokumentert tilgang"
+        },
+        "assessment": "Python-sandkasse for beregninger, statistikk og diagrammer i betalt Vibe Work; ikke Microsoft Analyst."
+      },
+      "reason": "Samme funksjonelle analysekrav som opprinnelige kolonner.",
+      "sources": [
+        "https://docs.mistral.ai/vibe/work/web",
+        "https://docs.mistral.ai/vibe/choose-chat-work-code"
+      ]
+    },
+    {
+      "supplier": "Mistral Enterprise",
+      "id": "6.05",
+      "criterion": "Outlook – e-post, tråder, kalender og møteplanlegging",
+      "before": {
+        "status": {
+          "Mistral Enterprise": "Begrenset / delvis dokumentert"
+        },
+        "assessment": "Outlook og kalender via konnektorer; ikke innebygd Outlook KI."
+      },
+      "after": {
+        "status": {
+          "Mistral Enterprise": "Dokumentert tilgang"
+        },
+        "assessment": "Outlook e-post og kalender via konnektorer; ikke innebygd Copilot i Outlook."
+      },
+      "reason": "Konnektor gir funksjonell tilgang.",
+      "sources": [
+        "https://docs.mistral.ai/vibe/work/web/connectors"
+      ]
+    },
+    {
+      "supplier": "Mistral Enterprise",
+      "id": "7.01",
+      "criterion": "Agent Builder – enkle deklarative agenter",
+      "before": {
+        "status": {
+          "Mistral Enterprise": "Begrenset / delvis dokumentert"
+        },
+        "assessment": "Skills og egne agenter er parallell, ikke Microsoft Agent Builder."
+      },
+      "after": {
+        "status": {
+          "Mistral Enterprise": "Dokumentert tilgang"
+        },
+        "assessment": "Egne Skills og agenter i Vibe/Studio, ikke Microsoft Agent Builder."
+      },
+      "reason": "Funksjonell parallell.",
+      "sources": [
+        "https://docs.mistral.ai/vibe/choose-chat-work-code",
+        "https://docs.mistral.ai/admin/billing-usage"
+      ]
+    },
+    {
+      "supplier": "Mistral Enterprise",
+      "id": "8.06",
+      "criterion": "Federated Copilot Connectors (MCP)",
+      "before": {
+        "status": {
+          "Mistral Enterprise": "Begrenset / delvis dokumentert"
+        },
+        "assessment": "Mistral MCP-konnektorer, ikke Microsofts federerte konnektorprodukt."
+      },
+      "after": {
+        "status": {
+          "Mistral Enterprise": "Dokumentert tilgang"
+        },
+        "assessment": "Egne MCP-konnektorer i Vibe Work; ikke Copilot Federated Connectors."
+      },
+      "reason": "Funksjonell parallell.",
+      "sources": [
+        "https://docs.mistral.ai/vibe/work/web/connectors"
+      ]
+    },
+    {
+      "supplier": "Grok Enterprise",
+      "id": "3.12",
+      "criterion": "Lokale MCP-servere",
+      "before": {
+        "status": {
+          "Grok Enterprise": "Begrenset / delvis dokumentert"
+        },
+        "assessment": "Lokal MCP via Build; chat krever offentlig tilgjengelig tunnel."
+      },
+      "after": {
+        "status": {
+          "Grok Enterprise": "Dokumentert konkret begrensning"
+        },
+        "assessment": "Grok-chat krever offentlig tilgjengelig MCP-endepunkt; lokal server må eksponeres via tunnel. Lokal Build-bruk er en annen arbeidsflate."
+      },
+      "reason": "Dokumentert transportbegrensning.",
+      "sources": [
+        "https://docs.x.ai/grok/connectors"
+      ]
+    },
+    {
+      "supplier": "Grok Enterprise",
+      "id": "6.05",
+      "criterion": "Outlook – e-post, tråder, kalender og møteplanlegging",
+      "before": {
+        "status": {
+          "Grok Enterprise": "Dokumentert tilgang"
+        },
+        "assessment": "Outlook e-post og kalender via konnektor; ikke innebygd Outlook-Copilot."
+      },
+      "after": {
+        "status": {
+          "Grok Enterprise": "Dokumentert tilgang"
+        },
+        "assessment": "Outlook e-post og kalender via konnektorer; administrator må godkjenne tilgang."
+      },
+      "reason": "Samme funksjonelle konnektorstandard.",
+      "sources": [
+        "https://docs.x.ai/grok/connectors/outlook"
+      ]
+    },
+    {
+      "supplier": "Grok Enterprise",
+      "id": "8.06",
+      "criterion": "Federated Copilot Connectors (MCP)",
+      "before": {
+        "status": {
+          "Grok Enterprise": "Begrenset / delvis dokumentert"
+        },
+        "assessment": "MCP i Grok; ikke Microsofts federerte Copilot connectors."
+      },
+      "after": {
+        "status": {
+          "Grok Enterprise": "Dokumentert tilgang"
+        },
+        "assessment": "Egne MCP-konnektorer kan brukes direkte i Grok-samtaler etter administrativ klargjøring."
+      },
+      "reason": "Funksjonell parallell.",
+      "sources": [
+        "https://docs.x.ai/grok/connectors"
+      ]
+    },
+    {
+      "supplier": "AWS Quick Essentials",
+      "id": "1.03",
+      "criterion": "Manuell kontroll over resonneringsinnsats",
+      "before": {
+        "status": {
+          "AWS Quick Essentials": "Dokumentert tilgang",
+          "AWS Quick Professional": "Dokumentert tilgang",
+          "AWS Quick Enterprise": "Dokumentert tilgang"
+        },
+        "assessment": "Fast, Balanced og Smart; ikke identiske med modellspesifikke innsatsnivåer."
+      },
+      "after": {
+        "status": {
+          "AWS Quick Essentials": "Dokumentert tilgang",
+          "AWS Quick Professional": "Dokumentert tilgang",
+          "AWS Quick Enterprise": "Dokumentert tilgang"
+        },
+        "assessment": "Fast, Balanced og Smart; manuell tenkeinnsats i Balanced og Smart. Ikke samme beregningsmengde som andre leverandørers nivåer."
+      },
+      "reason": "Manuell kontroll uttrykkelig dokumentert.",
+      "sources": [
+        "https://docs.aws.amazon.com/quick/latest/userguide/using-quick-chat.html"
+      ]
+    },
+    {
+      "supplier": "AWS Quick Essentials",
+      "id": "2.02",
+      "criterion": "Avansert resonnering (se 1a)",
+      "before": {
+        "status": {
+          "AWS Quick Essentials": "Dokumentert tilgang",
+          "AWS Quick Professional": "Dokumentert tilgang",
+          "AWS Quick Enterprise": "Dokumentert tilgang"
+        },
+        "assessment": "Smart-modus; underliggende modell uavklart."
+      },
+      "after": {
+        "status": {
+          "AWS Quick Essentials": "Begrenset / delvis dokumentert",
+          "AWS Quick Professional": "Begrenset / delvis dokumentert",
+          "AWS Quick Enterprise": "Begrenset / delvis dokumentert"
+        },
+        "assessment": "Smart-modus og justerbar tenkeinnsats; eksakt avansert modellfamilie og ruting er ikke bekreftet."
+      },
+      "reason": "Samme evidenskrav som rad 1.02; ikke påstå toppmodell.",
+      "sources": [
+        "https://docs.aws.amazon.com/quick/latest/userguide/using-quick-chat.html"
+      ]
+    },
+    {
+      "supplier": "AWS Quick Essentials",
+      "id": "5.02",
+      "criterion": "Analyst – avansert analyseagent",
+      "before": {
+        "status": {
+          "AWS Quick Essentials": "Begrenset / delvis dokumentert",
+          "AWS Quick Professional": "Begrenset / delvis dokumentert",
+          "AWS Quick Enterprise": "Dokumentert tilgang"
+        },
+        "assessment": "Quick-analyse og dashboards; avansert BI-forfatting krever Enterprise. BI-forfatting kun Enterprise; separat avansert analyseagent ikke bekreftet."
+      },
+      "after": {
+        "status": {
+          "AWS Quick Essentials": "Dokumentert konkret begrensning",
+          "AWS Quick Professional": "Dokumentert konkret begrensning",
+          "AWS Quick Enterprise": "Dokumentert tilgang"
+        },
+        "assessment": "Generativ BI og analyse; Enterprise kan opprette avanserte Q&A-emner. Essentials/Professional har analyse med begrensede forfatterrettigheter."
+      },
+      "reason": "Skille dokumentert utgavebegrensning fra usikkerhet; generell analyse er ikke avhengig av et produkt med navnet Analyst.",
+      "sources": [
+        "https://docs.aws.amazon.com/quick/latest/userguide/generative-bi-get-started.html",
+        "https://docs.aws.amazon.com/quick/latest/userguide/user-types.html"
+      ]
+    },
+    {
+      "supplier": "AWS Quick Essentials",
+      "id": "10.06",
+      "criterion": "Europeisk modellinferens",
+      "before": {
+        "status": {
+          "AWS Quick Essentials": "Begrenset / delvis dokumentert",
+          "AWS Quick Professional": "Begrenset / delvis dokumentert",
+          "AWS Quick Enterprise": "Begrenset / delvis dokumentert"
+        },
+        "assessment": "Europeisk geografisk inferens for støttede funksjoner; web og eksterne verktøy må vurderes."
+      },
+      "after": {
+        "status": {
+          "AWS Quick Essentials": "Dokumentert konkret begrensning",
+          "AWS Quick Professional": "Dokumentert konkret begrensning",
+          "AWS Quick Enterprise": "Dokumentert konkret begrensning"
+        },
+        "assessment": "Geografisk europeisk kryssregion-inferens for støttede funksjoner; loggene identifiserer ikke faktisk inferensregion. Kontroller nettsøk og eksterne tjenester."
+      },
+      "reason": "Dokumentert geografisk og funksjonell avgrensning.",
+      "sources": [
+        "https://docs.aws.amazon.com/quick/latest/userguide/regions.html"
+      ]
+    },
+    {
+      "supplier": "AWS Quick Essentials",
+      "id": "8.06",
+      "criterion": "Federated Copilot Connectors (MCP)",
+      "before": {
+        "status": {
+          "AWS Quick Essentials": "Begrenset / delvis dokumentert",
+          "AWS Quick Professional": "Begrenset / delvis dokumentert",
+          "AWS Quick Enterprise": "Begrenset / delvis dokumentert"
+        },
+        "assessment": "Ekstern MCP i Quick; ikke Copilot Federated Connectors."
+      },
+      "after": {
+        "status": {
+          "AWS Quick Essentials": "Dokumentert tilgang",
+          "AWS Quick Professional": "Dokumentert tilgang",
+          "AWS Quick Enterprise": "Dokumentert tilgang"
+        },
+        "assessment": "Egne MCP-konnektorer i Quick; ikke Microsofts fødererte konnektorprodukt."
+      },
+      "reason": "Funksjonell parallell, støttet av eksisterende MCP-vurdering.",
+      "sources": [
+        "https://docs.aws.amazon.com/quick/latest/userguide/using-quick-chat.html"
+      ]
+    },
+    {
+      "supplier": "Cohere North",
+      "id": "6.13",
+      "criterion": "OneDrive – filer og arbeidskontekst",
+      "before": {
+        "status": {
+          "Cohere North": "Separat rettighet eller produkt"
+        },
+        "assessment": "OneDrive-konnektor finnes; innebygd Microsoft-KI er separat."
+      },
+      "after": {
+        "status": {
+          "Cohere North": "Dokumentert tilgang"
+        },
+        "assessment": "OneDrive-konnektor gir tilgang til filer etter kildetillatelser; ikke native Copilot."
+      },
+      "reason": "Konsistent med dokumentert OneDrive-tilgang i rad 4.01.",
+      "sources": [
+        "https://cohere.com/blog/introducing-north-2",
+        "https://cohere.com/north/libraries"
+      ]
+    },
+    {
+      "supplier": "Cohere North",
+      "id": "6.05",
+      "criterion": "Outlook – e-post, tråder, kalender og møteplanlegging",
+      "before": {
+        "status": {
+          "Cohere North": "Separat rettighet eller produkt"
+        },
+        "assessment": "Outlook/Exchange-konnektor finnes; innebygd Outlook-KI krever egen Microsoft-rettighet."
+      },
+      "after": {
+        "status": {
+          "Cohere North": "Begrenset / delvis dokumentert"
+        },
+        "assessment": "Outlook/Exchange-konnektor er dokumentert; full kalender- og møteplanlegging er ikke verifisert."
+      },
+      "reason": "Ikke separat Microsoft-rettighet for selve konnektorfunksjonen; delvis dokumentert omfang.",
+      "sources": [
+        "https://cohere.com/blog/introducing-north-2"
+      ]
+    },
+    {
+      "supplier": "Cohere North",
+      "id": "7.01",
+      "criterion": "Agent Builder – enkle deklarative agenter",
+      "before": {
+        "status": {
+          "Cohere North": "Separat rettighet eller produkt"
+        },
+        "assessment": "Microsoft-spesifikk arbeidsflate, tjeneste eller SDK: krever egne rettigheter. North-integrasjon eller funksjonell analog er ikke inkludert Microsoft-lisens."
+      },
+      "after": {
+        "status": {
+          "Cohere North": "Dokumentert tilgang"
+        },
+        "assessment": "Egne agenter i North Agent Studio; ikke Microsoft Agent Builder."
+      },
+      "reason": "Dokumentert funksjonell parallell.",
+      "sources": [
+        "https://docs.cohere.com/docs/welcome"
+      ]
+    },
+    {
+      "supplier": "Cohere North",
+      "id": "8.04",
+      "criterion": "Semantisk indeks og Copilot Search",
+      "before": {
+        "status": {
+          "Cohere North": "Separat rettighet eller produkt"
+        },
+        "assessment": "Microsoft-spesifikk arbeidsflate, tjeneste eller SDK: krever egne rettigheter. North-integrasjon eller funksjonell analog er ikke inkludert Microsoft-lisens."
+      },
+      "after": {
+        "status": {
+          "Cohere North": "Dokumentert tilgang"
+        },
+        "assessment": "North støtter virksomhetssøk i tilkoblede dokumenter og data; ikke Copilot Search."
+      },
+      "reason": "Dokumentert funksjonell parallell.",
+      "sources": [
+        "https://docs.cohere.com/docs/welcome"
+      ]
+    },
+    {
+      "supplier": "Cohere North",
+      "id": "8.05",
+      "criterion": "Synced Copilot Connectors / Graph connectors",
+      "before": {
+        "status": {
+          "Cohere North": "Separat rettighet eller produkt"
+        },
+        "assessment": "Microsoft-spesifikk arbeidsflate, tjeneste eller SDK: krever egne rettigheter. North-integrasjon eller funksjonell analog er ikke inkludert Microsoft-lisens."
+      },
+      "after": {
+        "status": {
+          "Cohere North": "Dokumentert tilgang"
+        },
+        "assessment": "Synkroniserte dokumentbibliotek med kildebaserte rettigheter; ikke Microsoft Graph connectors."
+      },
+      "reason": "Konsistent med rad 4.07.",
+      "sources": [
+        "https://cohere.com/north/libraries"
+      ]
+    },
+    {
+      "supplier": "Cohere North",
+      "id": "8.06",
+      "criterion": "Federated Copilot Connectors (MCP)",
+      "before": {
+        "status": {
+          "Cohere North": "Separat rettighet eller produkt"
+        },
+        "assessment": "Microsoft-spesifikk arbeidsflate, tjeneste eller SDK: krever egne rettigheter. North-integrasjon eller funksjonell analog er ikke inkludert Microsoft-lisens."
+      },
+      "after": {
+        "status": {
+          "Cohere North": "Dokumentert tilgang"
+        },
+        "assessment": "MCP-integrasjoner er dokumentert i Norths agentmiljø; ordinær chat uten agent er fortsatt uavklart (se 3.08–3.09)."
+      },
+      "reason": "Funksjonell parallell uten å påstå direkte chatstøtte.",
+      "sources": [
+        "https://docs.cohere.com/docs/welcome"
+      ]
+    },
+    {
+      "supplier": "Cohere North",
+      "id": "8.11",
+      "criterion": "Viva Insights / Copilot Dashboard / Analytics",
+      "before": {
+        "status": {
+          "Cohere North": "Separat rettighet eller produkt"
+        },
+        "assessment": "Microsoft-spesifikk arbeidsflate, tjeneste eller SDK: krever egne rettigheter. North-integrasjon eller funksjonell analog er ikke inkludert Microsoft-lisens."
+      },
+      "after": {
+        "status": {
+          "Cohere North": "Dokumentert tilgang"
+        },
+        "assessment": "North Admin tilbyr egen bruksstatistikk; ikke Microsoft Viva/Copilot Dashboard."
+      },
+      "reason": "Konsistent med rad 10.14 og opprinnelige kolonner.",
+      "sources": [
+        "https://cohere.com/blog/introducing-north-2"
+      ]
+    },
+    {
+      "supplier": "Gemini Enterprise Standard",
+      "id": "7.03",
+      "criterion": "Standard harness – agentdialog i M365 (Microsoft-spesifikk)",
+      "before": {
+        "status": {
+          "Gemini Enterprise Standard": "Separat rettighet / produkt",
+          "Gemini Enterprise Plus": "Separat rettighet / produkt"
+        },
+        "assessment": "Microsoft-spesifikk harness; separat rettighet."
+      },
+      "after": {
+        "status": {
+          "Gemini Enterprise Standard": "Dokumentert utilgjengelig",
+          "Gemini Enterprise Plus": "Dokumentert utilgjengelig"
+        },
+        "assessment": "Microsofts native M365-harness følger ikke denne plattformen."
+      },
+      "reason": "Kriteriet gjelder spesifikk native Microsoft-rettighet; samme avgrensning som de opprinnelige ikke-Microsoft-lisensene.",
+      "sources": [
+        "https://learn.microsoft.com/en-us/microsoft-copilot-studio/billing-licensing"
+      ]
+    },
+    {
+      "supplier": "Gemini Enterprise Standard",
+      "id": "7.08",
+      "criterion": "Studio: Work IQ i egen agent",
+      "before": {
+        "status": {
+          "Gemini Enterprise Standard": "Separat rettighet / produkt",
+          "Gemini Enterprise Plus": "Separat rettighet / produkt"
+        },
+        "assessment": "Work IQ er Microsoft-spesifikk; Google har egen virksomhetsjording."
+      },
+      "after": {
+        "status": {
+          "Gemini Enterprise Standard": "Dokumentert utilgjengelig",
+          "Gemini Enterprise Plus": "Dokumentert utilgjengelig"
+        },
+        "assessment": "Microsofts innebygde Work IQ i Studio følger ikke denne plattformen."
+      },
+      "reason": "Kriteriet gjelder spesifikk native Microsoft-rettighet; samme avgrensning som de opprinnelige ikke-Microsoft-lisensene.",
+      "sources": [
+        "https://learn.microsoft.com/en-us/microsoft-copilot-studio/billing-licensing",
+        "https://docs.cloud.google.com/gemini/enterprise/docs/connectors/ms-365"
+      ]
+    },
+    {
+      "supplier": "Gemini Enterprise Standard",
+      "id": "8.02",
+      "criterion": "Work IQ – felles kontekst og verktøylag",
+      "before": {
+        "status": {
+          "Gemini Enterprise Standard": "Separat rettighet / produkt",
+          "Gemini Enterprise Plus": "Separat rettighet / produkt"
+        },
+        "assessment": "Microsoft-spesifikk komponent; Google har eget kontekstlag."
+      },
+      "after": {
+        "status": {
+          "Gemini Enterprise Standard": "Dokumentert utilgjengelig",
+          "Gemini Enterprise Plus": "Dokumentert utilgjengelig"
+        },
+        "assessment": "Microsofts innebygde Work IQ følger ikke denne plattformen."
+      },
+      "reason": "Kriteriet gjelder spesifikk native Microsoft-rettighet; samme avgrensning som de opprinnelige ikke-Microsoft-lisensene.",
+      "sources": [
+        "https://learn.microsoft.com/en-us/microsoft-365/copilot/microsoft-365-copilot-licensing",
+        "https://docs.cloud.google.com/gemini/enterprise/docs/connectors/ms-365"
+      ]
+    },
+    {
+      "supplier": "Gemini Enterprise Standard",
+      "id": "8.09",
+      "criterion": "SharePoint Advanced Management (SAM)",
+      "before": {
+        "status": {
+          "Gemini Enterprise Standard": "Separat rettighet / produkt",
+          "Gemini Enterprise Plus": "Separat rettighet / produkt"
+        },
+        "assessment": "Microsoft-produkt, egen rettighet."
+      },
+      "after": {
+        "status": {
+          "Gemini Enterprise Standard": "Dokumentert utilgjengelig",
+          "Gemini Enterprise Plus": "Dokumentert utilgjengelig"
+        },
+        "assessment": "Ingen egen SharePoint Advanced Management-rettighet i denne plattformen."
+      },
+      "reason": "Kriteriet gjelder spesifikk native Microsoft-rettighet; samme avgrensning som de opprinnelige ikke-Microsoft-lisensene.",
+      "sources": [
+        "https://learn.microsoft.com/en-us/microsoft-365/copilot/microsoft-365-copilot-licensing"
+      ]
+    },
+    {
+      "supplier": "Gemini Enterprise Standard",
+      "id": "10.15",
+      "criterion": "Felles administrasjon med Microsoft 365",
+      "before": {
+        "status": {
+          "Gemini Enterprise Standard": "Begrenset / delvis dokumentert",
+          "Gemini Enterprise Plus": "Begrenset / delvis dokumentert"
+        },
+        "assessment": "Entra-federasjon; Google Cloud Console er separat administrasjonsflate."
+      },
+      "after": {
+        "status": {
+          "Gemini Enterprise Standard": "Dokumentert utilgjengelig",
+          "Gemini Enterprise Plus": "Dokumentert utilgjengelig"
+        },
+        "assessment": "Egen administrasjonsflate; identitetsintegrasjon er ikke felles native M365-administrasjon."
+      },
+      "reason": "Kriteriet gjelder spesifikk native Microsoft-rettighet; samme avgrensning som de opprinnelige ikke-Microsoft-lisensene.",
+      "sources": [
+        "https://docs.cloud.google.com/gemini/enterprise/docs/configure-identity-provider",
+        "https://docs.cloud.google.com/gemini/enterprise/docs/connectors/ms-365",
+        "https://cloud.google.com/gemini-enterprise/faq"
+      ]
+    },
+    {
+      "supplier": "Mistral Enterprise",
+      "id": "7.03",
+      "criterion": "Standard harness – agentdialog i M365 (Microsoft-spesifikk)",
+      "before": {
+        "status": {
+          "Mistral Enterprise": "Separat rettighet / produkt"
+        },
+        "assessment": "Microsoft M365-agentharness krever separat Microsoft-rettighet."
+      },
+      "after": {
+        "status": {
+          "Mistral Enterprise": "Dokumentert utilgjengelig"
+        },
+        "assessment": "Microsofts native M365-harness følger ikke denne plattformen."
+      },
+      "reason": "Kriteriet gjelder spesifikk native Microsoft-rettighet; samme avgrensning som de opprinnelige ikke-Microsoft-lisensene.",
+      "sources": [
+        "https://docs.mistral.ai/studio"
+      ]
+    },
+    {
+      "supplier": "Mistral Enterprise",
+      "id": "7.08",
+      "criterion": "Studio: Work IQ i egen agent",
+      "before": {
+        "status": {
+          "Mistral Enterprise": "Separat rettighet / produkt"
+        },
+        "assessment": "Work IQ i Microsoft-agent er separat; Mistral har egne konnektorer."
+      },
+      "after": {
+        "status": {
+          "Mistral Enterprise": "Dokumentert utilgjengelig"
+        },
+        "assessment": "Microsofts innebygde Work IQ i Studio følger ikke denne plattformen."
+      },
+      "reason": "Kriteriet gjelder spesifikk native Microsoft-rettighet; samme avgrensning som de opprinnelige ikke-Microsoft-lisensene.",
+      "sources": [
+        "https://docs.mistral.ai/studio/connectors/providers/microsoft"
+      ]
+    },
+    {
+      "supplier": "Mistral Enterprise",
+      "id": "8.02",
+      "criterion": "Work IQ – felles kontekst og verktøylag",
+      "before": {
+        "status": {
+          "Mistral Enterprise": "Separat rettighet / produkt"
+        },
+        "assessment": "Work IQ er Microsoft-spesifikt; Mistral har egne konnektorer og kontekst."
+      },
+      "after": {
+        "status": {
+          "Mistral Enterprise": "Dokumentert utilgjengelig"
+        },
+        "assessment": "Microsofts innebygde Work IQ følger ikke denne plattformen."
+      },
+      "reason": "Kriteriet gjelder spesifikk native Microsoft-rettighet; samme avgrensning som de opprinnelige ikke-Microsoft-lisensene.",
+      "sources": [
+        "https://docs.mistral.ai/studio/connectors/providers/microsoft"
+      ]
+    },
+    {
+      "supplier": "Mistral Enterprise",
+      "id": "8.09",
+      "criterion": "SharePoint Advanced Management (SAM)",
+      "before": {
+        "status": {
+          "Mistral Enterprise": "Separat rettighet / produkt"
+        },
+        "assessment": "SharePoint Advanced Management krever separat Microsoft-rettighet."
+      },
+      "after": {
+        "status": {
+          "Mistral Enterprise": "Dokumentert utilgjengelig"
+        },
+        "assessment": "Ingen egen SharePoint Advanced Management-rettighet i denne plattformen."
+      },
+      "reason": "Kriteriet gjelder spesifikk native Microsoft-rettighet; samme avgrensning som de opprinnelige ikke-Microsoft-lisensene.",
+      "sources": [
+        "https://docs.mistral.ai/studio/connectors/providers/microsoft"
+      ]
+    },
+    {
+      "supplier": "Mistral Enterprise",
+      "id": "10.15",
+      "criterion": "Felles administrasjon med Microsoft 365",
+      "before": {
+        "status": {
+          "Mistral Enterprise": "Separat rettighet / produkt"
+        },
+        "assessment": "Egen Mistral Admin; ikke felles native Microsoft 365-administrasjon."
+      },
+      "after": {
+        "status": {
+          "Mistral Enterprise": "Dokumentert utilgjengelig"
+        },
+        "assessment": "Egen administrasjonsflate; identitetsintegrasjon er ikke felles native M365-administrasjon."
+      },
+      "reason": "Kriteriet gjelder spesifikk native Microsoft-rettighet; samme avgrensning som de opprinnelige ikke-Microsoft-lisensene.",
+      "sources": [
+        "https://docs.mistral.ai/admin",
+        "https://docs.mistral.ai/studio/connectors/providers/microsoft"
+      ]
+    },
+    {
+      "supplier": "Grok Enterprise",
+      "id": "7.03",
+      "criterion": "Standard harness – agentdialog i M365 (Microsoft-spesifikk)",
+      "before": {
+        "status": {
+          "Grok Enterprise": "Separat rettighet / produkt"
+        },
+        "assessment": "Microsoft-spesifikk harness følger Microsoft-lisens."
+      },
+      "after": {
+        "status": {
+          "Grok Enterprise": "Dokumentert utilgjengelig"
+        },
+        "assessment": "Microsofts native M365-harness følger ikke denne plattformen."
+      },
+      "reason": "Kriteriet gjelder spesifikk native Microsoft-rettighet; samme avgrensning som de opprinnelige ikke-Microsoft-lisensene.",
+      "sources": [
+        "https://docs.x.ai/grok-bot/microsoft-teams"
+      ]
+    },
+    {
+      "supplier": "Grok Enterprise",
+      "id": "7.08",
+      "criterion": "Studio: Work IQ i egen agent",
+      "before": {
+        "status": {
+          "Grok Enterprise": "Separat rettighet / produkt"
+        },
+        "assessment": "Work IQ i Studio krever Microsoft-rettighet."
+      },
+      "after": {
+        "status": {
+          "Grok Enterprise": "Dokumentert utilgjengelig"
+        },
+        "assessment": "Microsofts innebygde Work IQ i Studio følger ikke denne plattformen."
+      },
+      "reason": "Kriteriet gjelder spesifikk native Microsoft-rettighet; samme avgrensning som de opprinnelige ikke-Microsoft-lisensene.",
+      "sources": [
+        "https://docs.x.ai/grok-bot/teams-and-enterprises"
+      ]
+    },
+    {
+      "supplier": "Grok Enterprise",
+      "id": "8.02",
+      "criterion": "Work IQ – felles kontekst og verktøylag",
+      "before": {
+        "status": {
+          "Grok Enterprise": "Separat rettighet / produkt"
+        },
+        "assessment": "Grok-kontekst er ikke Microsoft Work IQ."
+      },
+      "after": {
+        "status": {
+          "Grok Enterprise": "Dokumentert utilgjengelig"
+        },
+        "assessment": "Microsofts innebygde Work IQ følger ikke denne plattformen."
+      },
+      "reason": "Kriteriet gjelder spesifikk native Microsoft-rettighet; samme avgrensning som de opprinnelige ikke-Microsoft-lisensene.",
+      "sources": [
+        "https://docs.x.ai/grok/connectors"
+      ]
+    },
+    {
+      "supplier": "Grok Enterprise",
+      "id": "8.09",
+      "criterion": "SharePoint Advanced Management (SAM)",
+      "before": {
+        "status": {
+          "Grok Enterprise": "Separat rettighet / produkt"
+        },
+        "assessment": "SAM er separat Microsoft-produkt."
+      },
+      "after": {
+        "status": {
+          "Grok Enterprise": "Dokumentert utilgjengelig"
+        },
+        "assessment": "Ingen egen SharePoint Advanced Management-rettighet i denne plattformen."
+      },
+      "reason": "Kriteriet gjelder spesifikk native Microsoft-rettighet; samme avgrensning som de opprinnelige ikke-Microsoft-lisensene.",
+      "sources": [
+        "https://docs.x.ai/grok/connectors/sharepoint"
+      ]
+    },
+    {
+      "supplier": "Grok Enterprise",
+      "id": "10.15",
+      "criterion": "Felles administrasjon med Microsoft 365",
+      "before": {
+        "status": {
+          "Grok Enterprise": "Begrenset / delvis dokumentert"
+        },
+        "assessment": "SSO-integrasjon, men egen Grok/Cursor-administrasjon."
+      },
+      "after": {
+        "status": {
+          "Grok Enterprise": "Dokumentert utilgjengelig"
+        },
+        "assessment": "Egen administrasjonsflate; identitetsintegrasjon er ikke felles native M365-administrasjon."
+      },
+      "reason": "Kriteriet gjelder spesifikk native Microsoft-rettighet; samme avgrensning som de opprinnelige ikke-Microsoft-lisensene.",
+      "sources": [
+        "https://x.ai/grok/business",
+        "https://docs.x.ai/grok-bot/teams-and-enterprises"
+      ]
+    },
+    {
+      "supplier": "AWS Quick Essentials",
+      "id": "7.03",
+      "criterion": "Standard harness – agentdialog i M365 (Microsoft-spesifikk)",
+      "before": {
+        "status": {
+          "AWS Quick Essentials": "Separat rettighet eller produkt",
+          "AWS Quick Professional": "Separat rettighet eller produkt",
+          "AWS Quick Enterprise": "Separat rettighet eller produkt"
+        },
+        "assessment": "Microsoft-spesifikk harness, ikke Quick-rettighet."
+      },
+      "after": {
+        "status": {
+          "AWS Quick Essentials": "Dokumentert utilgjengelig",
+          "AWS Quick Professional": "Dokumentert utilgjengelig",
+          "AWS Quick Enterprise": "Dokumentert utilgjengelig"
+        },
+        "assessment": "Microsofts native M365-harness følger ikke denne plattformen."
+      },
+      "reason": "Kriteriet gjelder spesifikk native Microsoft-rettighet; samme avgrensning som de opprinnelige ikke-Microsoft-lisensene.",
+      "sources": [
+        "https://docs.aws.amazon.com/quick/latest/userguide/extension-access.html"
+      ]
+    },
+    {
+      "supplier": "AWS Quick Essentials",
+      "id": "7.08",
+      "criterion": "Studio: Work IQ i egen agent",
+      "before": {
+        "status": {
+          "AWS Quick Essentials": "Separat rettighet eller produkt",
+          "AWS Quick Professional": "Separat rettighet eller produkt",
+          "AWS Quick Enterprise": "Separat rettighet eller produkt"
+        },
+        "assessment": "Microsoft Work IQ er separat."
+      },
+      "after": {
+        "status": {
+          "AWS Quick Essentials": "Dokumentert utilgjengelig",
+          "AWS Quick Professional": "Dokumentert utilgjengelig",
+          "AWS Quick Enterprise": "Dokumentert utilgjengelig"
+        },
+        "assessment": "Microsofts innebygde Work IQ i Studio følger ikke denne plattformen."
+      },
+      "reason": "Kriteriet gjelder spesifikk native Microsoft-rettighet; samme avgrensning som de opprinnelige ikke-Microsoft-lisensene.",
+      "sources": [
+        "https://docs.aws.amazon.com/quick/latest/userguide/action-connector-apis-supported-types.html",
+        "https://docs.aws.amazon.com/quick/latest/userguide/extension-access.html"
+      ]
+    },
+    {
+      "supplier": "AWS Quick Essentials",
+      "id": "8.02",
+      "criterion": "Work IQ – felles kontekst og verktøylag",
+      "before": {
+        "status": {
+          "AWS Quick Essentials": "Separat rettighet eller produkt",
+          "AWS Quick Professional": "Separat rettighet eller produkt",
+          "AWS Quick Enterprise": "Separat rettighet eller produkt"
+        },
+        "assessment": "Work IQ er Microsoft-tjeneste, ikke Quick."
+      },
+      "after": {
+        "status": {
+          "AWS Quick Essentials": "Dokumentert utilgjengelig",
+          "AWS Quick Professional": "Dokumentert utilgjengelig",
+          "AWS Quick Enterprise": "Dokumentert utilgjengelig"
+        },
+        "assessment": "Microsofts innebygde Work IQ følger ikke denne plattformen."
+      },
+      "reason": "Kriteriet gjelder spesifikk native Microsoft-rettighet; samme avgrensning som de opprinnelige ikke-Microsoft-lisensene.",
+      "sources": [
+        "https://docs.aws.amazon.com/quick/latest/userguide/action-connector-apis-supported-types.html",
+        "https://docs.aws.amazon.com/quick/latest/userguide/extension-access.html"
+      ]
+    },
+    {
+      "supplier": "AWS Quick Essentials",
+      "id": "8.09",
+      "criterion": "SharePoint Advanced Management (SAM)",
+      "before": {
+        "status": {
+          "AWS Quick Essentials": "Separat rettighet eller produkt",
+          "AWS Quick Professional": "Separat rettighet eller produkt",
+          "AWS Quick Enterprise": "Separat rettighet eller produkt"
+        },
+        "assessment": "SharePoint Advanced Management separat."
+      },
+      "after": {
+        "status": {
+          "AWS Quick Essentials": "Dokumentert utilgjengelig",
+          "AWS Quick Professional": "Dokumentert utilgjengelig",
+          "AWS Quick Enterprise": "Dokumentert utilgjengelig"
+        },
+        "assessment": "Ingen egen SharePoint Advanced Management-rettighet i denne plattformen."
+      },
+      "reason": "Kriteriet gjelder spesifikk native Microsoft-rettighet; samme avgrensning som de opprinnelige ikke-Microsoft-lisensene.",
+      "sources": [
+        "https://docs.aws.amazon.com/quick/latest/userguide/extension-access.html"
+      ]
+    },
+    {
+      "supplier": "AWS Quick Essentials",
+      "id": "10.15",
+      "criterion": "Felles administrasjon med Microsoft 365",
+      "before": {
+        "status": {
+          "AWS Quick Essentials": "Separat rettighet eller produkt",
+          "AWS Quick Professional": "Separat rettighet eller produkt",
+          "AWS Quick Enterprise": "Separat rettighet eller produkt"
+        },
+        "assessment": "Quick administreres separat fra Microsoft 365."
+      },
+      "after": {
+        "status": {
+          "AWS Quick Essentials": "Dokumentert utilgjengelig",
+          "AWS Quick Professional": "Dokumentert utilgjengelig",
+          "AWS Quick Enterprise": "Dokumentert utilgjengelig"
+        },
+        "assessment": "Egen administrasjonsflate; identitetsintegrasjon er ikke felles native M365-administrasjon."
+      },
+      "reason": "Kriteriet gjelder spesifikk native Microsoft-rettighet; samme avgrensning som de opprinnelige ikke-Microsoft-lisensene.",
+      "sources": [
+        "https://docs.aws.amazon.com/quick/latest/userguide/extension-access.html"
+      ]
+    },
+    {
+      "supplier": "Cohere North",
+      "id": "7.03",
+      "criterion": "Standard harness – agentdialog i M365 (Microsoft-spesifikk)",
+      "before": {
+        "status": {
+          "Cohere North": "Separat rettighet eller produkt"
+        },
+        "assessment": "Microsoft-spesifikk arbeidsflate, tjeneste eller SDK: krever egne rettigheter. North-integrasjon eller funksjonell analog er ikke inkludert Microsoft-lisens."
+      },
+      "after": {
+        "status": {
+          "Cohere North": "Dokumentert utilgjengelig"
+        },
+        "assessment": "Microsofts native M365-harness følger ikke denne plattformen."
+      },
+      "reason": "Kriteriet gjelder spesifikk native Microsoft-rettighet; samme avgrensning som de opprinnelige ikke-Microsoft-lisensene.",
+      "sources": [
+        "https://cohere.com/blog/introducing-north-2",
+        "https://cohere.com/pricing"
+      ]
+    },
+    {
+      "supplier": "Cohere North",
+      "id": "7.08",
+      "criterion": "Studio: Work IQ i egen agent",
+      "before": {
+        "status": {
+          "Cohere North": "Separat rettighet eller produkt"
+        },
+        "assessment": "Microsoft-spesifikk arbeidsflate, tjeneste eller SDK: krever egne rettigheter. North-integrasjon eller funksjonell analog er ikke inkludert Microsoft-lisens."
+      },
+      "after": {
+        "status": {
+          "Cohere North": "Dokumentert utilgjengelig"
+        },
+        "assessment": "Microsofts innebygde Work IQ i Studio følger ikke denne plattformen."
+      },
+      "reason": "Kriteriet gjelder spesifikk native Microsoft-rettighet; samme avgrensning som de opprinnelige ikke-Microsoft-lisensene.",
+      "sources": [
+        "https://cohere.com/blog/introducing-north-2",
+        "https://cohere.com/pricing"
+      ]
+    },
+    {
+      "supplier": "Cohere North",
+      "id": "8.02",
+      "criterion": "Work IQ – felles kontekst og verktøylag",
+      "before": {
+        "status": {
+          "Cohere North": "Separat rettighet eller produkt"
+        },
+        "assessment": "Microsoft-spesifikk arbeidsflate, tjeneste eller SDK: krever egne rettigheter. North-integrasjon eller funksjonell analog er ikke inkludert Microsoft-lisens."
+      },
+      "after": {
+        "status": {
+          "Cohere North": "Dokumentert utilgjengelig"
+        },
+        "assessment": "Microsofts innebygde Work IQ følger ikke denne plattformen."
+      },
+      "reason": "Kriteriet gjelder spesifikk native Microsoft-rettighet; samme avgrensning som de opprinnelige ikke-Microsoft-lisensene.",
+      "sources": [
+        "https://cohere.com/blog/introducing-north-2",
+        "https://cohere.com/pricing"
+      ]
+    },
+    {
+      "supplier": "Cohere North",
+      "id": "8.09",
+      "criterion": "SharePoint Advanced Management (SAM)",
+      "before": {
+        "status": {
+          "Cohere North": "Separat rettighet eller produkt"
+        },
+        "assessment": "Microsoft-spesifikk arbeidsflate, tjeneste eller SDK: krever egne rettigheter. North-integrasjon eller funksjonell analog er ikke inkludert Microsoft-lisens."
+      },
+      "after": {
+        "status": {
+          "Cohere North": "Dokumentert utilgjengelig"
+        },
+        "assessment": "Ingen egen SharePoint Advanced Management-rettighet i denne plattformen."
+      },
+      "reason": "Kriteriet gjelder spesifikk native Microsoft-rettighet; samme avgrensning som de opprinnelige ikke-Microsoft-lisensene.",
+      "sources": [
+        "https://cohere.com/blog/introducing-north-2",
+        "https://cohere.com/pricing"
+      ]
+    },
+    {
+      "supplier": "Cohere North",
+      "id": "10.15",
+      "criterion": "Felles administrasjon med Microsoft 365",
+      "before": {
+        "status": {
+          "Cohere North": "Separat rettighet eller produkt"
+        },
+        "assessment": "North Admin er separat fra Microsoft 365-administrasjon."
+      },
+      "after": {
+        "status": {
+          "Cohere North": "Dokumentert utilgjengelig"
+        },
+        "assessment": "Egen administrasjonsflate; identitetsintegrasjon er ikke felles native M365-administrasjon."
+      },
+      "reason": "Kriteriet gjelder spesifikk native Microsoft-rettighet; samme avgrensning som de opprinnelige ikke-Microsoft-lisensene.",
+      "sources": [
+        "https://cohere.com/blog/introducing-north-2"
+      ]
+    }
+  ]
+}

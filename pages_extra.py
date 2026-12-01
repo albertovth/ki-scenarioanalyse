@@ -103,19 +103,35 @@ def show_benchmarks():
 def show_platforms():
     st.title('Plattformsammenligning – modell- og funksjonstilgang')
     data=json.loads((ROOT/'platform_access.json').read_text(encoding='utf8'))
-    st.caption('Videreført fra den tidligere rapporten, status 29.11.2026. Produktopplysningene er ikke verifisert på nytt i denne versjonen.')
+    st.caption('Opprinnelige fire lisenser: 29.11.2026. Nye lisenser: dokumentgjennomgang og konsistenskontroll 01.12.2026, ikke bekreftede avtalerettigheter.')
+    from access_expansion import expand_tables, select_columns
+    audit = json.loads((ROOT/'platform_access_audit.json').read_text(encoding='utf8'))
+    data, originals, additions = expand_tables(data, audit)
+    selected = st.multiselect('Lisenser i sammenligningen', originals + additions, default=originals, key='access_selected_licenses')
+    if not selected:
+        st.warning('Velg minst én lisens.')
+        return
+    if any(e in selected for e in additions):
+        st.caption('Nye kolonner: foreløpige produktvurderinger med kildehenvisninger. Gult betyr dokumentert konkret begrensning; ufullstendig dokumentasjon vises grått. Funksjonelle paralleller teller når raden gjelder en generell funksjon; native Microsoft-rettigheter og integrasjoner må skilles. Avtale, region og administratorinnstillinger må kontrolleres.')
     st.markdown('Grønt = tilgang (også ved forbruksbetaling); gult = konkret begrensning; oransje = separat rettighet; rødt = ikke tilgjengelig; grått = utilstrekkelig dokumentert. Produktorganisering og pris påvirker ikke tilgangsfargen.')
     query=st.text_input('Søk på funksjon eller produkt (valgfritt)').strip().lower()
     chosen=st.multiselect('Temaområder', [t['title'] for t in data['tables']],default=[t['title'] for t in data['tables']])
     for t in data['tables']:
         if t['title'] not in chosen: continue
-        rows=t['rows']; found=[r for r in rows[1:] if not query or any(query in c['text'].lower() for c in r)]
+        rows=select_columns(t, selected); found=[r for r in rows[1:] if not query or any(query in c['text'].lower() for c in r)]
         if not found: continue
         st.subheader(t['title'])
         # HTML values are escaped, colors restricted to fixed hex strings.
         def cell(c,tag):
             fill=c.get('fill'); fill=fill if fill in ('D8EAD6','FFF1BF','FAD9BB','F2CDCD','E5E5E5','E8E8E8','EFEFEF','FFFFFF') else 'FFFFFF'
-            return f'<{tag} style="background:#{fill};color:#111;border:1px solid #bbb;padding:8px;min-width:140px;vertical-align:top;white-space:pre-wrap">{html.escape(c["text"])}</{tag}>'
+            content = html.escape(c["text"])
+            if c.get("sources"):
+                links = ' · '.join(
+                    f'<a href="{html.escape(url, quote=True)}" target="_blank" rel="noopener noreferrer">{i}</a>'
+                    for i, url in enumerate(c["sources"], 1) if url.startswith("https://")
+                )
+                content += '<br><small>' + html.escape(c["status"]) + ' · Kilder: ' + links + '</small>'
+            return f'<{tag} style="background:#{fill};color:#111;border:1px solid #bbb;padding:8px;min-width:140px;vertical-align:top;white-space:pre-wrap">{content}</{tag}>'
         table='<div style="overflow-x:auto"><table style="border-collapse:collapse;width:100%;font-size:14px"><thead><tr>'+''.join(cell(c,'th') for c in rows[0])+'</tr></thead><tbody>'+''.join('<tr>'+''.join(cell(c,'td') for c in r)+'</tr>' for r in found)+'</tbody></table></div>'
         st.markdown(table,unsafe_allow_html=True)
     st.markdown('**Kilder for videre kontroll:** [Microsoft Copilot](https://learn.microsoft.com/en-us/microsoft-365/copilot/copilot-overview) · [Copilot Studio](https://learn.microsoft.com/en-us/microsoft-copilot-studio/) · [OpenAI Enterprise](https://openai.com/business/pricing/) · [Claude Enterprise](https://claude.com/pricing)')
