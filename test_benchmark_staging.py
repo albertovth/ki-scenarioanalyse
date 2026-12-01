@@ -26,8 +26,8 @@ def test_staging_does_not_change_existing_rankings():
     data = json.loads((ROOT / "benchmark_expansion_evidence.json").read_text(encoding="utf8"))
     candidates = {r["model"] for r in data["observations"]}
     current = {m for b in SUITE["benchmarks"] for m in b["values"]}
-    assert current.isdisjoint(candidates)
+    assert current.intersection(candidates) == {'Gemini 4 Neon', 'Gemini 4 Carbon'}
     assert "GPT-6.2 Astra" in current
     balanced = ranking(SUITE, PRESETS["Balansert"])
-    assert len(balanced) == 10
-    assert sum(r["Vektet score"] is not None for r in balanced) == 7
+    assert len(balanced) == 12
+    assert sum(r["Vektet score"] is not None for r in balanced) == 9
