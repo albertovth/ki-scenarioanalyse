@@ -1,6 +1,6 @@
 {
   "date": "2026-12-01",
-  "status": "First-pass documentary assessments, not confirmed contract entitlements",
+  "status": "Reviewed first-pass documentary assessments; targeted corrections, not confirmed contract entitlements",
   "suppliers": [
     {
       "file": "gemini_enterprise_licensing_audit_2026-12-01.csv",
@@ -409,31 +409,41 @@
           "area": "Agenter og utvikling",
           "criterion": "Egen MCP-konnektor direkte i generell chat",
           "status": {
-            "Gemini Enterprise Standard": "Begrenset / delvis dokumentert",
-            "Gemini Enterprise Plus": "Begrenset / delvis dokumentert"
+            "Gemini Enterprise Standard": "Dokumentert tilgang",
+            "Gemini Enterprise Plus": "Dokumentert tilgang"
           },
-          "assessment": "App-tilknyttet MCP-datalager med aktiverte handlinger; generell chatflate må testes.",
+          "assessment": "Egen MCP-server kan registreres som konnektor i appen og brukes direkte i assistentchat. Administrator må konfigurere tilgang.",
           "sources": [
             "https://docs.cloud.google.com/gemini/enterprise/docs/connectors/custom-mcp-server/set-up-custom-mcp-server",
-            "https://docs.cloud.google.com/gemini/enterprise/docs/manage-web-app-features"
+            "https://docs.cloud.google.com/gemini/enterprise/docs/manage-web-app-features",
+            "https://docs.cloud.google.com/gemini/enterprise/docs/assistant-chat"
           ],
           "date": "2026-12-01",
-          "evidence": "Avgrenset vurdering – ikke fullt verifisert"
+          "evidence": "Avgrenset vurdering – ikke fullt verifisert",
+          "review": {
+            "date": "2026-12-01",
+            "reason": "Direkte chatbruk er uttrykkelig dokumentert."
+          }
         },
         {
           "id": "3.09",
           "area": "Agenter og utvikling",
           "criterion": "MCP uten separat agent",
           "status": {
-            "Gemini Enterprise Standard": "Begrenset / delvis dokumentert",
-            "Gemini Enterprise Plus": "Begrenset / delvis dokumentert"
+            "Gemini Enterprise Standard": "Dokumentert tilgang",
+            "Gemini Enterprise Plus": "Dokumentert tilgang"
           },
-          "assessment": "MCP konfigureres på appnivå; bekreft konkret bruk uten egen agent i tenant.",
+          "assessment": "Brukeren kan velge registrerte MCP-konnektorer i assistentchat uten å opprette egen agent.",
           "sources": [
-            "https://docs.cloud.google.com/gemini/enterprise/docs/connectors/custom-mcp-server/set-up-custom-mcp-server"
+            "https://docs.cloud.google.com/gemini/enterprise/docs/connectors/custom-mcp-server/set-up-custom-mcp-server",
+            "https://docs.cloud.google.com/gemini/enterprise/docs/assistant-chat"
           ],
           "date": "2026-12-01",
-          "evidence": "Avgrenset vurdering – ikke fullt verifisert"
+          "evidence": "Avgrenset vurdering – ikke fullt verifisert",
+          "review": {
+            "date": "2026-12-01",
+            "reason": "Ingen separat agent nødvendig."
+          }
         },
         {
           "id": "3.10",
@@ -471,16 +481,20 @@
           "area": "Agenter og utvikling",
           "criterion": "Lokale MCP-servere",
           "status": {
-            "Gemini Enterprise Standard": "Begrenset / delvis dokumentert",
-            "Gemini Enterprise Plus": "Begrenset / delvis dokumentert"
+            "Gemini Enterprise Standard": "Dokumentert konkret begrensning",
+            "Gemini Enterprise Plus": "Dokumentert konkret begrensning"
           },
-          "assessment": "Privat nettverksruting dokumentert; ikke lokal stdio direkte i webappen.",
+          "assessment": "Privat MCP-endepunkt via Agent Gateway i støttede regioner; ikke direkte lokal stdio i webchat.",
           "sources": [
             "https://docs.cloud.google.com/gemini/enterprise/docs/connectors/custom-mcp-server/set-up-custom-mcp-server",
             "https://docs.cloud.google.com/gemini/enterprise/docs/connectors/custom-mcp-server/set-up-vpc-custom-mcp-server"
           ],
           "date": "2026-12-01",
-          "evidence": "Avgrenset vurdering – ikke fullt verifisert"
+          "evidence": "Avgrenset vurdering – ikke fullt verifisert",
+          "review": {
+            "date": "2026-12-01",
+            "reason": "Dokumentert transport- og regionbegrensning."
+          }
         },
         {
           "id": "3.13",
@@ -1081,16 +1095,22 @@
           "area": "Microsoft 365 – arbeidsflater",
           "criterion": "Outlook – e-post, tråder, kalender og møteplanlegging",
           "status": {
-            "Gemini Enterprise Standard": "Separat rettighet / produkt",
-            "Gemini Enterprise Plus": "Separat rettighet / produkt"
+            "Gemini Enterprise Standard": "Dokumentert tilgang",
+            "Gemini Enterprise Plus": "Dokumentert tilgang"
           },
-          "assessment": "Native Outlook-KI separat; Gemini-konnektor kan søke og utføre handlinger.",
+          "assessment": "Outlook e-post og kalender gjennom konnektor; ikke innebygd Copilot i Outlook.",
           "sources": [
             "https://docs.cloud.google.com/gemini/enterprise/docs/connectors/ms-365",
-            "https://learn.microsoft.com/en-us/microsoft-365/copilot/microsoft-365-copilot-licensing"
+            "https://learn.microsoft.com/en-us/microsoft-365/copilot/microsoft-365-copilot-licensing",
+            "https://docs.cloud.google.com/gemini/enterprise/docs/editions",
+            "https://docs.cloud.google.com/gemini/enterprise/docs/assistant-chat"
           ],
           "date": "2026-12-01",
-          "evidence": "Produktavgrensning – detaljrettighet må kontrolleres"
+          "evidence": "Produktavgrensning – detaljrettighet må kontrolleres",
+          "review": {
+            "date": "2026-12-01",
+            "reason": "Samme funksjonelle konnektorstandard som opprinnelige kolonner."
+          }
         },
         {
           "id": "6.06",
@@ -1204,16 +1224,21 @@
           "area": "Microsoft 365 – arbeidsflater",
           "criterion": "OneDrive – filer og arbeidskontekst",
           "status": {
-            "Gemini Enterprise Standard": "Separat rettighet / produkt",
-            "Gemini Enterprise Plus": "Separat rettighet / produkt"
+            "Gemini Enterprise Standard": "Dokumentert tilgang",
+            "Gemini Enterprise Plus": "Dokumentert tilgang"
           },
-          "assessment": "Native OneDrive-arbeidsflate separat; Gemini-konnektor har tilgang etter samtykke.",
+          "assessment": "OneDrive Business-filer i assistentchat; kildetillatelser gjelder.",
           "sources": [
             "https://docs.cloud.google.com/gemini/enterprise/docs/connectors/ms-365",
-            "https://learn.microsoft.com/en-us/microsoft-365/copilot/microsoft-365-copilot-licensing"
+            "https://learn.microsoft.com/en-us/microsoft-365/copilot/microsoft-365-copilot-licensing",
+            "https://docs.cloud.google.com/gemini/enterprise/docs/assistant-chat"
           ],
           "date": "2026-12-01",
-          "evidence": "Produktavgrensning – detaljrettighet må kontrolleres"
+          "evidence": "Produktavgrensning – detaljrettighet må kontrolleres",
+          "review": {
+            "date": "2026-12-01",
+            "reason": "Dokumentert arbeidskontekst via filer."
+          }
         },
         {
           "id": "6.14",
@@ -1235,16 +1260,22 @@
           "area": "Copilot Studio og agentutvikling",
           "criterion": "Agent Builder – enkle deklarative agenter",
           "status": {
-            "Gemini Enterprise Standard": "Begrenset / delvis dokumentert",
-            "Gemini Enterprise Plus": "Begrenset / delvis dokumentert"
+            "Gemini Enterprise Standard": "Dokumentert tilgang",
+            "Gemini Enterprise Plus": "Dokumentert tilgang"
           },
-          "assessment": "Google har no-code-agentbygger; Microsofts Agent Builder følger Microsoft-vilkår.",
+          "assessment": "Egne chatagenter via Googles agentbygger; ikke Microsoft Agent Builder.",
           "sources": [
             "https://docs.cloud.google.com/gemini/enterprise/docs/workflow-builder",
-            "https://learn.microsoft.com/en-us/microsoft-copilot-studio/billing-licensing"
+            "https://learn.microsoft.com/en-us/microsoft-copilot-studio/billing-licensing",
+            "https://docs.cloud.google.com/gemini/enterprise/docs/workflow-builder/workflows",
+            "https://docs.cloud.google.com/gemini/enterprise/docs/editions"
           ],
           "date": "2026-12-01",
-          "evidence": "Avgrenset vurdering – ikke fullt verifisert"
+          "evidence": "Avgrenset vurdering – ikke fullt verifisert",
+          "review": {
+            "date": "2026-12-01",
+            "reason": "Funksjonell parallell som for de opprinnelige ikke-Microsoft-lisensene."
+          }
         },
         {
           "id": "7.02",
@@ -1267,15 +1298,19 @@
           "area": "Copilot Studio og agentutvikling",
           "criterion": "Standard harness – agentdialog i M365 (Microsoft-spesifikk)",
           "status": {
-            "Gemini Enterprise Standard": "Separat rettighet / produkt",
-            "Gemini Enterprise Plus": "Separat rettighet / produkt"
+            "Gemini Enterprise Standard": "Dokumentert utilgjengelig",
+            "Gemini Enterprise Plus": "Dokumentert utilgjengelig"
           },
-          "assessment": "Microsoft-spesifikk harness; separat rettighet.",
+          "assessment": "Microsofts native M365-harness følger ikke denne plattformen.",
           "sources": [
             "https://learn.microsoft.com/en-us/microsoft-copilot-studio/billing-licensing"
           ],
           "date": "2026-12-01",
-          "evidence": "Produktavgrensning – detaljrettighet må kontrolleres"
+          "evidence": "Produktavgrensning – detaljrettighet må kontrolleres",
+          "review": {
+            "date": "2026-12-01",
+            "reason": "Kriteriet gjelder spesifikk native Microsoft-rettighet; samme avgrensning som de opprinnelige ikke-Microsoft-lisensene."
+          }
         },
         {
           "id": "7.04",
@@ -1297,16 +1332,20 @@
           "area": "Copilot Studio og agentutvikling",
           "criterion": "Studio: agent flows, workflows og prompts",
           "status": {
-            "Gemini Enterprise Standard": "Begrenset / delvis dokumentert",
-            "Gemini Enterprise Plus": "Begrenset / delvis dokumentert"
+            "Gemini Enterprise Standard": "Dokumentert tilgang",
+            "Gemini Enterprise Plus": "Dokumentert tilgang"
           },
-          "assessment": "Google arbeidsflyter inkludert; Studio-rettighet separat.",
+          "assessment": "Workflow Builder med arbeidsflyter og agentsteg; ikke Copilot Studio.",
           "sources": [
             "https://docs.cloud.google.com/gemini/enterprise/docs/workflow-builder/workflows",
             "https://learn.microsoft.com/en-us/microsoft-copilot-studio/billing-licensing"
           ],
           "date": "2026-12-01",
-          "evidence": "Avgrenset vurdering – ikke fullt verifisert"
+          "evidence": "Avgrenset vurdering – ikke fullt verifisert",
+          "review": {
+            "date": "2026-12-01",
+            "reason": "Funksjonell parallell."
+          }
         },
         {
           "id": "7.06",
@@ -1346,16 +1385,20 @@
           "area": "Copilot Studio og agentutvikling",
           "criterion": "Studio: Work IQ i egen agent",
           "status": {
-            "Gemini Enterprise Standard": "Separat rettighet / produkt",
-            "Gemini Enterprise Plus": "Separat rettighet / produkt"
+            "Gemini Enterprise Standard": "Dokumentert utilgjengelig",
+            "Gemini Enterprise Plus": "Dokumentert utilgjengelig"
           },
-          "assessment": "Work IQ er Microsoft-spesifikk; Google har egen virksomhetsjording.",
+          "assessment": "Microsofts innebygde Work IQ i Studio følger ikke denne plattformen.",
           "sources": [
             "https://learn.microsoft.com/en-us/microsoft-copilot-studio/billing-licensing",
             "https://docs.cloud.google.com/gemini/enterprise/docs/connectors/ms-365"
           ],
           "date": "2026-12-01",
-          "evidence": "Produktavgrensning – detaljrettighet må kontrolleres"
+          "evidence": "Produktavgrensning – detaljrettighet må kontrolleres",
+          "review": {
+            "date": "2026-12-01",
+            "reason": "Kriteriet gjelder spesifikk native Microsoft-rettighet; samme avgrensning som de opprinnelige ikke-Microsoft-lisensene."
+          }
         },
         {
           "id": "7.09",
@@ -1474,16 +1517,20 @@
           "area": "Microsoft-arkitektur og integrasjon",
           "criterion": "Work IQ – felles kontekst og verktøylag",
           "status": {
-            "Gemini Enterprise Standard": "Separat rettighet / produkt",
-            "Gemini Enterprise Plus": "Separat rettighet / produkt"
+            "Gemini Enterprise Standard": "Dokumentert utilgjengelig",
+            "Gemini Enterprise Plus": "Dokumentert utilgjengelig"
           },
-          "assessment": "Microsoft-spesifikk komponent; Google har eget kontekstlag.",
+          "assessment": "Microsofts innebygde Work IQ følger ikke denne plattformen.",
           "sources": [
             "https://learn.microsoft.com/en-us/microsoft-365/copilot/microsoft-365-copilot-licensing",
             "https://docs.cloud.google.com/gemini/enterprise/docs/connectors/ms-365"
           ],
           "date": "2026-12-01",
-          "evidence": "Produktavgrensning – detaljrettighet må kontrolleres"
+          "evidence": "Produktavgrensning – detaljrettighet må kontrolleres",
+          "review": {
+            "date": "2026-12-01",
+            "reason": "Kriteriet gjelder spesifikk native Microsoft-rettighet; samme avgrensning som de opprinnelige ikke-Microsoft-lisensene."
+          }
         },
         {
           "id": "8.03",
@@ -1506,48 +1553,62 @@
           "area": "Microsoft-arkitektur og integrasjon",
           "criterion": "Semantisk indeks og Copilot Search",
           "status": {
-            "Gemini Enterprise Standard": "Begrenset / delvis dokumentert",
-            "Gemini Enterprise Plus": "Begrenset / delvis dokumentert"
+            "Gemini Enterprise Standard": "Dokumentert tilgang",
+            "Gemini Enterprise Plus": "Dokumentert tilgang"
           },
-          "assessment": "Google egen søkeindeks; Microsoft Copilot Search ikke inkludert.",
+          "assessment": "Eget virksomhetssøk og indeksering av tilkoblede datakilder, ikke Copilot Search.",
           "sources": [
             "https://docs.cloud.google.com/gemini/enterprise/docs/editions",
             "https://docs.cloud.google.com/gemini/enterprise/docs/connectors/introduction-to-connectors-and-data-stores"
           ],
           "date": "2026-12-01",
-          "evidence": "Avgrenset vurdering – ikke fullt verifisert"
+          "evidence": "Avgrenset vurdering – ikke fullt verifisert",
+          "review": {
+            "date": "2026-12-01",
+            "reason": "Funksjonell parallell."
+          }
         },
         {
           "id": "8.05",
           "area": "Microsoft-arkitektur og integrasjon",
           "criterion": "Synced Copilot Connectors / Graph connectors",
           "status": {
-            "Gemini Enterprise Standard": "Begrenset / delvis dokumentert",
-            "Gemini Enterprise Plus": "Begrenset / delvis dokumentert"
+            "Gemini Enterprise Standard": "Dokumentert tilgang",
+            "Gemini Enterprise Plus": "Dokumentert tilgang"
           },
-          "assessment": "Google synkroniserte konnektorer; ikke Microsoft Copilot Connectors-rettighet.",
+          "assessment": "Egne konnektorer med datainnhenting og indeksering, ikke Graph connectors.",
           "sources": [
             "https://docs.cloud.google.com/gemini/enterprise/docs/connectors/introduction-to-connectors-and-data-stores",
-            "https://docs.cloud.google.com/gemini/enterprise/docs/connectors/ms-365"
+            "https://docs.cloud.google.com/gemini/enterprise/docs/connectors/ms-365",
+            "https://docs.cloud.google.com/gemini/enterprise/docs/editions"
           ],
           "date": "2026-12-01",
-          "evidence": "Avgrenset vurdering – ikke fullt verifisert"
+          "evidence": "Avgrenset vurdering – ikke fullt verifisert",
+          "review": {
+            "date": "2026-12-01",
+            "reason": "Funksjonell parallell."
+          }
         },
         {
           "id": "8.06",
           "area": "Microsoft-arkitektur og integrasjon",
           "criterion": "Federated Copilot Connectors (MCP)",
           "status": {
-            "Gemini Enterprise Standard": "Begrenset / delvis dokumentert",
-            "Gemini Enterprise Plus": "Begrenset / delvis dokumentert"
+            "Gemini Enterprise Standard": "Dokumentert tilgang",
+            "Gemini Enterprise Plus": "Dokumentert tilgang"
           },
-          "assessment": "Google føderert søk og MCP; ikke Microsoft Copilot Connectors.",
+          "assessment": "Fødererte konnektorer og egne MCP-servere, ikke Copilot Federated Connectors.",
           "sources": [
             "https://docs.cloud.google.com/gemini/enterprise/docs/connectors/custom-mcp-server/set-up-custom-mcp-server",
-            "https://docs.cloud.google.com/gemini/enterprise/docs/connectors/introduction-to-connectors-and-data-stores"
+            "https://docs.cloud.google.com/gemini/enterprise/docs/connectors/introduction-to-connectors-and-data-stores",
+            "https://docs.cloud.google.com/gemini/enterprise/docs/editions"
           ],
           "date": "2026-12-01",
-          "evidence": "Avgrenset vurdering – ikke fullt verifisert"
+          "evidence": "Avgrenset vurdering – ikke fullt verifisert",
+          "review": {
+            "date": "2026-12-01",
+            "reason": "Funksjonell parallell."
+          }
         },
         {
           "id": "8.07",
@@ -1587,15 +1648,19 @@
           "area": "Microsoft-arkitektur og integrasjon",
           "criterion": "SharePoint Advanced Management (SAM)",
           "status": {
-            "Gemini Enterprise Standard": "Separat rettighet / produkt",
-            "Gemini Enterprise Plus": "Separat rettighet / produkt"
+            "Gemini Enterprise Standard": "Dokumentert utilgjengelig",
+            "Gemini Enterprise Plus": "Dokumentert utilgjengelig"
           },
-          "assessment": "Microsoft-produkt, egen rettighet.",
+          "assessment": "Ingen egen SharePoint Advanced Management-rettighet i denne plattformen.",
           "sources": [
             "https://learn.microsoft.com/en-us/microsoft-365/copilot/microsoft-365-copilot-licensing"
           ],
           "date": "2026-12-01",
-          "evidence": "Produktavgrensning – detaljrettighet må kontrolleres"
+          "evidence": "Produktavgrensning – detaljrettighet må kontrolleres",
+          "review": {
+            "date": "2026-12-01",
+            "reason": "Kriteriet gjelder spesifikk native Microsoft-rettighet; samme avgrensning som de opprinnelige ikke-Microsoft-lisensene."
+          }
         },
         {
           "id": "8.10",
@@ -1618,16 +1683,20 @@
           "area": "Microsoft-arkitektur og integrasjon",
           "criterion": "Viva Insights / Copilot Dashboard / Analytics",
           "status": {
-            "Gemini Enterprise Standard": "Separat rettighet / produkt",
-            "Gemini Enterprise Plus": "Separat rettighet / produkt"
+            "Gemini Enterprise Standard": "Dokumentert tilgang",
+            "Gemini Enterprise Plus": "Dokumentert tilgang"
           },
-          "assessment": "Microsoft-spesifikke produkter; Google egen bruksoversikt.",
+          "assessment": "Egen bruksoversikt i Google Cloud Console; ikke Microsoft Viva Insights.",
           "sources": [
             "https://learn.microsoft.com/en-us/microsoft-365/copilot/microsoft-365-copilot-licensing",
             "https://docs.cloud.google.com/gemini/enterprise/docs/feature-usage"
           ],
           "date": "2026-12-01",
-          "evidence": "Produktavgrensning – detaljrettighet må kontrolleres"
+          "evidence": "Produktavgrensning – detaljrettighet må kontrolleres",
+          "review": {
+            "date": "2026-12-01",
+            "reason": "Egen statistikk vurderes på lik linje med opprinnelige kolonner."
+          }
         },
         {
           "id": "8.12",
@@ -1943,32 +2012,40 @@
           "area": "Informasjonssikkerhet og styring",
           "criterion": "Europeisk datalagring",
           "status": {
-            "Gemini Enterprise Standard": "Begrenset / delvis dokumentert",
-            "Gemini Enterprise Plus": "Begrenset / delvis dokumentert"
+            "Gemini Enterprise Standard": "Dokumentert konkret begrensning",
+            "Gemini Enterprise Plus": "Dokumentert konkret begrensning"
           },
-          "assessment": "EU multi-region støttes; funksjons- og dataavgrensninger, særlig nettsøk.",
+          "assessment": "EU-region støtter lagring av basistjenesten; funksjoner som global Google Search og enkelte Notebook-funksjoner har avvik.",
           "sources": [
             "https://docs.cloud.google.com/gemini/enterprise/docs/locations",
             "https://docs.cloud.google.com/gemini/enterprise/docs/compliance-security-controls"
           ],
           "date": "2026-12-01",
-          "evidence": "Avgrenset vurdering – ikke fullt verifisert"
+          "evidence": "Avgrenset vurdering – ikke fullt verifisert",
+          "review": {
+            "date": "2026-12-01",
+            "reason": "Dokumentert begrensning, ikke bare usikkerhet."
+          }
         },
         {
           "id": "10.06",
           "area": "Informasjonssikkerhet og styring",
           "criterion": "Europeisk modellinferens",
           "status": {
-            "Gemini Enterprise Standard": "Begrenset / delvis dokumentert",
-            "Gemini Enterprise Plus": "Begrenset / delvis dokumentert"
+            "Gemini Enterprise Standard": "Dokumentert konkret begrensning",
+            "Gemini Enterprise Plus": "Dokumentert konkret begrensning"
           },
-          "assessment": "EU-endepunkt støtter MLP under begrensninger; ikke bruk global fallback ved krav.",
+          "assessment": "EU-prosessering støttes for basistjenesten; flere funksjoner og globalt tilgjengelige modeller har andre vilkår.",
           "sources": [
             "https://docs.cloud.google.com/gemini/enterprise/docs/locations",
             "https://docs.cloud.google.com/gemini/enterprise/docs/manage-web-app-features"
           ],
           "date": "2026-12-01",
-          "evidence": "Avgrenset vurdering – ikke fullt verifisert"
+          "evidence": "Avgrenset vurdering – ikke fullt verifisert",
+          "review": {
+            "date": "2026-12-01",
+            "reason": "Dokumentert avgrensning av prosesseringssted."
+          }
         },
         {
           "id": "10.07",
@@ -2106,17 +2183,21 @@
           "area": "Informasjonssikkerhet og styring",
           "criterion": "Felles administrasjon med Microsoft 365",
           "status": {
-            "Gemini Enterprise Standard": "Begrenset / delvis dokumentert",
-            "Gemini Enterprise Plus": "Begrenset / delvis dokumentert"
+            "Gemini Enterprise Standard": "Dokumentert utilgjengelig",
+            "Gemini Enterprise Plus": "Dokumentert utilgjengelig"
           },
-          "assessment": "Entra-federasjon; Google Cloud Console er separat administrasjonsflate.",
+          "assessment": "Egen administrasjonsflate; identitetsintegrasjon er ikke felles native M365-administrasjon.",
           "sources": [
             "https://docs.cloud.google.com/gemini/enterprise/docs/configure-identity-provider",
             "https://docs.cloud.google.com/gemini/enterprise/docs/connectors/ms-365",
             "https://cloud.google.com/gemini-enterprise/faq"
           ],
           "date": "2026-12-01",
-          "evidence": "Avgrenset vurdering – ikke fullt verifisert"
+          "evidence": "Avgrenset vurdering – ikke fullt verifisert",
+          "review": {
+            "date": "2026-12-01",
+            "reason": "Kriteriet gjelder spesifikk native Microsoft-rettighet; samme avgrensning som de opprinnelige ikke-Microsoft-lisensene."
+          }
         },
         {
           "id": "10.16",
@@ -2276,15 +2357,20 @@
           "area": "Modelltilgang og resonnering",
           "criterion": "Manuell kontroll over resonneringsinnsats",
           "status": {
-            "Mistral Enterprise": "Begrenset / delvis dokumentert"
+            "Mistral Enterprise": "Dokumentert konkret begrensning"
           },
-          "assessment": "Fast/Think dokumentert etter migrering; ikke dokumentert tilsvarende fem innsatsnivåer.",
+          "assessment": "Fast/Think i samme samtale etter migrering; eldre Enterprise-arbeidsflate kan fortsatt gjelde. Ikke dokumentert som samme modellspesifikke femtrinnsskala.",
           "sources": [
             "https://docs.mistral.ai/resources/release-notes/2026-09-22-a-simpler-vibe-experience",
-            "https://docs.mistral.ai/vibe"
+            "https://docs.mistral.ai/vibe",
+            "https://docs.mistral.ai/vibe/choose-chat-work-code"
           ],
           "date": "2026-12-01",
-          "evidence": "Delvis dokumentert; må verifiseres før import"
+          "evidence": "Delvis dokumentert; må verifiseres før import",
+          "review": {
+            "date": "2026-12-01",
+            "reason": "Dokumentert kontroll med konkret migreringsbegrensning."
+          }
         },
         {
           "id": "1.04",
@@ -2503,15 +2589,21 @@
           "area": "Grunnleggende KI og kunnskapsarbeid",
           "criterion": "Minne og personalisering",
           "status": {
-            "Mistral Enterprise": "Dokumentert tilgang"
+            "Mistral Enterprise": "Dokumentert konkret begrensning"
           },
-          "assessment": "Knowledge erstatter Memories etter migrering; administrativ policy må bekreftes.",
+          "assessment": "Personlig Knowledge i Vibe Work etter migrering; Enterprise-administrator styrer innføring og policy.",
           "sources": [
             "https://docs.mistral.ai/resources/release-notes/2026-09-22-a-simpler-vibe-experience",
-            "https://docs.mistral.ai/vibe"
+            "https://docs.mistral.ai/vibe",
+            "https://docs.mistral.ai/vibe/work/web/knowledge",
+            "https://docs.mistral.ai/vibe/choose-chat-work-code"
           ],
           "date": "2026-12-01",
-          "evidence": "Produktdokumentasjon; avtale, migrering og tenant ikke testet"
+          "evidence": "Produktdokumentasjon; avtale, migrering og tenant ikke testet",
+          "review": {
+            "date": "2026-12-01",
+            "reason": "Migreringsbegrensning konkretisert."
+          }
         },
         {
           "id": "3.01",
@@ -2624,29 +2716,41 @@
           "area": "Agenter og utvikling",
           "criterion": "Egen MCP-konnektor direkte i generell chat",
           "status": {
-            "Mistral Enterprise": "Dokumentert tilgang"
+            "Mistral Enterprise": "Dokumentert konkret begrensning"
           },
-          "assessment": "Egen MCP-konnektor i Vibe Work; ny samlet chat etter migrering.",
+          "assessment": "Egen MCP-konnektor i Vibe Work; for Enterprise i migreringsperioden må riktig arbeidsflate være aktivert.",
           "sources": [
             "https://docs.mistral.ai/vibe/work/web/connectors/mcp-connectors",
-            "https://docs.mistral.ai/resources/release-notes/2026-09-22-a-simpler-vibe-experience"
+            "https://docs.mistral.ai/resources/release-notes/2026-09-22-a-simpler-vibe-experience",
+            "https://docs.mistral.ai/vibe/choose-chat-work-code",
+            "https://docs.mistral.ai/vibe/work/web/connectors"
           ],
           "date": "2026-12-01",
-          "evidence": "Produktdokumentasjon; avtale, migrering og tenant ikke testet"
+          "evidence": "Produktdokumentasjon; avtale, migrering og tenant ikke testet",
+          "review": {
+            "date": "2026-12-01",
+            "reason": "Dokumentert funksjon med konkret utrullingsbegrensning."
+          }
         },
         {
           "id": "3.09",
           "area": "Agenter og utvikling",
           "criterion": "MCP uten separat agent",
           "status": {
-            "Mistral Enterprise": "Dokumentert tilgang"
+            "Mistral Enterprise": "Dokumentert konkret begrensning"
           },
-          "assessment": "Konnektor kan brukes i Work uten å bygge separat agent.",
+          "assessment": "MCP brukes i Work uten å bygge egen agent; tilgang i eldre Enterprise-chat avhenger av migrering.",
           "sources": [
-            "https://docs.mistral.ai/vibe/work/web/connectors/mcp-connectors"
+            "https://docs.mistral.ai/vibe/work/web/connectors/mcp-connectors",
+            "https://docs.mistral.ai/vibe/choose-chat-work-code",
+            "https://docs.mistral.ai/vibe/work/web/connectors"
           ],
           "date": "2026-12-01",
-          "evidence": "Produktdokumentasjon; avtale, migrering og tenant ikke testet"
+          "evidence": "Produktdokumentasjon; avtale, migrering og tenant ikke testet",
+          "review": {
+            "date": "2026-12-01",
+            "reason": "Samme avgrensning som direkte chat."
+          }
         },
         {
           "id": "3.10",
@@ -2681,15 +2785,21 @@
           "area": "Agenter og utvikling",
           "criterion": "Lokale MCP-servere",
           "status": {
-            "Mistral Enterprise": "Begrenset / delvis dokumentert"
+            "Mistral Enterprise": "Dokumentert konkret begrensning"
           },
-          "assessment": "Lokal MCP i CLI; Work krever tilgjengelig HTTPS-endepunkt.",
+          "assessment": "Lokal MCP i Vibe Code CLI; Work krever tilgjengelig nettverksendepunkt.",
           "sources": [
             "https://docs.mistral.ai/vibe/code/cli/mcp-servers",
-            "https://docs.mistral.ai/vibe/work/web/connectors/mcp-connectors"
+            "https://docs.mistral.ai/vibe/work/web/connectors/mcp-connectors",
+            "https://docs.mistral.ai/vibe/code/cli/configuration-reference",
+            "https://docs.mistral.ai/vibe/work/web/connectors"
           ],
           "date": "2026-12-01",
-          "evidence": "Delvis dokumentert; må verifiseres før import"
+          "evidence": "Delvis dokumentert; må verifiseres før import",
+          "review": {
+            "date": "2026-12-01",
+            "reason": "Dokumentert forskjell mellom CLI og chat."
+          }
         },
         {
           "id": "3.13",
@@ -2934,13 +3044,18 @@
           "status": {
             "Mistral Enterprise": "Dokumentert tilgang"
           },
-          "assessment": "Studio API under felles plan; separat forbruksbudsjett og nøkkel.",
+          "assessment": "Vibe, Studio og API omfattes av felles Mistral-plan; API-budsjett og overforbruk følger avtalen.",
           "sources": [
             "https://docs.mistral.ai/admin/billing-usage/subscriptions",
-            "https://docs.mistral.ai/inference"
+            "https://docs.mistral.ai/inference",
+            "https://docs.mistral.ai/admin/billing-usage"
           ],
           "date": "2026-12-01",
-          "evidence": "Produktdokumentasjon; avtale, migrering og tenant ikke testet"
+          "evidence": "Produktdokumentasjon; avtale, migrering og tenant ikke testet",
+          "review": {
+            "date": "2026-12-01",
+            "reason": "Forbruksbetaling i samme plan er ikke separat lisens."
+          }
         },
         {
           "id": "4.14",
@@ -2993,14 +3108,20 @@
           "area": "Spesialverktøy og Copilot-porteføljen",
           "criterion": "Analyst – avansert analyseagent",
           "status": {
-            "Mistral Enterprise": "Begrenset / delvis dokumentert"
+            "Mistral Enterprise": "Dokumentert tilgang"
           },
-          "assessment": "Python-analyse og diagrammer; ikke Microsoft Analyst-produktet.",
+          "assessment": "Python-sandkasse for beregninger, statistikk og diagrammer i betalt Vibe Work; ikke Microsoft Analyst.",
           "sources": [
-            "https://docs.mistral.ai/getting-started/quickstarts/vibe-work/analyze-data"
+            "https://docs.mistral.ai/getting-started/quickstarts/vibe-work/analyze-data",
+            "https://docs.mistral.ai/vibe/work/web",
+            "https://docs.mistral.ai/vibe/choose-chat-work-code"
           ],
           "date": "2026-12-01",
-          "evidence": "Delvis dokumentert; må verifiseres før import"
+          "evidence": "Delvis dokumentert; må verifiseres før import",
+          "review": {
+            "date": "2026-12-01",
+            "reason": "Samme funksjonelle analysekrav som opprinnelige kolonner."
+          }
         },
         {
           "id": "5.03",
@@ -3256,14 +3377,19 @@
           "area": "Microsoft 365 – arbeidsflater",
           "criterion": "Outlook – e-post, tråder, kalender og møteplanlegging",
           "status": {
-            "Mistral Enterprise": "Begrenset / delvis dokumentert"
+            "Mistral Enterprise": "Dokumentert tilgang"
           },
-          "assessment": "Outlook og kalender via konnektorer; ikke innebygd Outlook KI.",
+          "assessment": "Outlook e-post og kalender via konnektorer; ikke innebygd Copilot i Outlook.",
           "sources": [
-            "https://docs.mistral.ai/studio/connectors/providers/microsoft"
+            "https://docs.mistral.ai/studio/connectors/providers/microsoft",
+            "https://docs.mistral.ai/vibe/work/web/connectors"
           ],
           "date": "2026-12-01",
-          "evidence": "Delvis dokumentert; må verifiseres før import"
+          "evidence": "Delvis dokumentert; må verifiseres før import",
+          "review": {
+            "date": "2026-12-01",
+            "reason": "Konnektor gir funksjonell tilgang."
+          }
         },
         {
           "id": "6.06",
@@ -3396,15 +3522,21 @@
           "area": "Copilot Studio og agentutvikling",
           "criterion": "Agent Builder – enkle deklarative agenter",
           "status": {
-            "Mistral Enterprise": "Begrenset / delvis dokumentert"
+            "Mistral Enterprise": "Dokumentert tilgang"
           },
-          "assessment": "Skills og egne agenter er parallell, ikke Microsoft Agent Builder.",
+          "assessment": "Egne Skills og agenter i Vibe/Studio, ikke Microsoft Agent Builder.",
           "sources": [
             "https://docs.mistral.ai/vibe/work/web/skills",
-            "https://mistral.ai/pricing/"
+            "https://mistral.ai/pricing/",
+            "https://docs.mistral.ai/vibe/choose-chat-work-code",
+            "https://docs.mistral.ai/admin/billing-usage"
           ],
           "date": "2026-12-01",
-          "evidence": "Delvis dokumentert; må verifiseres før import"
+          "evidence": "Delvis dokumentert; må verifiseres før import",
+          "review": {
+            "date": "2026-12-01",
+            "reason": "Funksjonell parallell."
+          }
         },
         {
           "id": "7.02",
@@ -3426,14 +3558,18 @@
           "area": "Copilot Studio og agentutvikling",
           "criterion": "Standard harness – agentdialog i M365 (Microsoft-spesifikk)",
           "status": {
-            "Mistral Enterprise": "Separat rettighet / produkt"
+            "Mistral Enterprise": "Dokumentert utilgjengelig"
           },
-          "assessment": "Microsoft M365-agentharness krever separat Microsoft-rettighet.",
+          "assessment": "Microsofts native M365-harness følger ikke denne plattformen.",
           "sources": [
             "https://docs.mistral.ai/studio"
           ],
           "date": "2026-12-01",
-          "evidence": "Navngitt separat produkt eller rettighet; ikke fravær av funksjonell parallell"
+          "evidence": "Navngitt separat produkt eller rettighet; ikke fravær av funksjonell parallell",
+          "review": {
+            "date": "2026-12-01",
+            "reason": "Kriteriet gjelder spesifikk native Microsoft-rettighet; samme avgrensning som de opprinnelige ikke-Microsoft-lisensene."
+          }
         },
         {
           "id": "7.04",
@@ -3497,14 +3633,18 @@
           "area": "Copilot Studio og agentutvikling",
           "criterion": "Studio: Work IQ i egen agent",
           "status": {
-            "Mistral Enterprise": "Separat rettighet / produkt"
+            "Mistral Enterprise": "Dokumentert utilgjengelig"
           },
-          "assessment": "Work IQ i Microsoft-agent er separat; Mistral har egne konnektorer.",
+          "assessment": "Microsofts innebygde Work IQ i Studio følger ikke denne plattformen.",
           "sources": [
             "https://docs.mistral.ai/studio/connectors/providers/microsoft"
           ],
           "date": "2026-12-01",
-          "evidence": "Navngitt separat produkt eller rettighet; ikke fravær av funksjonell parallell"
+          "evidence": "Navngitt separat produkt eller rettighet; ikke fravær av funksjonell parallell",
+          "review": {
+            "date": "2026-12-01",
+            "reason": "Kriteriet gjelder spesifikk native Microsoft-rettighet; samme avgrensning som de opprinnelige ikke-Microsoft-lisensene."
+          }
         },
         {
           "id": "7.09",
@@ -3613,14 +3753,18 @@
           "area": "Microsoft-arkitektur og integrasjon",
           "criterion": "Work IQ – felles kontekst og verktøylag",
           "status": {
-            "Mistral Enterprise": "Separat rettighet / produkt"
+            "Mistral Enterprise": "Dokumentert utilgjengelig"
           },
-          "assessment": "Work IQ er Microsoft-spesifikt; Mistral har egne konnektorer og kontekst.",
+          "assessment": "Microsofts innebygde Work IQ følger ikke denne plattformen.",
           "sources": [
             "https://docs.mistral.ai/studio/connectors/providers/microsoft"
           ],
           "date": "2026-12-01",
-          "evidence": "Navngitt separat produkt eller rettighet; ikke fravær av funksjonell parallell"
+          "evidence": "Navngitt separat produkt eller rettighet; ikke fravær av funksjonell parallell",
+          "review": {
+            "date": "2026-12-01",
+            "reason": "Kriteriet gjelder spesifikk native Microsoft-rettighet; samme avgrensning som de opprinnelige ikke-Microsoft-lisensene."
+          }
         },
         {
           "id": "8.03",
@@ -3671,15 +3815,20 @@
           "area": "Microsoft-arkitektur og integrasjon",
           "criterion": "Federated Copilot Connectors (MCP)",
           "status": {
-            "Mistral Enterprise": "Begrenset / delvis dokumentert"
+            "Mistral Enterprise": "Dokumentert tilgang"
           },
-          "assessment": "Mistral MCP-konnektorer, ikke Microsofts federerte konnektorprodukt.",
+          "assessment": "Egne MCP-konnektorer i Vibe Work; ikke Copilot Federated Connectors.",
           "sources": [
             "https://docs.mistral.ai/vibe/work/web/connectors/mcp-connectors",
-            "https://docs.mistral.ai/studio/connectors/providers/microsoft"
+            "https://docs.mistral.ai/studio/connectors/providers/microsoft",
+            "https://docs.mistral.ai/vibe/work/web/connectors"
           ],
           "date": "2026-12-01",
-          "evidence": "Delvis dokumentert; må verifiseres før import"
+          "evidence": "Delvis dokumentert; må verifiseres før import",
+          "review": {
+            "date": "2026-12-01",
+            "reason": "Funksjonell parallell."
+          }
         },
         {
           "id": "8.07",
@@ -3717,14 +3866,18 @@
           "area": "Microsoft-arkitektur og integrasjon",
           "criterion": "SharePoint Advanced Management (SAM)",
           "status": {
-            "Mistral Enterprise": "Separat rettighet / produkt"
+            "Mistral Enterprise": "Dokumentert utilgjengelig"
           },
-          "assessment": "SharePoint Advanced Management krever separat Microsoft-rettighet.",
+          "assessment": "Ingen egen SharePoint Advanced Management-rettighet i denne plattformen.",
           "sources": [
             "https://docs.mistral.ai/studio/connectors/providers/microsoft"
           ],
           "date": "2026-12-01",
-          "evidence": "Navngitt separat produkt eller rettighet; ikke fravær av funksjonell parallell"
+          "evidence": "Navngitt separat produkt eller rettighet; ikke fravær av funksjonell parallell",
+          "review": {
+            "date": "2026-12-01",
+            "reason": "Kriteriet gjelder spesifikk native Microsoft-rettighet; samme avgrensning som de opprinnelige ikke-Microsoft-lisensene."
+          }
         },
         {
           "id": "8.10",
@@ -4194,15 +4347,19 @@
           "area": "Informasjonssikkerhet og styring",
           "criterion": "Felles administrasjon med Microsoft 365",
           "status": {
-            "Mistral Enterprise": "Separat rettighet / produkt"
+            "Mistral Enterprise": "Dokumentert utilgjengelig"
           },
-          "assessment": "Egen Mistral Admin; ikke felles native Microsoft 365-administrasjon.",
+          "assessment": "Egen administrasjonsflate; identitetsintegrasjon er ikke felles native M365-administrasjon.",
           "sources": [
             "https://docs.mistral.ai/admin",
             "https://docs.mistral.ai/studio/connectors/providers/microsoft"
           ],
           "date": "2026-12-01",
-          "evidence": "Navngitt separat produkt eller rettighet; ikke fravær av funksjonell parallell"
+          "evidence": "Navngitt separat produkt eller rettighet; ikke fravær av funksjonell parallell",
+          "review": {
+            "date": "2026-12-01",
+            "reason": "Kriteriet gjelder spesifikk native Microsoft-rettighet; samme avgrensning som de opprinnelige ikke-Microsoft-lisensene."
+          }
         },
         {
           "id": "10.16",
@@ -4752,15 +4909,19 @@
           "area": "Agenter og utvikling",
           "criterion": "Lokale MCP-servere",
           "status": {
-            "Grok Enterprise": "Begrenset / delvis dokumentert"
+            "Grok Enterprise": "Dokumentert konkret begrensning"
           },
-          "assessment": "Lokal MCP via Build; chat krever offentlig tilgjengelig tunnel.",
+          "assessment": "Grok-chat krever offentlig tilgjengelig MCP-endepunkt; lokal server må eksponeres via tunnel. Lokal Build-bruk er en annen arbeidsflate.",
           "sources": [
             "https://docs.x.ai/grok/connectors",
             "https://docs.x.ai/build/features/mcp-servers"
           ],
           "date": "2026-12-01",
-          "evidence": "Delvis dokumentert; må verifiseres før import"
+          "evidence": "Delvis dokumentert; må verifiseres før import",
+          "review": {
+            "date": "2026-12-01",
+            "reason": "Dokumentert transportbegrensning."
+          }
         },
         {
           "id": "3.13",
@@ -5335,12 +5496,16 @@
           "status": {
             "Grok Enterprise": "Dokumentert tilgang"
           },
-          "assessment": "Outlook e-post og kalender via konnektor; ikke innebygd Outlook-Copilot.",
+          "assessment": "Outlook e-post og kalender via konnektorer; administrator må godkjenne tilgang.",
           "sources": [
             "https://docs.x.ai/grok/connectors/outlook"
           ],
           "date": "2026-12-01",
-          "evidence": "Dokumentert funksjon; avtale/policy kan begrense"
+          "evidence": "Dokumentert funksjon; avtale/policy kan begrense",
+          "review": {
+            "date": "2026-12-01",
+            "reason": "Samme funksjonelle konnektorstandard."
+          }
         },
         {
           "id": "6.06",
@@ -5503,14 +5668,18 @@
           "area": "Copilot Studio og agentutvikling",
           "criterion": "Standard harness – agentdialog i M365 (Microsoft-spesifikk)",
           "status": {
-            "Grok Enterprise": "Separat rettighet / produkt"
+            "Grok Enterprise": "Dokumentert utilgjengelig"
           },
-          "assessment": "Microsoft-spesifikk harness følger Microsoft-lisens.",
+          "assessment": "Microsofts native M365-harness følger ikke denne plattformen.",
           "sources": [
             "https://docs.x.ai/grok-bot/microsoft-teams"
           ],
           "date": "2026-12-01",
-          "evidence": "Separat produkt/rettighet; funksjonelle alternativer vurderes separat"
+          "evidence": "Separat produkt/rettighet; funksjonelle alternativer vurderes separat",
+          "review": {
+            "date": "2026-12-01",
+            "reason": "Kriteriet gjelder spesifikk native Microsoft-rettighet; samme avgrensning som de opprinnelige ikke-Microsoft-lisensene."
+          }
         },
         {
           "id": "7.04",
@@ -5575,14 +5744,18 @@
           "area": "Copilot Studio og agentutvikling",
           "criterion": "Studio: Work IQ i egen agent",
           "status": {
-            "Grok Enterprise": "Separat rettighet / produkt"
+            "Grok Enterprise": "Dokumentert utilgjengelig"
           },
-          "assessment": "Work IQ i Studio krever Microsoft-rettighet.",
+          "assessment": "Microsofts innebygde Work IQ i Studio følger ikke denne plattformen.",
           "sources": [
             "https://docs.x.ai/grok-bot/teams-and-enterprises"
           ],
           "date": "2026-12-01",
-          "evidence": "Separat produkt/rettighet; funksjonelle alternativer vurderes separat"
+          "evidence": "Separat produkt/rettighet; funksjonelle alternativer vurderes separat",
+          "review": {
+            "date": "2026-12-01",
+            "reason": "Kriteriet gjelder spesifikk native Microsoft-rettighet; samme avgrensning som de opprinnelige ikke-Microsoft-lisensene."
+          }
         },
         {
           "id": "7.09",
@@ -5694,14 +5867,18 @@
           "area": "Microsoft-arkitektur og integrasjon",
           "criterion": "Work IQ – felles kontekst og verktøylag",
           "status": {
-            "Grok Enterprise": "Separat rettighet / produkt"
+            "Grok Enterprise": "Dokumentert utilgjengelig"
           },
-          "assessment": "Grok-kontekst er ikke Microsoft Work IQ.",
+          "assessment": "Microsofts innebygde Work IQ følger ikke denne plattformen.",
           "sources": [
             "https://docs.x.ai/grok/connectors"
           ],
           "date": "2026-12-01",
-          "evidence": "Separat produkt/rettighet; funksjonelle alternativer vurderes separat"
+          "evidence": "Separat produkt/rettighet; funksjonelle alternativer vurderes separat",
+          "review": {
+            "date": "2026-12-01",
+            "reason": "Kriteriet gjelder spesifikk native Microsoft-rettighet; samme avgrensning som de opprinnelige ikke-Microsoft-lisensene."
+          }
         },
         {
           "id": "8.03",
@@ -5751,14 +5928,18 @@
           "area": "Microsoft-arkitektur og integrasjon",
           "criterion": "Federated Copilot Connectors (MCP)",
           "status": {
-            "Grok Enterprise": "Begrenset / delvis dokumentert"
+            "Grok Enterprise": "Dokumentert tilgang"
           },
-          "assessment": "MCP i Grok; ikke Microsofts federerte Copilot connectors.",
+          "assessment": "Egne MCP-konnektorer kan brukes direkte i Grok-samtaler etter administrativ klargjøring.",
           "sources": [
             "https://docs.x.ai/grok/connectors"
           ],
           "date": "2026-12-01",
-          "evidence": "Delvis dokumentert; må verifiseres før import"
+          "evidence": "Delvis dokumentert; må verifiseres før import",
+          "review": {
+            "date": "2026-12-01",
+            "reason": "Funksjonell parallell."
+          }
         },
         {
           "id": "8.07",
@@ -5795,14 +5976,18 @@
           "area": "Microsoft-arkitektur og integrasjon",
           "criterion": "SharePoint Advanced Management (SAM)",
           "status": {
-            "Grok Enterprise": "Separat rettighet / produkt"
+            "Grok Enterprise": "Dokumentert utilgjengelig"
           },
-          "assessment": "SAM er separat Microsoft-produkt.",
+          "assessment": "Ingen egen SharePoint Advanced Management-rettighet i denne plattformen.",
           "sources": [
             "https://docs.x.ai/grok/connectors/sharepoint"
           ],
           "date": "2026-12-01",
-          "evidence": "Separat produkt/rettighet; funksjonelle alternativer vurderes separat"
+          "evidence": "Separat produkt/rettighet; funksjonelle alternativer vurderes separat",
+          "review": {
+            "date": "2026-12-01",
+            "reason": "Kriteriet gjelder spesifikk native Microsoft-rettighet; samme avgrensning som de opprinnelige ikke-Microsoft-lisensene."
+          }
         },
         {
           "id": "8.10",
@@ -6285,15 +6470,19 @@
           "area": "Informasjonssikkerhet og styring",
           "criterion": "Felles administrasjon med Microsoft 365",
           "status": {
-            "Grok Enterprise": "Begrenset / delvis dokumentert"
+            "Grok Enterprise": "Dokumentert utilgjengelig"
           },
-          "assessment": "SSO-integrasjon, men egen Grok/Cursor-administrasjon.",
+          "assessment": "Egen administrasjonsflate; identitetsintegrasjon er ikke felles native M365-administrasjon.",
           "sources": [
             "https://x.ai/grok/business",
             "https://docs.x.ai/grok-bot/teams-and-enterprises"
           ],
           "date": "2026-12-01",
-          "evidence": "Delvis dokumentert; må verifiseres før import"
+          "evidence": "Delvis dokumentert; må verifiseres før import",
+          "review": {
+            "date": "2026-12-01",
+            "reason": "Kriteriet gjelder spesifikk native Microsoft-rettighet; samme avgrensning som de opprinnelige ikke-Microsoft-lisensene."
+          }
         },
         {
           "id": "10.16",
@@ -6453,13 +6642,17 @@
             "AWS Quick Professional": "Dokumentert tilgang",
             "AWS Quick Enterprise": "Dokumentert tilgang"
           },
-          "assessment": "Fast, Balanced og Smart; ikke identiske med modellspesifikke innsatsnivåer.",
+          "assessment": "Fast, Balanced og Smart; manuell tenkeinnsats i Balanced og Smart. Ikke samme beregningsmengde som andre leverandørers nivåer.",
           "sources": [
             "https://docs.aws.amazon.com/quick/latest/userguide/using-quick-chat.html",
             "https://aws.amazon.com/quick/pricing/"
           ],
           "date": "2026-12-01",
-          "evidence": "Første dokumentgjennomgang; funksjonell parallell er ikke identisk produkt; utgave/policy/avtale må bekreftes."
+          "evidence": "Første dokumentgjennomgang; funksjonell parallell er ikke identisk produkt; utgave/policy/avtale må bekreftes.",
+          "review": {
+            "date": "2026-12-01",
+            "reason": "Manuell kontroll uttrykkelig dokumentert."
+          }
         },
         {
           "id": "1.04",
@@ -6533,17 +6726,21 @@
           "area": "Grunnleggende KI og kunnskapsarbeid",
           "criterion": "Avansert resonnering (se 1a)",
           "status": {
-            "AWS Quick Essentials": "Dokumentert tilgang",
-            "AWS Quick Professional": "Dokumentert tilgang",
-            "AWS Quick Enterprise": "Dokumentert tilgang"
+            "AWS Quick Essentials": "Begrenset / delvis dokumentert",
+            "AWS Quick Professional": "Begrenset / delvis dokumentert",
+            "AWS Quick Enterprise": "Begrenset / delvis dokumentert"
           },
-          "assessment": "Smart-modus; underliggende modell uavklart.",
+          "assessment": "Smart-modus og justerbar tenkeinnsats; eksakt avansert modellfamilie og ruting er ikke bekreftet.",
           "sources": [
             "https://docs.aws.amazon.com/quick/latest/userguide/using-quick-chat.html",
             "https://aws.amazon.com/quick/pricing/"
           ],
           "date": "2026-12-01",
-          "evidence": "Første dokumentgjennomgang; funksjonell parallell er ikke identisk produkt; utgave/policy/avtale må bekreftes."
+          "evidence": "Første dokumentgjennomgang; funksjonell parallell er ikke identisk produkt; utgave/policy/avtale må bekreftes.",
+          "review": {
+            "date": "2026-12-01",
+            "reason": "Samme evidenskrav som rad 1.02; ikke påstå toppmodell."
+          }
         },
         {
           "id": "2.03",
@@ -7246,17 +7443,23 @@
           "area": "Spesialverktøy og Copilot-porteføljen",
           "criterion": "Analyst – avansert analyseagent",
           "status": {
-            "AWS Quick Essentials": "Begrenset / delvis dokumentert",
-            "AWS Quick Professional": "Begrenset / delvis dokumentert",
+            "AWS Quick Essentials": "Dokumentert konkret begrensning",
+            "AWS Quick Professional": "Dokumentert konkret begrensning",
             "AWS Quick Enterprise": "Dokumentert tilgang"
           },
-          "assessment": "Quick-analyse og dashboards; avansert BI-forfatting krever Enterprise. BI-forfatting kun Enterprise; separat avansert analyseagent ikke bekreftet.",
+          "assessment": "Generativ BI og analyse; Enterprise kan opprette avanserte Q&A-emner. Essentials/Professional har analyse med begrensede forfatterrettigheter.",
           "sources": [
             "https://docs.aws.amazon.com/quick/latest/userguide/using-quick-chat.html",
-            "https://aws.amazon.com/quick/pricing/"
+            "https://aws.amazon.com/quick/pricing/",
+            "https://docs.aws.amazon.com/quick/latest/userguide/generative-bi-get-started.html",
+            "https://docs.aws.amazon.com/quick/latest/userguide/user-types.html"
           ],
           "date": "2026-12-01",
-          "evidence": "Første dokumentgjennomgang; funksjonell parallell er ikke identisk produkt; utgave/policy/avtale må bekreftes."
+          "evidence": "Første dokumentgjennomgang; funksjonell parallell er ikke identisk produkt; utgave/policy/avtale må bekreftes.",
+          "review": {
+            "date": "2026-12-01",
+            "reason": "Skille dokumentert utgavebegrensning fra usikkerhet; generell analyse er ikke avhengig av et produkt med navnet Analyst."
+          }
         },
         {
           "id": "5.03",
@@ -7743,16 +7946,20 @@
           "area": "Copilot Studio og agentutvikling",
           "criterion": "Standard harness – agentdialog i M365 (Microsoft-spesifikk)",
           "status": {
-            "AWS Quick Essentials": "Separat rettighet eller produkt",
-            "AWS Quick Professional": "Separat rettighet eller produkt",
-            "AWS Quick Enterprise": "Separat rettighet eller produkt"
+            "AWS Quick Essentials": "Dokumentert utilgjengelig",
+            "AWS Quick Professional": "Dokumentert utilgjengelig",
+            "AWS Quick Enterprise": "Dokumentert utilgjengelig"
           },
-          "assessment": "Microsoft-spesifikk harness, ikke Quick-rettighet.",
+          "assessment": "Microsofts native M365-harness følger ikke denne plattformen.",
           "sources": [
             "https://docs.aws.amazon.com/quick/latest/userguide/extension-access.html"
           ],
           "date": "2026-12-01",
-          "evidence": "Første dokumentgjennomgang; funksjonell parallell er ikke identisk produkt; utgave/policy/avtale må bekreftes."
+          "evidence": "Første dokumentgjennomgang; funksjonell parallell er ikke identisk produkt; utgave/policy/avtale må bekreftes.",
+          "review": {
+            "date": "2026-12-01",
+            "reason": "Kriteriet gjelder spesifikk native Microsoft-rettighet; samme avgrensning som de opprinnelige ikke-Microsoft-lisensene."
+          }
         },
         {
           "id": "7.04",
@@ -7825,17 +8032,21 @@
           "area": "Copilot Studio og agentutvikling",
           "criterion": "Studio: Work IQ i egen agent",
           "status": {
-            "AWS Quick Essentials": "Separat rettighet eller produkt",
-            "AWS Quick Professional": "Separat rettighet eller produkt",
-            "AWS Quick Enterprise": "Separat rettighet eller produkt"
+            "AWS Quick Essentials": "Dokumentert utilgjengelig",
+            "AWS Quick Professional": "Dokumentert utilgjengelig",
+            "AWS Quick Enterprise": "Dokumentert utilgjengelig"
           },
-          "assessment": "Microsoft Work IQ er separat.",
+          "assessment": "Microsofts innebygde Work IQ i Studio følger ikke denne plattformen.",
           "sources": [
             "https://docs.aws.amazon.com/quick/latest/userguide/action-connector-apis-supported-types.html",
             "https://docs.aws.amazon.com/quick/latest/userguide/extension-access.html"
           ],
           "date": "2026-12-01",
-          "evidence": "Første dokumentgjennomgang; funksjonell parallell er ikke identisk produkt; utgave/policy/avtale må bekreftes."
+          "evidence": "Første dokumentgjennomgang; funksjonell parallell er ikke identisk produkt; utgave/policy/avtale må bekreftes.",
+          "review": {
+            "date": "2026-12-01",
+            "reason": "Kriteriet gjelder spesifikk native Microsoft-rettighet; samme avgrensning som de opprinnelige ikke-Microsoft-lisensene."
+          }
         },
         {
           "id": "7.09",
@@ -7958,17 +8169,21 @@
           "area": "Microsoft-arkitektur og integrasjon",
           "criterion": "Work IQ – felles kontekst og verktøylag",
           "status": {
-            "AWS Quick Essentials": "Separat rettighet eller produkt",
-            "AWS Quick Professional": "Separat rettighet eller produkt",
-            "AWS Quick Enterprise": "Separat rettighet eller produkt"
+            "AWS Quick Essentials": "Dokumentert utilgjengelig",
+            "AWS Quick Professional": "Dokumentert utilgjengelig",
+            "AWS Quick Enterprise": "Dokumentert utilgjengelig"
           },
-          "assessment": "Work IQ er Microsoft-tjeneste, ikke Quick.",
+          "assessment": "Microsofts innebygde Work IQ følger ikke denne plattformen.",
           "sources": [
             "https://docs.aws.amazon.com/quick/latest/userguide/action-connector-apis-supported-types.html",
             "https://docs.aws.amazon.com/quick/latest/userguide/extension-access.html"
           ],
           "date": "2026-12-01",
-          "evidence": "Første dokumentgjennomgang; funksjonell parallell er ikke identisk produkt; utgave/policy/avtale må bekreftes."
+          "evidence": "Første dokumentgjennomgang; funksjonell parallell er ikke identisk produkt; utgave/policy/avtale må bekreftes.",
+          "review": {
+            "date": "2026-12-01",
+            "reason": "Kriteriet gjelder spesifikk native Microsoft-rettighet; samme avgrensning som de opprinnelige ikke-Microsoft-lisensene."
+          }
         },
         {
           "id": "8.03",
@@ -8025,16 +8240,21 @@
           "area": "Microsoft-arkitektur og integrasjon",
           "criterion": "Federated Copilot Connectors (MCP)",
           "status": {
-            "AWS Quick Essentials": "Begrenset / delvis dokumentert",
-            "AWS Quick Professional": "Begrenset / delvis dokumentert",
-            "AWS Quick Enterprise": "Begrenset / delvis dokumentert"
+            "AWS Quick Essentials": "Dokumentert tilgang",
+            "AWS Quick Professional": "Dokumentert tilgang",
+            "AWS Quick Enterprise": "Dokumentert tilgang"
           },
-          "assessment": "Ekstern MCP i Quick; ikke Copilot Federated Connectors.",
+          "assessment": "Egne MCP-konnektorer i Quick; ikke Microsofts fødererte konnektorprodukt.",
           "sources": [
-            "https://docs.aws.amazon.com/quick/latest/userguide/mcp-integration.html"
+            "https://docs.aws.amazon.com/quick/latest/userguide/mcp-integration.html",
+            "https://docs.aws.amazon.com/quick/latest/userguide/using-quick-chat.html"
           ],
           "date": "2026-12-01",
-          "evidence": "Første dokumentgjennomgang; funksjonell parallell er ikke identisk produkt; utgave/policy/avtale må bekreftes."
+          "evidence": "Første dokumentgjennomgang; funksjonell parallell er ikke identisk produkt; utgave/policy/avtale må bekreftes.",
+          "review": {
+            "date": "2026-12-01",
+            "reason": "Funksjonell parallell, støttet av eksisterende MCP-vurdering."
+          }
         },
         {
           "id": "8.07",
@@ -8074,16 +8294,20 @@
           "area": "Microsoft-arkitektur og integrasjon",
           "criterion": "SharePoint Advanced Management (SAM)",
           "status": {
-            "AWS Quick Essentials": "Separat rettighet eller produkt",
-            "AWS Quick Professional": "Separat rettighet eller produkt",
-            "AWS Quick Enterprise": "Separat rettighet eller produkt"
+            "AWS Quick Essentials": "Dokumentert utilgjengelig",
+            "AWS Quick Professional": "Dokumentert utilgjengelig",
+            "AWS Quick Enterprise": "Dokumentert utilgjengelig"
           },
-          "assessment": "SharePoint Advanced Management separat.",
+          "assessment": "Ingen egen SharePoint Advanced Management-rettighet i denne plattformen.",
           "sources": [
             "https://docs.aws.amazon.com/quick/latest/userguide/extension-access.html"
           ],
           "date": "2026-12-01",
-          "evidence": "Første dokumentgjennomgang; funksjonell parallell er ikke identisk produkt; utgave/policy/avtale må bekreftes."
+          "evidence": "Første dokumentgjennomgang; funksjonell parallell er ikke identisk produkt; utgave/policy/avtale må bekreftes.",
+          "review": {
+            "date": "2026-12-01",
+            "reason": "Kriteriet gjelder spesifikk native Microsoft-rettighet; samme avgrensning som de opprinnelige ikke-Microsoft-lisensene."
+          }
         },
         {
           "id": "8.10",
@@ -8466,16 +8690,20 @@
           "area": "Informasjonssikkerhet og styring",
           "criterion": "Europeisk modellinferens",
           "status": {
-            "AWS Quick Essentials": "Begrenset / delvis dokumentert",
-            "AWS Quick Professional": "Begrenset / delvis dokumentert",
-            "AWS Quick Enterprise": "Begrenset / delvis dokumentert"
+            "AWS Quick Essentials": "Dokumentert konkret begrensning",
+            "AWS Quick Professional": "Dokumentert konkret begrensning",
+            "AWS Quick Enterprise": "Dokumentert konkret begrensning"
           },
-          "assessment": "Europeisk geografisk inferens for støttede funksjoner; web og eksterne verktøy må vurderes.",
+          "assessment": "Geografisk europeisk kryssregion-inferens for støttede funksjoner; loggene identifiserer ikke faktisk inferensregion. Kontroller nettsøk og eksterne tjenester.",
           "sources": [
             "https://docs.aws.amazon.com/quick/latest/userguide/regions.html"
           ],
           "date": "2026-12-01",
-          "evidence": "Første dokumentgjennomgang; funksjonell parallell er ikke identisk produkt; utgave/policy/avtale må bekreftes."
+          "evidence": "Første dokumentgjennomgang; funksjonell parallell er ikke identisk produkt; utgave/policy/avtale må bekreftes.",
+          "review": {
+            "date": "2026-12-01",
+            "reason": "Dokumentert geografisk og funksjonell avgrensning."
+          }
         },
         {
           "id": "10.07",
@@ -8614,16 +8842,20 @@
           "area": "Informasjonssikkerhet og styring",
           "criterion": "Felles administrasjon med Microsoft 365",
           "status": {
-            "AWS Quick Essentials": "Separat rettighet eller produkt",
-            "AWS Quick Professional": "Separat rettighet eller produkt",
-            "AWS Quick Enterprise": "Separat rettighet eller produkt"
+            "AWS Quick Essentials": "Dokumentert utilgjengelig",
+            "AWS Quick Professional": "Dokumentert utilgjengelig",
+            "AWS Quick Enterprise": "Dokumentert utilgjengelig"
           },
-          "assessment": "Quick administreres separat fra Microsoft 365.",
+          "assessment": "Egen administrasjonsflate; identitetsintegrasjon er ikke felles native M365-administrasjon.",
           "sources": [
             "https://docs.aws.amazon.com/quick/latest/userguide/extension-access.html"
           ],
           "date": "2026-12-01",
-          "evidence": "Første dokumentgjennomgang; funksjonell parallell er ikke identisk produkt; utgave/policy/avtale må bekreftes."
+          "evidence": "Første dokumentgjennomgang; funksjonell parallell er ikke identisk produkt; utgave/policy/avtale må bekreftes.",
+          "review": {
+            "date": "2026-12-01",
+            "reason": "Kriteriet gjelder spesifikk native Microsoft-rettighet; samme avgrensning som de opprinnelige ikke-Microsoft-lisensene."
+          }
         },
         {
           "id": "10.16",
@@ -9740,15 +9972,19 @@
           "area": "Microsoft 365 – arbeidsflater",
           "criterion": "Outlook – e-post, tråder, kalender og møteplanlegging",
           "status": {
-            "Cohere North": "Separat rettighet eller produkt"
+            "Cohere North": "Begrenset / delvis dokumentert"
           },
-          "assessment": "Outlook/Exchange-konnektor finnes; innebygd Outlook-KI krever egen Microsoft-rettighet.",
+          "assessment": "Outlook/Exchange-konnektor er dokumentert; full kalender- og møteplanlegging er ikke verifisert.",
           "sources": [
             "https://cohere.com/blog/introducing-north-2",
             "https://cohere.com/north/automations"
           ],
           "date": "2026-12-01",
-          "evidence": "Separat produkt eller rettighet; ikke bekreftet inkludert"
+          "evidence": "Separat produkt eller rettighet; ikke bekreftet inkludert",
+          "review": {
+            "date": "2026-12-01",
+            "reason": "Ikke separat Microsoft-rettighet for selve konnektorfunksjonen; delvis dokumentert omfang."
+          }
         },
         {
           "id": "6.06",
@@ -9860,15 +10096,20 @@
           "area": "Microsoft 365 – arbeidsflater",
           "criterion": "OneDrive – filer og arbeidskontekst",
           "status": {
-            "Cohere North": "Separat rettighet eller produkt"
+            "Cohere North": "Dokumentert tilgang"
           },
-          "assessment": "OneDrive-konnektor finnes; innebygd Microsoft-KI er separat.",
+          "assessment": "OneDrive-konnektor gir tilgang til filer etter kildetillatelser; ikke native Copilot.",
           "sources": [
             "https://cohere.com/blog/introducing-north-2",
-            "https://cohere.com/north/automations"
+            "https://cohere.com/north/automations",
+            "https://cohere.com/north/libraries"
           ],
           "date": "2026-12-01",
-          "evidence": "Separat produkt eller rettighet; ikke bekreftet inkludert"
+          "evidence": "Separat produkt eller rettighet; ikke bekreftet inkludert",
+          "review": {
+            "date": "2026-12-01",
+            "reason": "Konsistent med dokumentert OneDrive-tilgang i rad 4.01."
+          }
         },
         {
           "id": "6.14",
@@ -9890,15 +10131,20 @@
           "area": "Copilot Studio og agentutvikling",
           "criterion": "Agent Builder – enkle deklarative agenter",
           "status": {
-            "Cohere North": "Separat rettighet eller produkt"
+            "Cohere North": "Dokumentert tilgang"
           },
-          "assessment": "Microsoft-spesifikk arbeidsflate, tjeneste eller SDK: krever egne rettigheter. North-integrasjon eller funksjonell analog er ikke inkludert Microsoft-lisens.",
+          "assessment": "Egne agenter i North Agent Studio; ikke Microsoft Agent Builder.",
           "sources": [
             "https://cohere.com/blog/introducing-north-2",
-            "https://cohere.com/pricing"
+            "https://cohere.com/pricing",
+            "https://docs.cohere.com/docs/welcome"
           ],
           "date": "2026-12-01",
-          "evidence": "Separat produkt eller rettighet; ikke bekreftet inkludert"
+          "evidence": "Separat produkt eller rettighet; ikke bekreftet inkludert",
+          "review": {
+            "date": "2026-12-01",
+            "reason": "Dokumentert funksjonell parallell."
+          }
         },
         {
           "id": "7.02",
@@ -9920,15 +10166,19 @@
           "area": "Copilot Studio og agentutvikling",
           "criterion": "Standard harness – agentdialog i M365 (Microsoft-spesifikk)",
           "status": {
-            "Cohere North": "Separat rettighet eller produkt"
+            "Cohere North": "Dokumentert utilgjengelig"
           },
-          "assessment": "Microsoft-spesifikk arbeidsflate, tjeneste eller SDK: krever egne rettigheter. North-integrasjon eller funksjonell analog er ikke inkludert Microsoft-lisens.",
+          "assessment": "Microsofts native M365-harness følger ikke denne plattformen.",
           "sources": [
             "https://cohere.com/blog/introducing-north-2",
             "https://cohere.com/pricing"
           ],
           "date": "2026-12-01",
-          "evidence": "Separat produkt eller rettighet; ikke bekreftet inkludert"
+          "evidence": "Separat produkt eller rettighet; ikke bekreftet inkludert",
+          "review": {
+            "date": "2026-12-01",
+            "reason": "Kriteriet gjelder spesifikk native Microsoft-rettighet; samme avgrensning som de opprinnelige ikke-Microsoft-lisensene."
+          }
         },
         {
           "id": "7.04",
@@ -9995,15 +10245,19 @@
           "area": "Copilot Studio og agentutvikling",
           "criterion": "Studio: Work IQ i egen agent",
           "status": {
-            "Cohere North": "Separat rettighet eller produkt"
+            "Cohere North": "Dokumentert utilgjengelig"
           },
-          "assessment": "Microsoft-spesifikk arbeidsflate, tjeneste eller SDK: krever egne rettigheter. North-integrasjon eller funksjonell analog er ikke inkludert Microsoft-lisens.",
+          "assessment": "Microsofts innebygde Work IQ i Studio følger ikke denne plattformen.",
           "sources": [
             "https://cohere.com/blog/introducing-north-2",
             "https://cohere.com/pricing"
           ],
           "date": "2026-12-01",
-          "evidence": "Separat produkt eller rettighet; ikke bekreftet inkludert"
+          "evidence": "Separat produkt eller rettighet; ikke bekreftet inkludert",
+          "review": {
+            "date": "2026-12-01",
+            "reason": "Kriteriet gjelder spesifikk native Microsoft-rettighet; samme avgrensning som de opprinnelige ikke-Microsoft-lisensene."
+          }
         },
         {
           "id": "7.09",
@@ -10115,15 +10369,19 @@
           "area": "Microsoft-arkitektur og integrasjon",
           "criterion": "Work IQ – felles kontekst og verktøylag",
           "status": {
-            "Cohere North": "Separat rettighet eller produkt"
+            "Cohere North": "Dokumentert utilgjengelig"
           },
-          "assessment": "Microsoft-spesifikk arbeidsflate, tjeneste eller SDK: krever egne rettigheter. North-integrasjon eller funksjonell analog er ikke inkludert Microsoft-lisens.",
+          "assessment": "Microsofts innebygde Work IQ følger ikke denne plattformen.",
           "sources": [
             "https://cohere.com/blog/introducing-north-2",
             "https://cohere.com/pricing"
           ],
           "date": "2026-12-01",
-          "evidence": "Separat produkt eller rettighet; ikke bekreftet inkludert"
+          "evidence": "Separat produkt eller rettighet; ikke bekreftet inkludert",
+          "review": {
+            "date": "2026-12-01",
+            "reason": "Kriteriet gjelder spesifikk native Microsoft-rettighet; samme avgrensning som de opprinnelige ikke-Microsoft-lisensene."
+          }
         },
         {
           "id": "8.03",
@@ -10145,45 +10403,60 @@
           "area": "Microsoft-arkitektur og integrasjon",
           "criterion": "Semantisk indeks og Copilot Search",
           "status": {
-            "Cohere North": "Separat rettighet eller produkt"
+            "Cohere North": "Dokumentert tilgang"
           },
-          "assessment": "Microsoft-spesifikk arbeidsflate, tjeneste eller SDK: krever egne rettigheter. North-integrasjon eller funksjonell analog er ikke inkludert Microsoft-lisens.",
+          "assessment": "North støtter virksomhetssøk i tilkoblede dokumenter og data; ikke Copilot Search.",
           "sources": [
             "https://cohere.com/blog/introducing-north-2",
-            "https://cohere.com/pricing"
+            "https://cohere.com/pricing",
+            "https://docs.cohere.com/docs/welcome"
           ],
           "date": "2026-12-01",
-          "evidence": "Separat produkt eller rettighet; ikke bekreftet inkludert"
+          "evidence": "Separat produkt eller rettighet; ikke bekreftet inkludert",
+          "review": {
+            "date": "2026-12-01",
+            "reason": "Dokumentert funksjonell parallell."
+          }
         },
         {
           "id": "8.05",
           "area": "Microsoft-arkitektur og integrasjon",
           "criterion": "Synced Copilot Connectors / Graph connectors",
           "status": {
-            "Cohere North": "Separat rettighet eller produkt"
+            "Cohere North": "Dokumentert tilgang"
           },
-          "assessment": "Microsoft-spesifikk arbeidsflate, tjeneste eller SDK: krever egne rettigheter. North-integrasjon eller funksjonell analog er ikke inkludert Microsoft-lisens.",
+          "assessment": "Synkroniserte dokumentbibliotek med kildebaserte rettigheter; ikke Microsoft Graph connectors.",
           "sources": [
             "https://cohere.com/blog/introducing-north-2",
-            "https://cohere.com/pricing"
+            "https://cohere.com/pricing",
+            "https://cohere.com/north/libraries"
           ],
           "date": "2026-12-01",
-          "evidence": "Separat produkt eller rettighet; ikke bekreftet inkludert"
+          "evidence": "Separat produkt eller rettighet; ikke bekreftet inkludert",
+          "review": {
+            "date": "2026-12-01",
+            "reason": "Konsistent med rad 4.07."
+          }
         },
         {
           "id": "8.06",
           "area": "Microsoft-arkitektur og integrasjon",
           "criterion": "Federated Copilot Connectors (MCP)",
           "status": {
-            "Cohere North": "Separat rettighet eller produkt"
+            "Cohere North": "Dokumentert tilgang"
           },
-          "assessment": "Microsoft-spesifikk arbeidsflate, tjeneste eller SDK: krever egne rettigheter. North-integrasjon eller funksjonell analog er ikke inkludert Microsoft-lisens.",
+          "assessment": "MCP-integrasjoner er dokumentert i Norths agentmiljø; ordinær chat uten agent er fortsatt uavklart (se 3.08–3.09).",
           "sources": [
             "https://cohere.com/blog/introducing-north-2",
-            "https://cohere.com/pricing"
+            "https://cohere.com/pricing",
+            "https://docs.cohere.com/docs/welcome"
           ],
           "date": "2026-12-01",
-          "evidence": "Separat produkt eller rettighet; ikke bekreftet inkludert"
+          "evidence": "Separat produkt eller rettighet; ikke bekreftet inkludert",
+          "review": {
+            "date": "2026-12-01",
+            "reason": "Funksjonell parallell uten å påstå direkte chatstøtte."
+          }
         },
         {
           "id": "8.07",
@@ -10220,15 +10493,19 @@
           "area": "Microsoft-arkitektur og integrasjon",
           "criterion": "SharePoint Advanced Management (SAM)",
           "status": {
-            "Cohere North": "Separat rettighet eller produkt"
+            "Cohere North": "Dokumentert utilgjengelig"
           },
-          "assessment": "Microsoft-spesifikk arbeidsflate, tjeneste eller SDK: krever egne rettigheter. North-integrasjon eller funksjonell analog er ikke inkludert Microsoft-lisens.",
+          "assessment": "Ingen egen SharePoint Advanced Management-rettighet i denne plattformen.",
           "sources": [
             "https://cohere.com/blog/introducing-north-2",
             "https://cohere.com/pricing"
           ],
           "date": "2026-12-01",
-          "evidence": "Separat produkt eller rettighet; ikke bekreftet inkludert"
+          "evidence": "Separat produkt eller rettighet; ikke bekreftet inkludert",
+          "review": {
+            "date": "2026-12-01",
+            "reason": "Kriteriet gjelder spesifikk native Microsoft-rettighet; samme avgrensning som de opprinnelige ikke-Microsoft-lisensene."
+          }
         },
         {
           "id": "8.10",
@@ -10250,15 +10527,19 @@
           "area": "Microsoft-arkitektur og integrasjon",
           "criterion": "Viva Insights / Copilot Dashboard / Analytics",
           "status": {
-            "Cohere North": "Separat rettighet eller produkt"
+            "Cohere North": "Dokumentert tilgang"
           },
-          "assessment": "Microsoft-spesifikk arbeidsflate, tjeneste eller SDK: krever egne rettigheter. North-integrasjon eller funksjonell analog er ikke inkludert Microsoft-lisens.",
+          "assessment": "North Admin tilbyr egen bruksstatistikk; ikke Microsoft Viva/Copilot Dashboard.",
           "sources": [
             "https://cohere.com/blog/introducing-north-2",
             "https://cohere.com/pricing"
           ],
           "date": "2026-12-01",
-          "evidence": "Separat produkt eller rettighet; ikke bekreftet inkludert"
+          "evidence": "Separat produkt eller rettighet; ikke bekreftet inkludert",
+          "review": {
+            "date": "2026-12-01",
+            "reason": "Konsistent med rad 10.14 og opprinnelige kolonner."
+          }
         },
         {
           "id": "8.12",
@@ -10710,14 +10991,18 @@
           "area": "Informasjonssikkerhet og styring",
           "criterion": "Felles administrasjon med Microsoft 365",
           "status": {
-            "Cohere North": "Separat rettighet eller produkt"
+            "Cohere North": "Dokumentert utilgjengelig"
           },
-          "assessment": "North Admin er separat fra Microsoft 365-administrasjon.",
+          "assessment": "Egen administrasjonsflate; identitetsintegrasjon er ikke felles native M365-administrasjon.",
           "sources": [
             "https://cohere.com/blog/introducing-north-2"
           ],
           "date": "2026-12-01",
-          "evidence": "Separat produkt eller rettighet; ikke bekreftet inkludert"
+          "evidence": "Separat produkt eller rettighet; ikke bekreftet inkludert",
+          "review": {
+            "date": "2026-12-01",
+            "reason": "Kriteriet gjelder spesifikk native Microsoft-rettighet; samme avgrensning som de opprinnelige ikke-Microsoft-lisensene."
+          }
         },
         {
           "id": "10.16",
@@ -10824,5 +11109,11 @@
         }
       ]
     }
-  ]
+  ],
+  "review": {
+    "date": "2026-12-01",
+    "scope": "Structural checks of all 705 records; cross-criterion and cross-supplier consistency review, targeted primary-document checks; not independent verification of every contractual entitlement.",
+    "changes": 63,
+    "legacy": "Original four columns retained as dated baseline; not independently re-audited in this expansion."
+  }
 }
