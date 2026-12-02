@@ -114,12 +114,14 @@ def show_platforms():
     if any(e in selected for e in additions):
         st.caption('Nye kolonner: foreløpige produktvurderinger med kildehenvisninger. Gult betyr dokumentert konkret begrensning; ufullstendig dokumentasjon vises grått. Funksjonelle paralleller teller når raden gjelder en generell funksjon; native Microsoft-rettigheter og integrasjoner må skilles. Avtale, region og administratorinnstillinger må kontrolleres.')
     st.markdown('Grønt = tilgang (også ved forbruksbetaling); gult = konkret begrensning; oransje = separat rettighet; rødt = ikke tilgjengelig; grått = utilstrekkelig dokumentert. Produktorganisering og pris påvirker ikke tilgangsfargen.')
-    query=st.text_input('Søk på funksjon eller produkt (valgfritt)').strip().lower()
-    chosen=st.multiselect('Temaområder', [t['title'] for t in data['tables']],default=[t['title'] for t in data['tables']])
+    query=st.text_input('Søk på funksjon eller produkt (valgfritt)',key='access_query').strip().lower()
+    chosen=st.multiselect('Temaområder', [t['title'] for t in data['tables']],default=[t['title'] for t in data['tables']],key='access_areas')
+    report_sections=[]
     for t in data['tables']:
         if t['title'] not in chosen: continue
         rows=select_columns(t, selected); found=[r for r in rows[1:] if not query or any(query in c['text'].lower() for c in r)]
         if not found: continue
+        report_sections.append((t['title'],[rows[0],*found]))
         st.subheader(t['title'])
         # HTML values are escaped, colors restricted to fixed hex strings.
         def cell(c,tag):
@@ -135,3 +137,8 @@ def show_platforms():
         table='<div style="overflow-x:auto"><table style="border-collapse:collapse;width:100%;font-size:14px"><thead><tr>'+''.join(cell(c,'th') for c in rows[0])+'</tr></thead><tbody>'+''.join('<tr>'+''.join(cell(c,'td') for c in r)+'</tr>' for r in found)+'</tbody></table></div>'
         st.markdown(table,unsafe_allow_html=True)
     st.markdown('**Kilder for videre kontroll:** [Microsoft Copilot](https://learn.microsoft.com/en-us/microsoft-365/copilot/copilot-overview) · [Copilot Studio](https://learn.microsoft.com/en-us/microsoft-copilot-studio/) · [OpenAI Enterprise](https://openai.com/business/pricing/) · [Claude Enterprise](https://claude.com/pricing)')
+
+    from reports import report_download
+    report_download("Funksjonstilgang og arkitektur",
+        {"Lisenser":", ".join(selected),"Temaområder":", ".join(chosen),"Søk":query or "Alle"},
+        report_sections,["Grønt = tilgang; gult = dokumentert begrensning; oransje = separat rettighet; rødt = dokumentert utilgjengelig; grått = utilstrekkelig dokumentert.","Dokumentgjennomgang 29.11–01.12.2026. Avtale, region og administratorinnstillinger må kontrolleres."])
