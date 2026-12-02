@@ -24,6 +24,21 @@ def credits_at(x, values):
     i = next((i for i in range(3) if x <= NODES[i+1]),2)
     return ys[i] + (ys[i+1]-ys[i])*(x-NODES[i])/(NODES[i+1]-NODES[i])
 
+def purchased_seats(alloc):
+    """Explicit seat entitlement counts; legacy allocation maps imply one seat per active user."""
+    return dict(alloc["_purchased_seats"]) if "_purchased_seats" in alloc else {
+        p: sum(alloc[g].get(p,0) for g in GROUPS) for p in PLATFORMS}
+
+def with_purchased(alloc, seats, workforce):
+    """One main platform per employee, including inactive purchased seats."""
+    if set(seats) != set(PLATFORMS) or any(type(n) is not int or n < 0 for n in seats.values()):
+        raise ValueError("Kjøpte seter må være ikke-negative heltall per plattform.")
+    if sum(seats.values()) != workforce:
+        raise ValueError("Hovedlisensene må dekke antall ansatte nøyaktig.")
+    if any(sum(alloc[g].get(p,0) for g in GROUPS) > seats[p] for p in PLATFORMS):
+        raise ValueError("Aktive brukere på en plattform overstiger kjøpte seter.")
+    return {**alloc, "_purchased_seats":dict(seats)}
+
 def allocations(cfg):
     def make(p, target):
         return {g:{q: cfg['counts'][g] if q==(PLATFORMS[0] if target and g=='Tekst' else p) else 0 for q in PLATFORMS} for g in GROUPS}
@@ -31,6 +46,17 @@ def allocations(cfg):
     for p, short in zip(PLATFORMS[1:],('Premium','Claude','ChatGPT')):
         out[f'{short} – alle']=make(p,False)
         out[f'Basic + {short} – spesialister']=make(p,True)
+    if 'workforce' in cfg:
+        workforce=cfg['workforce']
+        if workforce < sum(cfg['counts'].values()): raise ValueError("Aktive brukere overstiger antall ansatte.")
+        for name,a in list(out.items()):
+            seats=purchased_seats(a)
+            inactive=workforce-sum(cfg['counts'].values())
+            # All-user strategies purchase for the entire workforce; targeted ones
+            # reserve advanced seats for active specialists and Basic for everyone else.
+            p=next((p for p,short in zip(PLATFORMS[1:],('Premium','Claude','ChatGPT')) if name==f'{short} – alle'),PLATFORMS[0])
+            seats[p]+=inactive
+            out[name]=with_purchased(a,seats,workforce)
     return out
 
 def seat_nok(cfg,p):
@@ -38,13 +64,17 @@ def seat_nok(cfg,p):
 
 def cost(cfg, alloc, factors):
     result = {'Fast tilgang':0., 'Fast plattformdrift':0., **{g:0. for g in GROUPS}}
-    platform_used=set()
+    explicit="_purchased_seats" in alloc
+    seats=purchased_seats(alloc)
+    platform_used={p for p,n in seats.items() if n>0} if explicit else set()
+    if explicit:
+        result['Fast tilgang']=sum(12*n*seat_nok(cfg,p) for p,n in seats.items())
     for g in GROUPS:
         x=factors[g]
         for p,n in alloc[g].items():
             if not n: continue
             platform_used.add(p)
-            result['Fast tilgang'] += 12*n*seat_nok(cfg,p)
+            if not explicit: result['Fast tilgang'] += 12*n*seat_nok(cfg,p)
             if p in cfg['credits']:
                 monthly=credits_at(x,cfg['credits'][p][g])*cfg['credit_usd']*cfg['fx']
             elif cfg['token_billing'][p]:
