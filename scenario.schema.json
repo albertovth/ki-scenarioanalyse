@@ -1,0 +1,1958 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "KI-scenario v1",
+  "type": "object",
+  "properties": {
+    "schema_version": {
+      "const": 1
+    },
+    "scenario_id": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 120
+    },
+    "app_version": {
+      "type": "string"
+    },
+    "data_version": {
+      "type": "string"
+    },
+    "inputs": {
+      "type": "object",
+      "properties": {
+        "page": {
+          "enum": [
+            "Modellkapasitet og vekter",
+            "Modellporteføljer",
+            "Funksjonstilgang og arkitektur",
+            "Kostnadssimulering"
+          ]
+        },
+        "benchmark": {
+          "type": "object",
+          "properties": {
+            "preset": {
+              "enum": [
+                "Balansert",
+                "Tekst og utredning",
+                "Analyse",
+                "Utvikling",
+                "Abstrakt resonnering",
+                "Agentoppgaver"
+              ]
+            },
+            "base_weights": {
+              "type": "object",
+              "properties": {
+                "agent": {
+                  "type": "integer",
+                  "minimum": 0,
+                  "maximum": 100
+                },
+                "chat": {
+                  "type": "integer",
+                  "minimum": 0,
+                  "maximum": 100
+                },
+                "text": {
+                  "type": "integer",
+                  "minimum": 0,
+                  "maximum": 100
+                },
+                "arc2": {
+                  "type": "integer",
+                  "minimum": 0,
+                  "maximum": 100
+                },
+                "gpqa": {
+                  "type": "integer",
+                  "minimum": 0,
+                  "maximum": 100
+                },
+                "math": {
+                  "type": "integer",
+                  "minimum": 0,
+                  "maximum": 100
+                },
+                "aime": {
+                  "type": "integer",
+                  "minimum": 0,
+                  "maximum": 100
+                },
+                "webdev": {
+                  "type": "integer",
+                  "minimum": 0,
+                  "maximum": 100
+                },
+                "fact": {
+                  "type": "integer",
+                  "minimum": 0,
+                  "maximum": 100
+                }
+              },
+              "required": [
+                "agent",
+                "chat",
+                "text",
+                "arc2",
+                "gpqa",
+                "math",
+                "aime",
+                "webdev",
+                "fact"
+              ],
+              "additionalProperties": false
+            },
+            "harness_factors": {
+              "type": "object",
+              "properties": {
+                "Modellnær": {
+                  "enum": [
+                    0,
+                    0.1,
+                    0.2,
+                    0.3,
+                    0.4,
+                    0.5,
+                    0.6,
+                    0.7,
+                    0.8,
+                    0.9,
+                    1,
+                    1.1,
+                    1.2,
+                    1.3,
+                    1.4,
+                    1.5,
+                    1.6,
+                    1.7,
+                    1.8,
+                    1.9,
+                    2
+                  ]
+                },
+                "Verktøystøttet": {
+                  "enum": [
+                    0,
+                    0.1,
+                    0.2,
+                    0.3,
+                    0.4,
+                    0.5,
+                    0.6,
+                    0.7,
+                    0.8,
+                    0.9,
+                    1,
+                    1.1,
+                    1.2,
+                    1.3,
+                    1.4,
+                    1.5,
+                    1.6,
+                    1.7,
+                    1.8,
+                    1.9,
+                    2
+                  ]
+                },
+                "Interaktiv / brukerpreferanse": {
+                  "enum": [
+                    0,
+                    0.1,
+                    0.2,
+                    0.3,
+                    0.4,
+                    0.5,
+                    0.6,
+                    0.7,
+                    0.8,
+                    0.9,
+                    1,
+                    1.1,
+                    1.2,
+                    1.3,
+                    1.4,
+                    1.5,
+                    1.6,
+                    1.7,
+                    1.8,
+                    1.9,
+                    2
+                  ]
+                },
+                "Agentbasert": {
+                  "enum": [
+                    0,
+                    0.1,
+                    0.2,
+                    0.3,
+                    0.4,
+                    0.5,
+                    0.6,
+                    0.7,
+                    0.8,
+                    0.9,
+                    1,
+                    1.1,
+                    1.2,
+                    1.3,
+                    1.4,
+                    1.5,
+                    1.6,
+                    1.7,
+                    1.8,
+                    1.9,
+                    2
+                  ]
+                }
+              },
+              "required": [
+                "Modellnær",
+                "Verktøystøttet",
+                "Interaktiv / brukerpreferanse",
+                "Agentbasert"
+              ],
+              "additionalProperties": false
+            },
+            "models": {
+              "type": "array",
+              "items": {
+                "type": "string",
+                "minLength": 1
+              },
+              "uniqueItems": true
+            },
+            "detail": {
+              "enum": [
+                "agent",
+                "chat",
+                "text",
+                "arc2",
+                "gpqa",
+                "math",
+                "aime",
+                "webdev",
+                "fact"
+              ]
+            },
+            "values": {
+              "type": "object",
+              "properties": {
+                "agent": {
+                  "type": "object",
+                  "additionalProperties": {
+                    "type": "number",
+                    "minimum": 0,
+                    "maximum": 1000000000000
+                  }
+                },
+                "chat": {
+                  "type": "object",
+                  "additionalProperties": {
+                    "type": "number",
+                    "minimum": 0,
+                    "maximum": 1000000000000
+                  }
+                },
+                "text": {
+                  "type": "object",
+                  "additionalProperties": {
+                    "type": "number",
+                    "minimum": 0,
+                    "maximum": 1000000000000
+                  }
+                },
+                "arc2": {
+                  "type": "object",
+                  "additionalProperties": {
+                    "type": "number",
+                    "minimum": 0,
+                    "maximum": 1000000000000
+                  }
+                },
+                "gpqa": {
+                  "type": "object",
+                  "additionalProperties": {
+                    "type": "number",
+                    "minimum": 0,
+                    "maximum": 1000000000000
+                  }
+                },
+                "math": {
+                  "type": "object",
+                  "additionalProperties": {
+                    "type": "number",
+                    "minimum": 0,
+                    "maximum": 1000000000000
+                  }
+                },
+                "aime": {
+                  "type": "object",
+                  "additionalProperties": {
+                    "type": "number",
+                    "minimum": 0,
+                    "maximum": 1000000000000
+                  }
+                },
+                "webdev": {
+                  "type": "object",
+                  "additionalProperties": {
+                    "type": "number",
+                    "minimum": 0,
+                    "maximum": 1000000000000
+                  }
+                },
+                "fact": {
+                  "type": "object",
+                  "additionalProperties": {
+                    "type": "number",
+                    "minimum": 0,
+                    "maximum": 1000000000000
+                  }
+                }
+              },
+              "required": [
+                "agent",
+                "chat",
+                "text",
+                "arc2",
+                "gpqa",
+                "math",
+                "aime",
+                "webdev",
+                "fact"
+              ],
+              "additionalProperties": false
+            },
+            "user_edits": {
+              "type": "string"
+            }
+          },
+          "required": [
+            "preset",
+            "base_weights",
+            "harness_factors",
+            "models",
+            "detail",
+            "values",
+            "user_edits"
+          ],
+          "additionalProperties": false
+        },
+        "portfolio": {
+          "type": "object",
+          "properties": {
+            "include_gemini": {
+              "type": "boolean"
+            },
+            "choices": {
+              "type": "object",
+              "properties": {
+                "Copilot Basic": {
+                  "type": "array",
+                  "items": {
+                    "type": "string",
+                    "minLength": 1
+                  },
+                  "uniqueItems": true
+                },
+                "Copilot Premium": {
+                  "type": "array",
+                  "items": {
+                    "type": "string",
+                    "minLength": 1
+                  },
+                  "uniqueItems": true
+                },
+                "Claude Enterprise": {
+                  "type": "array",
+                  "items": {
+                    "type": "string",
+                    "minLength": 1
+                  },
+                  "uniqueItems": true
+                },
+                "ChatGPT Enterprise": {
+                  "type": "array",
+                  "items": {
+                    "type": "string",
+                    "minLength": 1
+                  },
+                  "uniqueItems": true
+                },
+                "Gemini Enterprise (Standard / Plus)": {
+                  "type": "array",
+                  "items": {
+                    "type": "string",
+                    "minLength": 1
+                  },
+                  "uniqueItems": true
+                }
+              },
+              "required": [
+                "Copilot Basic",
+                "Copilot Premium",
+                "Claude Enterprise",
+                "ChatGPT Enterprise",
+                "Gemini Enterprise (Standard / Plus)"
+              ],
+              "additionalProperties": false
+            },
+            "show_bounds": {
+              "type": "boolean"
+            },
+            "detail": {
+              "type": "string"
+            }
+          },
+          "required": [
+            "include_gemini",
+            "choices",
+            "show_bounds",
+            "detail"
+          ],
+          "additionalProperties": false
+        },
+        "access": {
+          "type": "object",
+          "properties": {
+            "licenses": {
+              "type": "array",
+              "items": {
+                "enum": [
+                  "ChatGPT Enterprise",
+                  "Claude Enterprise",
+                  "Copilot Basic",
+                  "Copilot Premium",
+                  "Gemini Enterprise Standard",
+                  "Gemini Enterprise Plus",
+                  "Mistral Enterprise",
+                  "Grok Enterprise",
+                  "AWS Quick Essentials",
+                  "AWS Quick Professional",
+                  "AWS Quick Enterprise",
+                  "Cohere North"
+                ]
+              },
+              "uniqueItems": true
+            },
+            "areas": {
+              "type": "array",
+              "items": {
+                "enum": [
+                  "Modelltilgang og resonnering",
+                  "Grunnleggende KI og kunnskapsarbeid",
+                  "Agenter og utvikling",
+                  "Konnektorer, MCP og virksomhetsdata",
+                  "Spesialverktøy og Copilot-porteføljen",
+                  "Microsoft 365 – arbeidsflater",
+                  "Copilot Studio og agentutvikling",
+                  "Microsoft-arkitektur og integrasjon",
+                  "Power Platform, Azure og separate produkter",
+                  "Informasjonssikkerhet og styring",
+                  "Prismodeller og avtaleforhold"
+                ]
+              },
+              "uniqueItems": true
+            },
+            "query": {
+              "type": "string"
+            }
+          },
+          "required": [
+            "licenses",
+            "areas",
+            "query"
+          ],
+          "additionalProperties": false
+        },
+        "cost": {
+          "type": "object",
+          "properties": {
+            "config": {
+              "type": "object",
+              "properties": {
+                "counts": {
+                  "type": "object",
+                  "properties": {
+                    "Tekst": {
+                      "type": "integer",
+                      "minimum": 0,
+                      "maximum": 1000000000
+                    },
+                    "Analyse": {
+                      "type": "integer",
+                      "minimum": 0,
+                      "maximum": 1000000000
+                    },
+                    "Utvikling": {
+                      "type": "integer",
+                      "minimum": 0,
+                      "maximum": 1000000000
+                    }
+                  },
+                  "required": [
+                    "Tekst",
+                    "Analyse",
+                    "Utvikling"
+                  ],
+                  "additionalProperties": false
+                },
+                "workforce": {
+                  "type": "integer",
+                  "minimum": 0,
+                  "maximum": 1000000000
+                },
+                "fx": {
+                  "type": "number",
+                  "minimum": 0.01,
+                  "maximum": 1000000000000
+                },
+                "seats": {
+                  "type": "object",
+                  "properties": {
+                    "Copilot Basic": {
+                      "type": "number",
+                      "minimum": 0,
+                      "maximum": 1000000000000
+                    },
+                    "Copilot Premium": {
+                      "type": "number",
+                      "minimum": 0,
+                      "maximum": 1000000000000
+                    },
+                    "Claude Enterprise": {
+                      "type": "number",
+                      "minimum": 0,
+                      "maximum": 1000000000000
+                    },
+                    "ChatGPT Enterprise": {
+                      "type": "number",
+                      "minimum": 0,
+                      "maximum": 1000000000000
+                    }
+                  },
+                  "required": [
+                    "Copilot Basic",
+                    "Copilot Premium",
+                    "Claude Enterprise",
+                    "ChatGPT Enterprise"
+                  ],
+                  "additionalProperties": false
+                },
+                "seat_currency": {
+                  "type": "object",
+                  "properties": {
+                    "Copilot Basic": {
+                      "enum": [
+                        "NOK",
+                        "USD"
+                      ]
+                    },
+                    "Copilot Premium": {
+                      "enum": [
+                        "NOK",
+                        "USD"
+                      ]
+                    },
+                    "Claude Enterprise": {
+                      "enum": [
+                        "NOK",
+                        "USD"
+                      ]
+                    },
+                    "ChatGPT Enterprise": {
+                      "enum": [
+                        "NOK",
+                        "USD"
+                      ]
+                    }
+                  },
+                  "required": [
+                    "Copilot Basic",
+                    "Copilot Premium",
+                    "Claude Enterprise",
+                    "ChatGPT Enterprise"
+                  ],
+                  "additionalProperties": false
+                },
+                "credit_usd": {
+                  "type": "number",
+                  "minimum": 0,
+                  "maximum": 1000000000000
+                },
+                "tokens": {
+                  "type": "object",
+                  "properties": {
+                    "Tekst": {
+                      "type": "array",
+                      "items": {
+                        "type": "number",
+                        "minimum": 0,
+                        "maximum": 1000000000000
+                      },
+                      "minItems": 2,
+                      "maxItems": 2
+                    },
+                    "Analyse": {
+                      "type": "array",
+                      "items": {
+                        "type": "number",
+                        "minimum": 0,
+                        "maximum": 1000000000000
+                      },
+                      "minItems": 2,
+                      "maxItems": 2
+                    },
+                    "Utvikling": {
+                      "type": "array",
+                      "items": {
+                        "type": "number",
+                        "minimum": 0,
+                        "maximum": 1000000000000
+                      },
+                      "minItems": 2,
+                      "maxItems": 2
+                    }
+                  },
+                  "required": [
+                    "Tekst",
+                    "Analyse",
+                    "Utvikling"
+                  ],
+                  "additionalProperties": false
+                },
+                "rates": {
+                  "type": "object",
+                  "properties": {
+                    "Claude Enterprise": {
+                      "type": "object",
+                      "properties": {
+                        "Tekst": {
+                          "type": "array",
+                          "items": {
+                            "type": "number",
+                            "minimum": 0,
+                            "maximum": 1000000000000
+                          },
+                          "minItems": 2,
+                          "maxItems": 2
+                        },
+                        "Analyse": {
+                          "type": "array",
+                          "items": {
+                            "type": "number",
+                            "minimum": 0,
+                            "maximum": 1000000000000
+                          },
+                          "minItems": 2,
+                          "maxItems": 2
+                        },
+                        "Utvikling": {
+                          "type": "array",
+                          "items": {
+                            "type": "number",
+                            "minimum": 0,
+                            "maximum": 1000000000000
+                          },
+                          "minItems": 2,
+                          "maxItems": 2
+                        }
+                      },
+                      "required": [
+                        "Tekst",
+                        "Analyse",
+                        "Utvikling"
+                      ],
+                      "additionalProperties": false
+                    },
+                    "ChatGPT Enterprise": {
+                      "type": "object",
+                      "properties": {
+                        "Tekst": {
+                          "type": "array",
+                          "items": {
+                            "type": "number",
+                            "minimum": 0,
+                            "maximum": 1000000000000
+                          },
+                          "minItems": 2,
+                          "maxItems": 2
+                        },
+                        "Analyse": {
+                          "type": "array",
+                          "items": {
+                            "type": "number",
+                            "minimum": 0,
+                            "maximum": 1000000000000
+                          },
+                          "minItems": 2,
+                          "maxItems": 2
+                        },
+                        "Utvikling": {
+                          "type": "array",
+                          "items": {
+                            "type": "number",
+                            "minimum": 0,
+                            "maximum": 1000000000000
+                          },
+                          "minItems": 2,
+                          "maxItems": 2
+                        }
+                      },
+                      "required": [
+                        "Tekst",
+                        "Analyse",
+                        "Utvikling"
+                      ],
+                      "additionalProperties": false
+                    }
+                  },
+                  "required": [
+                    "Claude Enterprise",
+                    "ChatGPT Enterprise"
+                  ],
+                  "additionalProperties": false
+                },
+                "credits": {
+                  "type": "object",
+                  "properties": {
+                    "Copilot Basic": {
+                      "type": "object",
+                      "properties": {
+                        "Tekst": {
+                          "type": "array",
+                          "items": {
+                            "type": "number",
+                            "minimum": 0,
+                            "maximum": 1000000000000
+                          },
+                          "minItems": 3,
+                          "maxItems": 3
+                        },
+                        "Analyse": {
+                          "type": "array",
+                          "items": {
+                            "type": "number",
+                            "minimum": 0,
+                            "maximum": 1000000000000
+                          },
+                          "minItems": 3,
+                          "maxItems": 3
+                        },
+                        "Utvikling": {
+                          "type": "array",
+                          "items": {
+                            "type": "number",
+                            "minimum": 0,
+                            "maximum": 1000000000000
+                          },
+                          "minItems": 3,
+                          "maxItems": 3
+                        }
+                      },
+                      "required": [
+                        "Tekst",
+                        "Analyse",
+                        "Utvikling"
+                      ],
+                      "additionalProperties": false
+                    },
+                    "Copilot Premium": {
+                      "type": "object",
+                      "properties": {
+                        "Tekst": {
+                          "type": "array",
+                          "items": {
+                            "type": "number",
+                            "minimum": 0,
+                            "maximum": 1000000000000
+                          },
+                          "minItems": 3,
+                          "maxItems": 3
+                        },
+                        "Analyse": {
+                          "type": "array",
+                          "items": {
+                            "type": "number",
+                            "minimum": 0,
+                            "maximum": 1000000000000
+                          },
+                          "minItems": 3,
+                          "maxItems": 3
+                        },
+                        "Utvikling": {
+                          "type": "array",
+                          "items": {
+                            "type": "number",
+                            "minimum": 0,
+                            "maximum": 1000000000000
+                          },
+                          "minItems": 3,
+                          "maxItems": 3
+                        }
+                      },
+                      "required": [
+                        "Tekst",
+                        "Analyse",
+                        "Utvikling"
+                      ],
+                      "additionalProperties": false
+                    }
+                  },
+                  "required": [
+                    "Copilot Basic",
+                    "Copilot Premium"
+                  ],
+                  "additionalProperties": false
+                },
+                "token_billing": {
+                  "type": "object",
+                  "properties": {
+                    "Claude Enterprise": {
+                      "type": "boolean"
+                    },
+                    "ChatGPT Enterprise": {
+                      "type": "boolean"
+                    }
+                  },
+                  "required": [
+                    "Claude Enterprise",
+                    "ChatGPT Enterprise"
+                  ],
+                  "additionalProperties": false
+                },
+                "annual_overhead": {
+                  "type": "object",
+                  "properties": {
+                    "Copilot Basic": {
+                      "type": "number",
+                      "minimum": 0,
+                      "maximum": 1000000000000
+                    },
+                    "Copilot Premium": {
+                      "type": "number",
+                      "minimum": 0,
+                      "maximum": 1000000000000
+                    },
+                    "Claude Enterprise": {
+                      "type": "number",
+                      "minimum": 0,
+                      "maximum": 1000000000000
+                    },
+                    "ChatGPT Enterprise": {
+                      "type": "number",
+                      "minimum": 0,
+                      "maximum": 1000000000000
+                    }
+                  },
+                  "required": [
+                    "Copilot Basic",
+                    "Copilot Premium",
+                    "Claude Enterprise",
+                    "ChatGPT Enterprise"
+                  ],
+                  "additionalProperties": false
+                }
+              },
+              "required": [
+                "counts",
+                "workforce",
+                "fx",
+                "seats",
+                "seat_currency",
+                "credit_usd",
+                "tokens",
+                "rates",
+                "credits",
+                "token_billing",
+                "annual_overhead"
+              ],
+              "additionalProperties": false
+            },
+            "custom": {
+              "type": "object",
+              "properties": {
+                "Tekst": {
+                  "type": "object",
+                  "properties": {
+                    "Copilot Basic": {
+                      "type": "integer",
+                      "minimum": 0,
+                      "maximum": 1000000000
+                    },
+                    "Copilot Premium": {
+                      "type": "integer",
+                      "minimum": 0,
+                      "maximum": 1000000000
+                    },
+                    "Claude Enterprise": {
+                      "type": "integer",
+                      "minimum": 0,
+                      "maximum": 1000000000
+                    },
+                    "ChatGPT Enterprise": {
+                      "type": "integer",
+                      "minimum": 0,
+                      "maximum": 1000000000
+                    }
+                  },
+                  "required": [
+                    "Copilot Basic",
+                    "Copilot Premium",
+                    "Claude Enterprise",
+                    "ChatGPT Enterprise"
+                  ],
+                  "additionalProperties": false
+                },
+                "Analyse": {
+                  "type": "object",
+                  "properties": {
+                    "Copilot Basic": {
+                      "type": "integer",
+                      "minimum": 0,
+                      "maximum": 1000000000
+                    },
+                    "Copilot Premium": {
+                      "type": "integer",
+                      "minimum": 0,
+                      "maximum": 1000000000
+                    },
+                    "Claude Enterprise": {
+                      "type": "integer",
+                      "minimum": 0,
+                      "maximum": 1000000000
+                    },
+                    "ChatGPT Enterprise": {
+                      "type": "integer",
+                      "minimum": 0,
+                      "maximum": 1000000000
+                    }
+                  },
+                  "required": [
+                    "Copilot Basic",
+                    "Copilot Premium",
+                    "Claude Enterprise",
+                    "ChatGPT Enterprise"
+                  ],
+                  "additionalProperties": false
+                },
+                "Utvikling": {
+                  "type": "object",
+                  "properties": {
+                    "Copilot Basic": {
+                      "type": "integer",
+                      "minimum": 0,
+                      "maximum": 1000000000
+                    },
+                    "Copilot Premium": {
+                      "type": "integer",
+                      "minimum": 0,
+                      "maximum": 1000000000
+                    },
+                    "Claude Enterprise": {
+                      "type": "integer",
+                      "minimum": 0,
+                      "maximum": 1000000000
+                    },
+                    "ChatGPT Enterprise": {
+                      "type": "integer",
+                      "minimum": 0,
+                      "maximum": 1000000000
+                    }
+                  },
+                  "required": [
+                    "Copilot Basic",
+                    "Copilot Premium",
+                    "Claude Enterprise",
+                    "ChatGPT Enterprise"
+                  ],
+                  "additionalProperties": false
+                }
+              },
+              "required": [
+                "Tekst",
+                "Analyse",
+                "Utvikling"
+              ],
+              "additionalProperties": false
+            },
+            "custom_seats": {
+              "type": "object",
+              "properties": {
+                "Copilot Basic": {
+                  "type": "integer",
+                  "minimum": 0,
+                  "maximum": 1000000000
+                },
+                "Copilot Premium": {
+                  "type": "integer",
+                  "minimum": 0,
+                  "maximum": 1000000000
+                },
+                "Claude Enterprise": {
+                  "type": "integer",
+                  "minimum": 0,
+                  "maximum": 1000000000
+                },
+                "ChatGPT Enterprise": {
+                  "type": "integer",
+                  "minimum": 0,
+                  "maximum": 1000000000
+                }
+              },
+              "required": [
+                "Copilot Basic",
+                "Copilot Premium",
+                "Claude Enterprise",
+                "ChatGPT Enterprise"
+              ],
+              "additionalProperties": false
+            },
+            "levels": {
+              "type": "object",
+              "properties": {
+                "Tekst": {
+                  "type": "number",
+                  "minimum": 0,
+                  "maximum": 1000000000000
+                },
+                "Analyse": {
+                  "type": "number",
+                  "minimum": 0,
+                  "maximum": 1000000000000
+                },
+                "Utvikling": {
+                  "type": "number",
+                  "minimum": 0,
+                  "maximum": 1000000000000
+                }
+              },
+              "required": [
+                "Tekst",
+                "Analyse",
+                "Utvikling"
+              ],
+              "additionalProperties": false
+            },
+            "selected": {
+              "type": "array",
+              "items": {
+                "enum": [
+                  "Tekst",
+                  "Analyse",
+                  "Utvikling"
+                ]
+              },
+              "uniqueItems": true
+            },
+            "xmax": {
+              "type": "number",
+              "minimum": 0,
+              "maximum": 100
+            },
+            "chosen": {
+              "type": "array",
+              "items": {
+                "enum": [
+                  "Basic – alle",
+                  "Premium – alle",
+                  "Claude – alle",
+                  "ChatGPT – alle",
+                  "Basic + Premium – spesialister",
+                  "Basic + Claude – spesialister",
+                  "Basic + ChatGPT – spesialister",
+                  "Egen kombinasjon"
+                ]
+              },
+              "uniqueItems": true
+            },
+            "quality": {
+              "type": "object",
+              "properties": {
+                "requirements": {
+                  "type": "object",
+                  "properties": {
+                    "Tekst": {
+                      "type": "integer",
+                      "minimum": 0,
+                      "maximum": 1000000000
+                    },
+                    "Analyse": {
+                      "type": "integer",
+                      "minimum": 0,
+                      "maximum": 1000000000
+                    },
+                    "Utvikling": {
+                      "type": "integer",
+                      "minimum": 0,
+                      "maximum": 1000000000
+                    }
+                  },
+                  "required": [
+                    "Tekst",
+                    "Analyse",
+                    "Utvikling"
+                  ],
+                  "additionalProperties": false
+                },
+                "evidence": {
+                  "type": "object",
+                  "properties": {
+                    "Tekst": {
+                      "type": "object",
+                      "properties": {
+                        "Copilot Basic": {
+                          "type": "object",
+                          "properties": {
+                            "model": {
+                              "type": "string"
+                            },
+                            "effort": {
+                              "enum": [
+                                "Uavklart",
+                                "Low",
+                                "Medium",
+                                "High",
+                                "Extra high",
+                                "Max"
+                              ]
+                            },
+                            "access": {
+                              "enum": [
+                                "Uavklart",
+                                "Bekreftet tilgang",
+                                "Bekreftet begrensning",
+                                "Krever separat avtale",
+                                "Ikke tilgjengelig"
+                              ]
+                            },
+                            "test": {
+                              "enum": [
+                                "Ikke vurdert",
+                                "Bestått",
+                                "Ikke bestått"
+                              ]
+                            }
+                          },
+                          "required": [
+                            "model",
+                            "effort",
+                            "access",
+                            "test"
+                          ],
+                          "additionalProperties": false
+                        },
+                        "Copilot Premium": {
+                          "type": "object",
+                          "properties": {
+                            "model": {
+                              "type": "string"
+                            },
+                            "effort": {
+                              "enum": [
+                                "Uavklart",
+                                "Low",
+                                "Medium",
+                                "High",
+                                "Extra high",
+                                "Max"
+                              ]
+                            },
+                            "access": {
+                              "enum": [
+                                "Uavklart",
+                                "Bekreftet tilgang",
+                                "Bekreftet begrensning",
+                                "Krever separat avtale",
+                                "Ikke tilgjengelig"
+                              ]
+                            },
+                            "test": {
+                              "enum": [
+                                "Ikke vurdert",
+                                "Bestått",
+                                "Ikke bestått"
+                              ]
+                            }
+                          },
+                          "required": [
+                            "model",
+                            "effort",
+                            "access",
+                            "test"
+                          ],
+                          "additionalProperties": false
+                        },
+                        "Claude Enterprise": {
+                          "type": "object",
+                          "properties": {
+                            "model": {
+                              "type": "string"
+                            },
+                            "effort": {
+                              "enum": [
+                                "Uavklart",
+                                "Low",
+                                "Medium",
+                                "High",
+                                "Extra high",
+                                "Max"
+                              ]
+                            },
+                            "access": {
+                              "enum": [
+                                "Uavklart",
+                                "Bekreftet tilgang",
+                                "Bekreftet begrensning",
+                                "Krever separat avtale",
+                                "Ikke tilgjengelig"
+                              ]
+                            },
+                            "test": {
+                              "enum": [
+                                "Ikke vurdert",
+                                "Bestått",
+                                "Ikke bestått"
+                              ]
+                            }
+                          },
+                          "required": [
+                            "model",
+                            "effort",
+                            "access",
+                            "test"
+                          ],
+                          "additionalProperties": false
+                        },
+                        "ChatGPT Enterprise": {
+                          "type": "object",
+                          "properties": {
+                            "model": {
+                              "type": "string"
+                            },
+                            "effort": {
+                              "enum": [
+                                "Uavklart",
+                                "Low",
+                                "Medium",
+                                "High",
+                                "Extra high",
+                                "Max"
+                              ]
+                            },
+                            "access": {
+                              "enum": [
+                                "Uavklart",
+                                "Bekreftet tilgang",
+                                "Bekreftet begrensning",
+                                "Krever separat avtale",
+                                "Ikke tilgjengelig"
+                              ]
+                            },
+                            "test": {
+                              "enum": [
+                                "Ikke vurdert",
+                                "Bestått",
+                                "Ikke bestått"
+                              ]
+                            }
+                          },
+                          "required": [
+                            "model",
+                            "effort",
+                            "access",
+                            "test"
+                          ],
+                          "additionalProperties": false
+                        }
+                      },
+                      "required": [
+                        "Copilot Basic",
+                        "Copilot Premium",
+                        "Claude Enterprise",
+                        "ChatGPT Enterprise"
+                      ],
+                      "additionalProperties": false
+                    },
+                    "Analyse": {
+                      "type": "object",
+                      "properties": {
+                        "Copilot Basic": {
+                          "type": "object",
+                          "properties": {
+                            "model": {
+                              "type": "string"
+                            },
+                            "effort": {
+                              "enum": [
+                                "Uavklart",
+                                "Low",
+                                "Medium",
+                                "High",
+                                "Extra high",
+                                "Max"
+                              ]
+                            },
+                            "access": {
+                              "enum": [
+                                "Uavklart",
+                                "Bekreftet tilgang",
+                                "Bekreftet begrensning",
+                                "Krever separat avtale",
+                                "Ikke tilgjengelig"
+                              ]
+                            },
+                            "test": {
+                              "enum": [
+                                "Ikke vurdert",
+                                "Bestått",
+                                "Ikke bestått"
+                              ]
+                            }
+                          },
+                          "required": [
+                            "model",
+                            "effort",
+                            "access",
+                            "test"
+                          ],
+                          "additionalProperties": false
+                        },
+                        "Copilot Premium": {
+                          "type": "object",
+                          "properties": {
+                            "model": {
+                              "type": "string"
+                            },
+                            "effort": {
+                              "enum": [
+                                "Uavklart",
+                                "Low",
+                                "Medium",
+                                "High",
+                                "Extra high",
+                                "Max"
+                              ]
+                            },
+                            "access": {
+                              "enum": [
+                                "Uavklart",
+                                "Bekreftet tilgang",
+                                "Bekreftet begrensning",
+                                "Krever separat avtale",
+                                "Ikke tilgjengelig"
+                              ]
+                            },
+                            "test": {
+                              "enum": [
+                                "Ikke vurdert",
+                                "Bestått",
+                                "Ikke bestått"
+                              ]
+                            }
+                          },
+                          "required": [
+                            "model",
+                            "effort",
+                            "access",
+                            "test"
+                          ],
+                          "additionalProperties": false
+                        },
+                        "Claude Enterprise": {
+                          "type": "object",
+                          "properties": {
+                            "model": {
+                              "type": "string"
+                            },
+                            "effort": {
+                              "enum": [
+                                "Uavklart",
+                                "Low",
+                                "Medium",
+                                "High",
+                                "Extra high",
+                                "Max"
+                              ]
+                            },
+                            "access": {
+                              "enum": [
+                                "Uavklart",
+                                "Bekreftet tilgang",
+                                "Bekreftet begrensning",
+                                "Krever separat avtale",
+                                "Ikke tilgjengelig"
+                              ]
+                            },
+                            "test": {
+                              "enum": [
+                                "Ikke vurdert",
+                                "Bestått",
+                                "Ikke bestått"
+                              ]
+                            }
+                          },
+                          "required": [
+                            "model",
+                            "effort",
+                            "access",
+                            "test"
+                          ],
+                          "additionalProperties": false
+                        },
+                        "ChatGPT Enterprise": {
+                          "type": "object",
+                          "properties": {
+                            "model": {
+                              "type": "string"
+                            },
+                            "effort": {
+                              "enum": [
+                                "Uavklart",
+                                "Low",
+                                "Medium",
+                                "High",
+                                "Extra high",
+                                "Max"
+                              ]
+                            },
+                            "access": {
+                              "enum": [
+                                "Uavklart",
+                                "Bekreftet tilgang",
+                                "Bekreftet begrensning",
+                                "Krever separat avtale",
+                                "Ikke tilgjengelig"
+                              ]
+                            },
+                            "test": {
+                              "enum": [
+                                "Ikke vurdert",
+                                "Bestått",
+                                "Ikke bestått"
+                              ]
+                            }
+                          },
+                          "required": [
+                            "model",
+                            "effort",
+                            "access",
+                            "test"
+                          ],
+                          "additionalProperties": false
+                        }
+                      },
+                      "required": [
+                        "Copilot Basic",
+                        "Copilot Premium",
+                        "Claude Enterprise",
+                        "ChatGPT Enterprise"
+                      ],
+                      "additionalProperties": false
+                    },
+                    "Utvikling": {
+                      "type": "object",
+                      "properties": {
+                        "Copilot Basic": {
+                          "type": "object",
+                          "properties": {
+                            "model": {
+                              "type": "string"
+                            },
+                            "effort": {
+                              "enum": [
+                                "Uavklart",
+                                "Low",
+                                "Medium",
+                                "High",
+                                "Extra high",
+                                "Max"
+                              ]
+                            },
+                            "access": {
+                              "enum": [
+                                "Uavklart",
+                                "Bekreftet tilgang",
+                                "Bekreftet begrensning",
+                                "Krever separat avtale",
+                                "Ikke tilgjengelig"
+                              ]
+                            },
+                            "test": {
+                              "enum": [
+                                "Ikke vurdert",
+                                "Bestått",
+                                "Ikke bestått"
+                              ]
+                            }
+                          },
+                          "required": [
+                            "model",
+                            "effort",
+                            "access",
+                            "test"
+                          ],
+                          "additionalProperties": false
+                        },
+                        "Copilot Premium": {
+                          "type": "object",
+                          "properties": {
+                            "model": {
+                              "type": "string"
+                            },
+                            "effort": {
+                              "enum": [
+                                "Uavklart",
+                                "Low",
+                                "Medium",
+                                "High",
+                                "Extra high",
+                                "Max"
+                              ]
+                            },
+                            "access": {
+                              "enum": [
+                                "Uavklart",
+                                "Bekreftet tilgang",
+                                "Bekreftet begrensning",
+                                "Krever separat avtale",
+                                "Ikke tilgjengelig"
+                              ]
+                            },
+                            "test": {
+                              "enum": [
+                                "Ikke vurdert",
+                                "Bestått",
+                                "Ikke bestått"
+                              ]
+                            }
+                          },
+                          "required": [
+                            "model",
+                            "effort",
+                            "access",
+                            "test"
+                          ],
+                          "additionalProperties": false
+                        },
+                        "Claude Enterprise": {
+                          "type": "object",
+                          "properties": {
+                            "model": {
+                              "type": "string"
+                            },
+                            "effort": {
+                              "enum": [
+                                "Uavklart",
+                                "Low",
+                                "Medium",
+                                "High",
+                                "Extra high",
+                                "Max"
+                              ]
+                            },
+                            "access": {
+                              "enum": [
+                                "Uavklart",
+                                "Bekreftet tilgang",
+                                "Bekreftet begrensning",
+                                "Krever separat avtale",
+                                "Ikke tilgjengelig"
+                              ]
+                            },
+                            "test": {
+                              "enum": [
+                                "Ikke vurdert",
+                                "Bestått",
+                                "Ikke bestått"
+                              ]
+                            }
+                          },
+                          "required": [
+                            "model",
+                            "effort",
+                            "access",
+                            "test"
+                          ],
+                          "additionalProperties": false
+                        },
+                        "ChatGPT Enterprise": {
+                          "type": "object",
+                          "properties": {
+                            "model": {
+                              "type": "string"
+                            },
+                            "effort": {
+                              "enum": [
+                                "Uavklart",
+                                "Low",
+                                "Medium",
+                                "High",
+                                "Extra high",
+                                "Max"
+                              ]
+                            },
+                            "access": {
+                              "enum": [
+                                "Uavklart",
+                                "Bekreftet tilgang",
+                                "Bekreftet begrensning",
+                                "Krever separat avtale",
+                                "Ikke tilgjengelig"
+                              ]
+                            },
+                            "test": {
+                              "enum": [
+                                "Ikke vurdert",
+                                "Bestått",
+                                "Ikke bestått"
+                              ]
+                            }
+                          },
+                          "required": [
+                            "model",
+                            "effort",
+                            "access",
+                            "test"
+                          ],
+                          "additionalProperties": false
+                        }
+                      },
+                      "required": [
+                        "Copilot Basic",
+                        "Copilot Premium",
+                        "Claude Enterprise",
+                        "ChatGPT Enterprise"
+                      ],
+                      "additionalProperties": false
+                    }
+                  },
+                  "required": [
+                    "Tekst",
+                    "Analyse",
+                    "Utvikling"
+                  ],
+                  "additionalProperties": false
+                },
+                "gate": {
+                  "type": "boolean"
+                },
+                "benchmark": {
+                  "type": "object",
+                  "required": [
+                    "name",
+                    "version",
+                    "date",
+                    "source",
+                    "models"
+                  ],
+                  "properties": {
+                    "name": {
+                      "type": "string"
+                    },
+                    "version": {
+                      "type": "string"
+                    },
+                    "date": {
+                      "type": "string"
+                    },
+                    "source": {
+                      "type": "string"
+                    },
+                    "models": {
+                      "type": "object",
+                      "additionalProperties": {
+                        "type": "object",
+                        "properties": {
+                          "scores": {
+                            "type": "object",
+                            "additionalProperties": false,
+                            "properties": {
+                              "Low": {
+                                "type": "number",
+                                "minimum": 0,
+                                "maximum": 1000000000000
+                              },
+                              "Medium": {
+                                "type": "number",
+                                "minimum": 0,
+                                "maximum": 1000000000000
+                              },
+                              "High": {
+                                "type": "number",
+                                "minimum": 0,
+                                "maximum": 1000000000000
+                              },
+                              "Extra high": {
+                                "type": "number",
+                                "minimum": 0,
+                                "maximum": 1000000000000
+                              },
+                              "Max": {
+                                "type": "number",
+                                "minimum": 0,
+                                "maximum": 1000000000000
+                              }
+                            }
+                          }
+                        },
+                        "required": [
+                          "scores"
+                        ],
+                        "additionalProperties": false
+                      }
+                    },
+                    "dataset": {
+                      "type": "string"
+                    },
+                    "license": {
+                      "type": "string"
+                    },
+                    "license_url": {
+                      "type": "string"
+                    },
+                    "attribution": {
+                      "type": "string"
+                    },
+                    "efforts": {
+                      "type": "array",
+                      "items": {
+                        "type": "string"
+                      },
+                      "uniqueItems": true
+                    },
+                    "note": {
+                      "type": "string"
+                    }
+                  },
+                  "additionalProperties": false
+                }
+              },
+              "required": [
+                "requirements",
+                "evidence",
+                "gate",
+                "benchmark"
+              ],
+              "additionalProperties": false
+            },
+            "cost_view": {
+              "enum": [
+                "Rå token- og Credit-sammenligning",
+                "Systemtilpasset forbrukssammenligning"
+              ]
+            },
+            "consumption_factors": {
+              "type": "object",
+              "properties": {
+                "Copilot Basic": {
+                  "type": "object",
+                  "properties": {
+                    "Tekst": {
+                      "type": "number",
+                      "minimum": 0,
+                      "maximum": 10
+                    },
+                    "Analyse": {
+                      "type": "number",
+                      "minimum": 0,
+                      "maximum": 10
+                    },
+                    "Utvikling": {
+                      "type": "number",
+                      "minimum": 0,
+                      "maximum": 10
+                    }
+                  },
+                  "required": [
+                    "Tekst",
+                    "Analyse",
+                    "Utvikling"
+                  ],
+                  "additionalProperties": false
+                },
+                "Copilot Premium": {
+                  "type": "object",
+                  "properties": {
+                    "Tekst": {
+                      "type": "number",
+                      "minimum": 0,
+                      "maximum": 10
+                    },
+                    "Analyse": {
+                      "type": "number",
+                      "minimum": 0,
+                      "maximum": 10
+                    },
+                    "Utvikling": {
+                      "type": "number",
+                      "minimum": 0,
+                      "maximum": 10
+                    }
+                  },
+                  "required": [
+                    "Tekst",
+                    "Analyse",
+                    "Utvikling"
+                  ],
+                  "additionalProperties": false
+                },
+                "Claude Enterprise": {
+                  "type": "object",
+                  "properties": {
+                    "Tekst": {
+                      "type": "number",
+                      "minimum": 0,
+                      "maximum": 10
+                    },
+                    "Analyse": {
+                      "type": "number",
+                      "minimum": 0,
+                      "maximum": 10
+                    },
+                    "Utvikling": {
+                      "type": "number",
+                      "minimum": 0,
+                      "maximum": 10
+                    }
+                  },
+                  "required": [
+                    "Tekst",
+                    "Analyse",
+                    "Utvikling"
+                  ],
+                  "additionalProperties": false
+                },
+                "ChatGPT Enterprise": {
+                  "type": "object",
+                  "properties": {
+                    "Tekst": {
+                      "type": "number",
+                      "minimum": 0,
+                      "maximum": 10
+                    },
+                    "Analyse": {
+                      "type": "number",
+                      "minimum": 0,
+                      "maximum": 10
+                    },
+                    "Utvikling": {
+                      "type": "number",
+                      "minimum": 0,
+                      "maximum": 10
+                    }
+                  },
+                  "required": [
+                    "Tekst",
+                    "Analyse",
+                    "Utvikling"
+                  ],
+                  "additionalProperties": false
+                }
+              },
+              "required": [
+                "Copilot Basic",
+                "Copilot Premium",
+                "Claude Enterprise",
+                "ChatGPT Enterprise"
+              ],
+              "additionalProperties": false
+            },
+            "claude_dev_price_mode": {
+              "enum": [
+                "Opus / Fable (standardpris)",
+                "Egne avtalte priser"
+              ]
+            },
+            "claude_fable_share": {
+              "type": "integer",
+              "minimum": 0,
+              "maximum": 100
+            },
+            "dual_scope": {
+              "enum": [
+                "Alle ansatte",
+                "Kun spesialister (Basic til tekst)"
+              ]
+            },
+            "dual_shares": {
+              "type": "object",
+              "properties": {
+                "Tekst": {
+                  "type": "integer",
+                  "minimum": 0,
+                  "maximum": 100
+                },
+                "Analyse": {
+                  "type": "integer",
+                  "minimum": 0,
+                  "maximum": 100
+                },
+                "Utvikling": {
+                  "type": "integer",
+                  "minimum": 0,
+                  "maximum": 100
+                }
+              },
+              "required": [
+                "Tekst",
+                "Analyse",
+                "Utvikling"
+              ],
+              "additionalProperties": false
+            },
+            "heat_a": {
+              "type": "string"
+            },
+            "heat_b": {
+              "type": "string"
+            },
+            "crossdetail": {
+              "type": "integer",
+              "minimum": 0,
+              "maximum": 1000000000
+            }
+          },
+          "required": [
+            "config",
+            "custom",
+            "custom_seats",
+            "levels",
+            "selected",
+            "xmax",
+            "chosen",
+            "quality",
+            "cost_view",
+            "consumption_factors",
+            "claude_dev_price_mode",
+            "claude_fable_share",
+            "dual_scope",
+            "dual_shares",
+            "heat_a",
+            "heat_b",
+            "crossdetail"
+          ],
+          "additionalProperties": false
+        }
+      },
+      "required": [
+        "page",
+        "benchmark",
+        "portfolio",
+        "access",
+        "cost"
+      ],
+      "additionalProperties": false
+    }
+  },
+  "required": [
+    "schema_version",
+    "scenario_id",
+    "app_version",
+    "data_version",
+    "inputs"
+  ],
+  "additionalProperties": false
+}
