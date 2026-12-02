@@ -77,9 +77,14 @@ def test_seats_independent_of_profile_and_activity():
     for g in GROUPS: assert cost(high,more,levels)[g]==3*cost(cfg,b,levels)[g]
 
 def pdf_text(at):
+    at.button(key="prepare_module").click().run()
+    assert not at.exception, str(at.exception)
+    assert not any("Kunne ikke generere modulrapport" in e.value for e in at.error), str(at.error)
     data=at.session_state["_last_pdf"]
     reader=PdfReader(io.BytesIO(data))
     assert reader.pages
+    if at.radio(key="app_page").value != PAGES[2]:
+        assert any(len(p.images)>0 for p in reader.pages), "Mangler diagram i modulrapport"
     return "\n".join(p.extract_text() for p in reader.pages)
 
 def run_page(at,page):
@@ -89,7 +94,7 @@ def run_page(at,page):
 
 def test_app_import_export_and_pdf_results(tmp_path):
     d=example()
-    at=AppTest.from_file(str(ROOT/"app.py"),default_timeout=120)
+    at=AppTest.from_file(str(ROOT/"app.py"),default_timeout=240)
     at.session_state["_pending_import"]=("full",d)
     at.run(); assert not at.exception, str(at.exception)
     export=json.loads(at.session_state["_last_scenario_json"])
@@ -148,3 +153,39 @@ def test_pdf_wide_norwegian_table():
 
 def test_checked_in_example_is_valid():
     assert validate(json.loads((ROOT/"scenario.example.json").read_text(encoding="utf8")))
+
+def test_combined_report_unvisited_modules():
+    d=example()
+    at=AppTest.from_file(str(ROOT/"app.py"),default_timeout=240)
+    at.session_state["_pending_import"]=("full",d)
+    at.run()
+    assert not at.exception, str(at.exception)
+    before=json.loads(at.session_state["_last_scenario_json"])
+    at.button(key="prepare_combined").click().run()
+    assert not at.exception, str(at.exception)
+    assert not any("Kunne ikke generere samlet rapport" in e.value for e in at.error), str(at.error)
+    data=at.session_state["_combined_pdf"]
+    reader=PdfReader(io.BytesIO(data))
+    assert "Samlet scenariorapport" in reader.pages[0].extract_text()
+    assert len(reader.outline)==5
+    pages=[p.extract_text() for p in reader.pages]
+    for title in ["Vektet score og datadekning","Porteføljer og komplementaritet","Modelltilgang og resonnering","Kostnadskurver og økonomiske krysningspunkter","Rå og systemtilpasset årskostnad"]:
+        assert any(title in t for t in pages), title
+    assert sum(len(p.images) for p in reader.pages)>=10
+    assert json.loads(at.session_state["_last_scenario_json"])==before
+    assert at.radio(key="app_page").value==PAGES[0]
+    out=os.environ.get("SCENARIO_EXAMPLE_DIR")
+    if out: (Path(out)/"samlet.pdf").write_bytes(data)
+    at.multiselect(key="multi_models").set_value(["GPT-6.2 Astra"]).run()
+    assert "_combined_pdf" not in at.session_state
+
+def test_table_heading_repeated_with_data():
+    rows=[["Kriterium","Lisenskolonne"]]+[[f"Rad {i:03d}","Lang tekst "*12] for i in range(100)]
+    reader=PdfReader(io.BytesIO(make_pdf("test","Modul",{},[("Sammenligningstabell",rows)],["Forbehold"])))
+    count=0
+    for p in reader.pages:
+        t=p.extract_text()
+        if "Sammenligningstabell" in t or "Lisenskolonne" in t:
+            assert "Sammenligningstabell" in t and "Lisenskolonne" in t and "Rad " in t
+            count+=1
+    assert count>1
