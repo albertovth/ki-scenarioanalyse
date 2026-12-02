@@ -19,3 +19,11 @@ jobs:
       - run: python -m pip install -r requirements.txt pytest
       - run: python -m compileall -q .
       - run: python -m pytest -q
+        env:
+          SCENARIO_EXAMPLE_DIR: /tmp/scenario-exports
+      - name: Record actual exported example
+        run: python -c 'import json; print("SCENARIO_EXAMPLE="+json.dumps(json.load(open("/tmp/scenario-exports/scenario.example.json")),ensure_ascii=False,separators=(",",":")))'
+      - uses: actions/upload-artifact@v4
+        with:
+          name: scenario-export-test
+          path: /tmp/scenario-exports/
