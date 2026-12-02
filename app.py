@@ -625,6 +625,7 @@ def show_adjusted_cost(cfg, active, levels, selected, xmax, gate, opts):
                'Dette er en følsomhetsanalyse, ikke en måling av kostnad per fullført oppgave. '
                'Null fakturerbart forbruk forblir null uansett faktor. Inkluderte kvoter og ekstra verktøykostnader er ikke automatisk beregnet.')
     st.download_button('Systemtilpassede kostnader (.csv)',frame.to_csv(index=False,sep=';',decimal=',').encode('utf-8-sig'),'systemtilpassede_kostnader.csv','text/csv')
+    report_download('Kostnadssimulering – systemtilpasset',{**cost_assumptions(),'Systemfaktorer':str(mult)}, [('Kjøpte seter og aktive',seat_rows),('Årlig merkostnad (NOK)',frame),('Kvalifisering',qualification)],cost_caveats)
     return mult
 
 
@@ -921,9 +922,37 @@ if gate:
 else:
     st.caption('Kvalitetsfilter er av. Økonomiske resultater gjelder også alternativer med uavklarte eller ikke oppfylte krav.')
 active={s:scenarios[s] for s in chosen}
+seat_rows=pd.DataFrame([{"Alternativ":name,"Plattform":p,"Kjøpte seter":n,"Aktive per måned":sum(a[g][p] for g in GROUPS),"Fast setepris (NOK/mnd.)":seat_nok(cfg,p)} for name,a in active.items() for p,n in purchased_seats(a).items()])
+st.dataframe(seat_rows,hide_index=True,use_container_width=True)
+def cost_snapshot(mult=None):
+    state=default_cost()
+    state.update(config=cfg,custom=custom,custom_seats=custom_seats,levels=levels,selected=selected,xmax=xmax,chosen=list(qualification['Alternativ']),
+        quality=dict(requirements=requirements,evidence=evidence,gate=gate,benchmark=benchmark),cost_view=cost_view,
+        consumption_factors=mult or {p:{g:st.session_state.get('w_consumption_'+p+g,opts.get('consumption_factors',{}).get(p,{}).get(g,1.)) for g in GROUPS} for p in PLATFORMS},
+        claude_dev_price_mode=st.session_state.get('w_claude_dev_price_mode',state['claude_dev_price_mode']),
+        claude_fable_share=st.session_state.get('w_claude_fable_share',opts.get('claude_fable_share',100)),
+        dual_scope=st.session_state.get('w_dual_scope',opts.get('dual_scope',state['dual_scope'])),
+        dual_shares={g:st.session_state.get('w_dual_share_'+g,opts.get('dual_shares',{}).get(g,50)) for g in GROUPS},
+        heat_a=st.session_state.get('w_heat_a',opts.get('heat_a',chosen[0])),
+        heat_b=st.session_state.get('w_heat_b',opts.get('heat_b',chosen[min(1,len(chosen)-1)])),
+        crossdetail=st.session_state.get('w_crossdetail',opts.get('crossdetail',0)))
+    st.session_state['_cost_input']=copy.deepcopy(state)
+    return state
+def cost_assumptions():
+    return {"Ansatte":cfg['workforce'],"Aktive per måned":sum(cfg['counts'].values()),"Aktive profiler":str(cfg['counts']),
+        "Valuta og periode":"NOK per år, ekskl. mva.","Regnekurs NOK/USD":cfg['fx'],"Forbruksfaktorer":str(levels),
+        "Kurvegrupper":", ".join(selected),"Maksimum x":xmax,"Priser per sete/mnd.":str(cfg['seats']),"Setevaluta":str(cfg['seat_currency']),
+        "Tokenreferanser (mill. per aktiv/mnd., input/output)":str(cfg['tokens']),
+        "Fakturerbare Credits (per aktiv/mnd. ved 1, 5, 10×)":str(cfg['credits']),
+        "USD per million tokens":str(cfg['rates']),"USD per Credit":cfg['credit_usd'],"Tokenbasert tillegg":str(cfg['token_billing']),
+        "Fast drift NOK/år":str(cfg['annual_overhead']),"Kvalitetsfilter":gate}
+cost_caveats=["Årlig merkostnad, ikke TCO; underliggende M365, mva., rabatter og ekstra infrastruktur er ikke automatisk medregnet.",
+    "Kjøpte seter belastes også når de er ubrukte. Variable kostnader følger aktive brukere. Credits er netto fakturerbare antakelser; inkludert tokenforbruk håndteres med eksisterende avtalevalg. Ingen token–Credit-omregning."]
 if cost_view=='Systemtilpasset forbrukssammenligning':
     mult=show_adjusted_cost(cfg,active,levels,selected,xmax,gate,opts)
-    state={'config':cfg,'custom':custom,'levels':levels,'selected':selected,'xmax':xmax,'chosen':list(qualification['Alternativ']),'quality':{'requirements':requirements,'evidence':evidence,'gate':gate,'benchmark':benchmark},'consumption_factors':mult,'cost_view':cost_view}
+    cost_snapshot(mult)
+    full_export()
+    state={'config':cfg,'custom':custom,'custom_seats':custom_seats,'levels':levels,'selected':selected,'xmax':xmax,'chosen':list(qualification['Alternativ']),'quality':{'requirements':requirements,'evidence':evidence,'gate':gate,'benchmark':benchmark},'consumption_factors':mult,'cost_view':cost_view}
     st.download_button('Systemtilpasset scenario (.json)',json.dumps(state,ensure_ascii=False,indent=2),file_name='ki_systemtilpasset_scenario.json',mime='application/json')
     st.markdown('Prisgrunnlag: [OpenAI Enterprise rate card](https://help.openai.com/en/articles/20001415-chatgpt-rate-card-enterprise-token-based-pricing) · [Anthropic modellpriser](https://platform.claude.com/docs/en/about-claude/pricing). Standardpriser, ikke bekreftede avtalevilkår.')
     st.stop()
@@ -1048,7 +1077,10 @@ st.caption('JSON kan brukes til å gjenoppta kostnadsscenarioet ved import. CSV-
 st.subheader('Eksporter scenario')
 st.caption('Scenario-JSON inneholder også benchmarkverdiene og kildeopplysningene. Del bare data du har rett til å videreformidle. Ikke del filer med fortrolige opplysninger.')
 def csv(df): return df.to_csv(index=False,sep=';',decimal=',').encode('utf-8-sig')
-state={'config':cfg,'custom':custom,'levels':levels,'selected':selected,'xmax':xmax,'chosen':list(qualification['Alternativ']),'quality':{'requirements':requirements,'evidence':evidence,'gate':gate,'benchmark':benchmark},'cost_view':cost_view,'consumption_factors':{p:{g:st.session_state.get('w_consumption_'+p+g,opts.get('consumption_factors',{}).get(p,{}).get(g,1.)) for g in GROUPS} for p in PLATFORMS}}
+state={'config':cfg,'custom':custom,'custom_seats':custom_seats,'levels':levels,'selected':selected,'xmax':xmax,'chosen':list(qualification['Alternativ']),'quality':{'requirements':requirements,'evidence':evidence,'gate':gate,'benchmark':benchmark},'cost_view':cost_view,'consumption_factors':{p:{g:st.session_state.get('w_consumption_'+p+g,opts.get('consumption_factors',{}).get(p,{}).get(g,1.)) for g in GROUPS} for p in PLATFORMS}}
+cost_snapshot()
+full_export()
+report_download('Kostnadssimulering – rå',cost_assumptions(), [('Kjøpte seter og aktive',seat_rows),('Årlig merkostnad (NOK)',parts),('Krysningspunkter',crossing_df),('Kvalifisering',qualification),('Månedlig forbruk',detail)],cost_caveats)
 c=st.columns(4)
 with c[0]: st.download_button('Scenario (.json)',json.dumps(state,ensure_ascii=False,indent=2),file_name='ki_scenario.json',mime='application/json')
 with c[1]: st.download_button('Kostnader (.csv)',csv(parts),'kostnader.csv','text/csv')
