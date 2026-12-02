@@ -765,7 +765,20 @@ def render_app(st, report_mode=False):
         legacy='overlap' not in cfg
         if legacy:
             st.info('Eldre scenario: eksklusive profiler og opprinnelige kostnader beholdes. Velg overlappende oppgaver for å endre modellen.')
-        mode=st.radio('Brukermodell',['Overlappende oppgaver','Eksklusive profiler (eldre scenario)'],index=int(legacy),key='w_usage_mode')
+        def reset_population_widgets():
+            # Preserve the user's explicit custom split unless population changes.
+            for k in list(st.session_state):
+                if k.startswith(('w_custom','w_purchased_')):
+                    del st.session_state[k]
+            if 'import_options' in st.session_state:
+                for k in ('custom','custom_seats'):
+                    st.session_state['import_options'].pop(k,None)
+        def reset_mode_widgets():
+            reset_population_widgets()
+            for g in GROUPS:
+                st.session_state.pop('w_count'+g,None)
+            st.session_state.pop('w_overlap',None)
+        mode=st.radio('Brukermodell',['Overlappende oppgaver','Eksklusive profiler (eldre scenario)'],index=int(legacy),key='w_usage_mode',on_change=reset_mode_widgets)
         if mode=='Overlappende oppgaver' and legacy:
             cfg['counts']['Tekst']=active_count(cfg)
             cfg['overlap']=0
@@ -775,15 +788,17 @@ def render_app(st, report_mode=False):
             cfg.pop('overlap')
         for g in GROUPS:
             label=g+' – aktive per måned'
-            cfg['counts'][g]=st.number_input(label,min_value=0,value=int(cfg['counts'][g]),step=1,key='w_count'+g)
+            cfg['counts'][g]=st.number_input(label,min_value=0,value=int(cfg['counts'][g]),step=1,key='w_count'+g,on_change=reset_population_widgets)
         N=active_count(cfg)
         if 'overlap' in cfg:
             a,d=cfg['counts']['Analyse'],cfg['counts']['Utvikling']
             lo,hi=max(0,a+d-N),min(a,d)
             if lo>hi: st.error('Analyse og utvikling kan hver for seg ikke overstige tekstbrukere.'); st.stop()
             prior=int(st.session_state.get('w_overlap',cfg['overlap']))
-            if not lo<=prior<=hi: st.session_state['w_overlap']=max(lo,min(hi,prior))
-            cfg['overlap']=st.number_input('Brukere som gjør både analyse og utvikling',min_value=lo,max_value=hi,value=max(lo,min(hi,prior)),step=1,key='w_overlap')
+            if not lo<=prior<=hi:
+                st.session_state['w_overlap']=max(lo,min(hi,prior))
+                reset_population_widgets()
+            cfg['overlap']=st.number_input('Brukere som gjør både analyse og utvikling',min_value=lo,max_value=hi,value=max(lo,min(hi,prior)),step=1,key='w_overlap',on_change=reset_population_widgets)
             st.write('Unike spesialister: '+str(a+d-cfg['overlap']))
         st.metric('Aktive per måned',fmt(N))
         if N>cfg['workforce']: st.error('Aktive kan ikke overstige antall ansatte.'); st.stop()
@@ -1163,7 +1178,7 @@ def render_app(st, report_mode=False):
     with st.expander('4. Detaljert lisensfordeling og forbruk'):
         detail=pd.DataFrame([{'Alternativ':s,**r} for s,a in active.items() for r in usage(cfg,a,levels)])
         st.dataframe(detail,hide_index=True,use_container_width=True)
-        st.write('Bruk tabellen til å kontrollere antall ansatte som er tilordnet hver plattform, og samlet månedlig forbruk for den gruppen (ikke per ansatt).')
+        st.write('Tabellen viser brukere per oppgavetype og samlet månedlig forbruk. Ved overlapp kan samme person inngå i flere rader; unike personer og kjøpte seter vises i lisensfordelingen ovenfor.')
         st.caption('Tokens oppgis for tokenplattformene, Credits for Microsoft. Tomme celler betyr ikke relevant måleenhet. Tokenmengdene er scenarioestimater, også når tokenbasert tillegg er slått av.')
 
     show_dual_cost(st,cfg, levels, selected, xmax, gate)
