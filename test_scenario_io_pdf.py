@@ -106,17 +106,28 @@ def test_app_import_export_and_pdf_results(tmp_path):
     restored.run(); assert not restored.exception
     assert json.loads(restored.session_state["_last_scenario_json"])==export
     assert pdf_text(restored)==text
+    out=os.environ.get("SCENARIO_EXAMPLE_DIR")
+    if out:
+        path=Path(out); path.mkdir(parents=True,exist_ok=True)
+        (path/"benchmark.pdf").write_bytes(at.session_state["_last_pdf"])
     run_page(at,PAGES[1]); t=pdf_text(at)
     assert "Porteføljer og komplementaritet" in t and "Gemini Enterprise" in t
+    for frame in [x.value for x in at.dataframe if hasattr(x.value,"columns") and "Portefølje – målt nedre grense" in x.value.columns]:
+        for v in frame["Portefølje – målt nedre grense"].dropna(): assert f"{v:.2f}" in t
+    if out: (path/"portefolje.pdf").write_bytes(at.session_state["_last_pdf"])
     run_page(at,PAGES[2]); t=pdf_text(at)
     assert "Gemini Enterprise Standard" in t and "Modelltilgang" in t
+    if out: (path/"tilgang.pdf").write_bytes(at.session_state["_last_pdf"])
     run_page(at,PAGES[3]); t=pdf_text(at)
     assert "Kjøpte seter" in t and "392" in t and "400" in t
     c=d["inputs"]["cost"]; a=with_purchased(c["custom"],c["custom_seats"],400)
     assert f'{total(c["config"],a,c["levels"]):.2f}' in t
+    if out: (path/"okonomi-ra.pdf").write_bytes(at.session_state["_last_pdf"])
     at.radio(key="w_cost_view").set_value(COST_MODES[1]).run()
     assert not at.exception, str(at.exception)
     assert "Systemtilpasset" in pdf_text(at)
+    for frame in [x.value for x in at.dataframe if hasattr(x.value,"columns") and "Systemtilpasset (NOK/år)" in x.value.columns]:
+        for v in frame["Systemtilpasset (NOK/år)"]: assert f"{v:.2f}" in pdf_text(at)
     assert json.loads(at.session_state["_last_scenario_json"])["inputs"]["cost"]["consumption_factors"]["Copilot Premium"]["Analyse"]==1.7
     out=os.environ.get("SCENARIO_EXAMPLE_DIR")
     if out:
@@ -131,3 +142,9 @@ def test_pdf_wide_norwegian_table():
     assert len(reader.pages)>4
     t="\n".join(p.extract_text() for p in reader.pages)
     assert "æøå" in t and "Lisens 11" in t
+    out=os.environ.get("SCENARIO_EXAMPLE_DIR")
+    if out: (Path(out)/"bred-tabell.pdf").write_bytes(data)
+
+
+def test_checked_in_example_is_valid():
+    assert validate(json.loads((ROOT/"scenario.example.json").read_text(encoding="utf8")))
