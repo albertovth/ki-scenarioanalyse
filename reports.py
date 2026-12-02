@@ -4,6 +4,7 @@ from xml.sax.saxutils import escape
 import numbers, copy, hashlib
 from functools import lru_cache
 from report_view import ReportView
+from model import active_count
 from pypdf import PdfReader, PdfWriter
 from reportlab.platypus import KeepTogether, Image, PageBreak
 from reportlab.pdfbase.pdfmetrics import stringWidth
@@ -187,7 +188,7 @@ def combined_pdf(doc,chapters):
     story=[p("Samlet scenariorapport","Title"),Spacer(1,20),p("Scenario-ID: "+doc["scenario_id"],"Heading2"),
         p("Appversjon: "+APP_VERSION),p("Dataversjon: "+DATA_VERSION),Spacer(1,16),
         p("Behovsprofil: "+doc["inputs"]["benchmark"]["preset"]),
-        p(f"Ansatte: {cfg['workforce']}  |  Månedlig aktive: {sum(cfg['counts'].values())}"),
+        p(f"Ansatte: {cfg['workforce']}  |  Månedlig aktive: {active_count(cfg)}"),
         p("Begge kostnadsvisninger inngår med samme scenarioforutsetninger."),Spacer(1,22),p("Innhold","Heading2")]
     page=2
     for chapter,reader in zip(chapters,readers):

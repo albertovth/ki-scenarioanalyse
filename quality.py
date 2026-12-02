@@ -10,7 +10,7 @@ def score_for(e, benchmark=None):
 def evaluate_scenario(alloc,evidence,requirements,benchmark=None):
     failed=[]; unknown=[]
     for g,ps in alloc.items():
-        if g == '_purchased_seats': continue
+        if g in ('_purchased_seats','_overlap'): continue
         for p,n in ps.items():
             if n<=0: continue
             e=evidence.get(g,{}).get(p,{})

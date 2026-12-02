@@ -4,7 +4,7 @@ import plotly.express as px
 import plotly.graph_objects as go
 import streamlit as st
 from quality import evaluate_scenario, score_for, BENCHMARK, MODEL_OPTIONS, ACCESS_OPTIONS, TEST_OPTIONS
-from model import (GROUPS, PLATFORMS, DEFAULT, allocations, cost, total, factors_at, knots, crossings, usage, seat_nok, purchased_seats, with_purchased)
+from model import (GROUPS, PLATFORMS, DEFAULT, allocations, cost, total, factors_at, knots, crossings, usage, seat_nok, purchased_seats, with_purchased, active_count, active_on_platform, cohort_counts, task_allocation, allocation_cohorts)
 from scenario_io import (capture, apply, apply_cost, parse_upload, preview, encode, default_cost, default_scenario)
 from reports import report_download, report_chart, combined_pdf
 from report_view import ReportView, ReportStop
@@ -469,6 +469,20 @@ def show_portfolios(st):
 
 def dual_cost(cfg, factors, shares, target):
     """Both seats for the same persons; split one total demand across the two services."""
+    if 'overlap' in cfg:
+        a=allocations(cfg)['Basic + Claude – spesialister' if target else 'Claude – alle']
+        seats=purchased_seats(a)
+        basic=seats['Copilot Basic']; advanced=seats['Claude Enterprise']
+        out={'Fast tilgang':12*(basic*seat_nok(cfg,'Copilot Basic')+advanced*(seat_nok(cfg,'Claude Enterprise')+seat_nok(cfg,'ChatGPT Enterprise'))),
+             'Fast plattformdrift':sum(cfg['annual_overhead'][p] for p in PLATFORMS if (p=='Copilot Basic' and basic) or (p in ('Claude Enterprise','ChatGPT Enterprise') and advanced)),
+             **{g:0. for g in GROUPS}}
+        from model import credits_at
+        for g in GROUPS:
+            out[g]=12*a[g]['Copilot Basic']*credits_at(factors[g],cfg['credits']['Copilot Basic'][g])*cfg['credit_usd']*cfg['fx']
+            for p,share in [('Claude Enterprise',shares[g]),('ChatGPT Enterprise',1-shares[g])]:
+                if cfg['token_billing'][p]:
+                    out[g]+=12*a[g]['Claude Enterprise']*factors[g]*share*sum(v*r for v,r in zip(cfg['tokens'][g],cfg['rates'][p][g]))*cfg['fx']
+        return out
     out={'Fast tilgang':0.,'Fast plattformdrift':0.,**{g:0. for g in GROUPS}}
     used=set()
     for g in GROUPS:
@@ -729,7 +743,12 @@ def render_app(st, report_mode=False):
         full_export(st,report_mode)
         st.stop()
 
-    if 'preset' not in st.session_state: st.session_state.preset=copy.deepcopy(DEFAULT)
+    if 'preset' not in st.session_state:
+        st.session_state.preset=copy.deepcopy(DEFAULT)
+        st.session_state.preset['counts']={'Tekst':320,'Analyse':100,'Utvikling':100}
+        st.session_state.preset['workforce']=400
+        st.session_state.preset['overlap']=0
+        st.session_state.preset['tokens']={'Tekst':[.2,.05],'Analyse':[.8,.2],'Utvikling':[3.,.75]}
     with st.sidebar:
         st.header('Scenario')
         cost_view=st.radio('Kostnadsmodul',['Rå token- og Credit-sammenligning','Systemtilpasset forbrukssammenligning'],index=int(st.session_state.get('import_options',{}).get('cost_view')=='Systemtilpasset forbrukssammenligning'),key='w_cost_view')
@@ -741,11 +760,46 @@ def render_app(st, report_mode=False):
         cfg=copy.deepcopy(st.session_state.preset)
         opts=st.session_state.get('import_options',{})
         st.subheader('Ansatte og aktive brukere')
-        cfg['workforce']=st.number_input('Ansatte totalt',min_value=1,value=int(cfg.get('workforce',sum(cfg['counts'].values()))),step=1,key='w_workforce')
-        st.caption('Tekst = f.eks. korrektur, oversettelse og oppsummering. Analyse = f.eks. utredning, beregninger og dataanalyse. Utvikling = f.eks. programmering, agent- og apputvikling. Fordel aktive brukere per måned én gang etter teknisk forbruksprofil. Tekstarbeid kan inngå i alle profiler. Kjøpte lisenser bestemmer ikke profilen.')
+        cfg['workforce']=st.number_input('Ansatte totalt',min_value=1,value=int(cfg.get('workforce',active_count(cfg))),step=1,key='w_workforce')
+        st.caption('Alle aktive bruker tekst. Analyse og utvikling er tillegg som kan overlappe. Antall aktive personer og seter telles én gang, oppgaveforbruk summeres separat.')
+        legacy='overlap' not in cfg
+        if legacy:
+            st.info('Eldre scenario: eksklusive profiler og opprinnelige kostnader beholdes. Velg overlappende oppgaver for å endre modellen.')
+        def reset_population_widgets():
+            # Preserve the user's explicit custom split unless population changes.
+            for k in list(st.session_state):
+                if k.startswith(('w_custom','w_purchased_')):
+                    del st.session_state[k]
+            if 'import_options' in st.session_state:
+                for k in ('custom','custom_seats'):
+                    st.session_state['import_options'].pop(k,None)
+        def reset_mode_widgets():
+            reset_population_widgets()
+            for g in GROUPS:
+                st.session_state.pop('w_count'+g,None)
+            st.session_state.pop('w_overlap',None)
+        mode=st.radio('Brukermodell',['Overlappende oppgaver','Eksklusive profiler (eldre scenario)'],index=int(legacy),key='w_usage_mode',on_change=reset_mode_widgets)
+        if mode=='Overlappende oppgaver' and legacy:
+            cfg['counts']['Tekst']=active_count(cfg)
+            cfg['overlap']=0
+        elif mode!='Overlappende oppgaver' and not legacy:
+            cfg['counts']['Tekst']=max(0,cfg['counts']['Tekst']-cfg['counts']['Analyse']-cfg['counts']['Utvikling']+cfg['overlap'])
+            cfg['counts']['Analyse']-=cfg['overlap']
+            cfg.pop('overlap')
         for g in GROUPS:
-            cfg['counts'][g]=st.number_input(g+' – aktive per måned',min_value=0,value=int(cfg['counts'][g]),step=1,key='w_count'+g)
-        N=sum(cfg['counts'].values())
+            label=g+' – aktive per måned'
+            cfg['counts'][g]=st.number_input(label,min_value=0,value=int(cfg['counts'][g]),step=1,key='w_count'+g,on_change=reset_population_widgets)
+        N=active_count(cfg)
+        if 'overlap' in cfg:
+            a,d=cfg['counts']['Analyse'],cfg['counts']['Utvikling']
+            lo,hi=max(0,a+d-N),min(a,d)
+            if lo>hi: st.error('Analyse og utvikling kan hver for seg ikke overstige tekstbrukere.'); st.stop()
+            prior=int(st.session_state.get('w_overlap',cfg['overlap']))
+            if not lo<=prior<=hi:
+                st.session_state['w_overlap']=max(lo,min(hi,prior))
+                reset_population_widgets()
+            cfg['overlap']=st.number_input('Brukere som gjør både analyse og utvikling',min_value=lo,max_value=hi,value=max(lo,min(hi,prior)),step=1,key='w_overlap',on_change=reset_population_widgets)
+            st.write('Unike spesialister: '+str(a+d-cfg['overlap']))
         st.metric('Aktive per måned',fmt(N))
         if N>cfg['workforce']: st.error('Aktive kan ikke overstige antall ansatte.'); st.stop()
         st.subheader('Forbruk i valgt scenario')
@@ -931,28 +985,36 @@ def render_app(st, report_mode=False):
     scenarios=allocations(cfg)
     with st.expander('3. Egen lisensfordeling – kombiner alle fire plattformer',expanded=False):
         st.caption('Fordel aktive brukere på hovedplattform, uavhengig av kjøpte seter. Avanserte seter erstatter Basic som hovedplattform; underliggende M365-grunnlisens er ikke medregnet.')
-        custom={}
-        for g,c in zip(GROUPS,st.columns(3)):
+        overlapping='overlap' in cfg
+        groups=cohort_counts(cfg) if overlapping else cfg['counts']
+        previous=opts.get('custom',{})
+        if overlapping:
+            previous=allocation_cohorts(previous) if '_overlap' in previous else {}
+        elif '_overlap' in previous:
+            previous={}
+        cohort_rows={}
+        for g,c in zip(groups,st.columns(len(groups))):
             with c:
                 st.write('**'+g+'**')
-                row={}; remaining=cfg['counts'][g]
+                row={}; remaining=groups[g]
                 for p in PLATFORMS[1:]:
-                    default=min(remaining,int(opts.get('custom',{}).get(g,{}).get(p,remaining if p==PLATFORMS[1] and g!='Tekst' else 0)))
+                    default=min(remaining,int(previous.get(g,{}).get(p,remaining if p==PLATFORMS[1] and g not in ('Tekst','Kun tekst') else 0)))
                     n=st.number_input(p+' – aktive',min_value=0,value=default,step=1,key='w_custom'+g+p)
                     row[p]=n; remaining=max(0,remaining-n)
-                row[PLATFORMS[0]]=cfg['counts'][g]-sum(row.values())
-                custom[g]=row
+                row[PLATFORMS[0]]=groups[g]-sum(row.values())
+                cohort_rows[g]=row
                 st.write(f'Basic – aktive: {row[PLATFORMS[0]]}')
+        custom=task_allocation(cohort_rows) if overlapping else cohort_rows
         st.markdown('**Kjøpte seter – også ubrukte**')
         custom_seats={}
         for p,c in zip(PLATFORMS[1:],st.columns(3)):
             with c:
-                default=sum(max(0,custom[g][p]) for g in GROUPS)
+                default=max(0,active_on_platform(custom,p))
                 custom_seats[p]=st.number_input(p+' – kjøpte seter',min_value=0,value=int(opts.get('custom_seats',{}).get(p,default)),step=1,key='w_purchased_'+p)
         custom_seats[PLATFORMS[0]]=cfg['workforce']-sum(custom_seats.values())
         st.write(f"Basic – seter: {custom_seats[PLATFORMS[0]]}")
         try:
-            if any(n<0 for row in custom.values() for n in row.values()): raise ValueError("Aktiv fordeling overstiger antall aktive i en profil.")
+            if any(n<0 for row in cohort_rows.values() for n in row.values()): raise ValueError("Aktiv fordeling overstiger antall aktive i en profil.")
             scenarios['Egen kombinasjon']=with_purchased(custom,custom_seats,cfg['workforce'])
         except ValueError as e:
             st.error(str(e))
@@ -974,7 +1036,7 @@ def render_app(st, report_mode=False):
     else:
         st.caption('Kvalitetsfilter er av. Økonomiske resultater gjelder også alternativer med uavklarte eller ikke oppfylte krav.')
     active={s:scenarios[s] for s in chosen}
-    seat_rows=pd.DataFrame([{"Alternativ":name,"Plattform":p,"Kjøpte seter":n,"Aktive per måned":sum(a[g][p] for g in GROUPS),"Fast setepris (NOK/mnd.)":seat_nok(cfg,p)} for name,a in active.items() for p,n in purchased_seats(a).items()])
+    seat_rows=pd.DataFrame([{"Alternativ":name,"Plattform":p,"Kjøpte seter":n,"Aktive per måned":active_on_platform(a,p),"Fast setepris (NOK/mnd.)":seat_nok(cfg,p)} for name,a in active.items() for p,n in purchased_seats(a).items()])
     st.dataframe(seat_rows,hide_index=True,use_container_width=True)
     def cost_snapshot(mult=None):
         state=default_cost()
@@ -991,7 +1053,7 @@ def render_app(st, report_mode=False):
         st.session_state['_cost_input']=copy.deepcopy(state)
         return state
     def cost_assumptions():
-        return {"Ansatte":cfg['workforce'],"Aktive per måned":sum(cfg['counts'].values()),"Aktive profiler":str(cfg['counts']),
+        return {"Ansatte":cfg['workforce'],"Aktive per måned":active_count(cfg),"Aktive profiler":str(cfg['counts']),"Brukermodell":"Overlappende oppgaver" if 'overlap' in cfg else "Eksklusive profiler (eldre scenario)","Analyse og utvikling – overlapp":cfg.get("overlap","Ikke aktuelt"),
             "Valuta og periode":"NOK per år, ekskl. mva.","Regnekurs NOK/USD":cfg['fx'],"Forbruksfaktorer":str(levels),
             "Kurvegrupper":", ".join(selected),"Maksimum x":xmax,"Priser per sete/mnd.":str(cfg['seats']),"Setevaluta":str(cfg['seat_currency']),
             "Tokenreferanser (mill. per aktiv/mnd., input/output)":str(cfg['tokens']),
@@ -1012,11 +1074,12 @@ def render_app(st, report_mode=False):
 
     st.caption('Kostnadene vises som årlig merkostnad i NOK ekskl. mva., ikke fullstendig total eierkostnad (TCO).')
     st.subheader('Brukerprofiler og kostnadsbilde')
-    st.write('Sirkelen viser fordelingen av ansatte i prosent. De stablede stolpene viser årskostnaden ved valgt forbruk: fast tilgang (seter), fast plattformdrift og variabel kostnad for hver brukergruppe. Lengden av hele stolpen er totalen; fargene i dette diagrammet er kostnadskomponenter, ikke leverandørfarger.')
+    st.write('Diagrammet viser fordelingen av unike aktive personer i prosent. De stablede stolpene viser årskostnaden ved valgt forbruk: fast tilgang (seter), fast plattformdrift og variabel kostnad for hver brukergruppe. Lengden av hele stolpen er totalen; fargene i dette diagrammet er kostnadskomponenter, ikke leverandørfarger.')
     col1,col2=st.columns([1,2])
     with col1:
-        group_df=pd.DataFrame({'Profil':GROUPS,'Antall':[cfg['counts'][g] for g in GROUPS]})
-        fig=px.pie(group_df,names='Profil',values='Antall',hole=.55,color='Profil',color_discrete_map=COLORS)
+        groups=cohort_counts(cfg) if 'overlap' in cfg else cfg['counts']
+        group_df=pd.DataFrame({'Profil':list(groups),'Antall':list(groups.values())})
+        fig=px.pie(group_df,names='Profil',values='Antall',hole=.55,color='Profil',color_discrete_map={**COLORS,'Kun tekst':COLORS['Tekst'],'Tekst + analyse':COLORS['Analyse'],'Tekst + utvikling':COLORS['Utvikling'],'Alle tre':'#7359A4'})
         fig.update_traces(textinfo='percent+label'); fig.update_layout(showlegend=False,margin=dict(l=5,r=5,t=10,b=10),height=300)
         report_chart(st, "Fordeling av aktive brukerprofiler", fig,use_container_width=True)
     with col2:
@@ -1115,7 +1178,7 @@ def render_app(st, report_mode=False):
     with st.expander('4. Detaljert lisensfordeling og forbruk'):
         detail=pd.DataFrame([{'Alternativ':s,**r} for s,a in active.items() for r in usage(cfg,a,levels)])
         st.dataframe(detail,hide_index=True,use_container_width=True)
-        st.write('Bruk tabellen til å kontrollere antall ansatte som er tilordnet hver plattform, og samlet månedlig forbruk for den gruppen (ikke per ansatt).')
+        st.write('Tabellen viser brukere per oppgavetype og samlet månedlig forbruk. Ved overlapp kan samme person inngå i flere rader; unike personer og kjøpte seter vises i lisensfordelingen ovenfor.')
         st.caption('Tokens oppgis for tokenplattformene, Credits for Microsoft. Tomme celler betyr ikke relevant måleenhet. Tokenmengdene er scenarioestimater, også når tokenbasert tillegg er slått av.')
 
     show_dual_cost(st,cfg, levels, selected, xmax, gate)
@@ -1146,7 +1209,7 @@ def render_app(st, report_mode=False):
     - [Claude – abonnement](https://claude.com/pricing) og [modellpriser](https://platform.claude.com/docs/en/about-claude/pricing)
     - [OpenAI – Enterprise](https://openai.com/business/pricing/) og [tokenbasert prisoversikt](https://help.openai.com/en/articles/20001415-chatgpt-rate-card-enterprise-token-based-pricing)
 
-    Modellen beregner årlig merkostnad, ikke samlet TCO. Eksisterende M365, mva., caching, rabatter, minimumsforpliktelser, trinnpriser og API-/infrastrukturkostnader er ikke automatisk medregnet. Ekstra fast plattformkostnad kan legges inn manuelt. Forbruksmodellen antar konstante brukerprofiler, priser og input/output-forhold. En ansatt tilordnes én hovedplattform; faktisk overlappende bruk krever en utvidet modell. Ingen kostnadskurve avgjør om funksjonalitet, sikkerhet eller kvalitet er tilstrekkelig.''')
+    Modellen beregner årlig merkostnad, ikke samlet TCO. Eksisterende M365, mva., caching, rabatter, minimumsforpliktelser, trinnpriser og API-/infrastrukturkostnader er ikke automatisk medregnet. Ekstra fast plattformkostnad kan legges inn manuelt. Forbruksmodellen antar konstante brukerprofiler, priser og input/output-forhold. En ansatt tilordnes én hovedplattform. Oppgaver kan overlappe; brukere og seter telles unikt. Ingen kostnadskurve avgjør om funksjonalitet, sikkerhet eller kvalitet er tilstrekkelig.''')
 
 
 if __name__ == '__main__':

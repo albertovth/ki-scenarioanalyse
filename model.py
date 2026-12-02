@@ -24,10 +24,36 @@ def credits_at(x, values):
     i = next((i for i in range(3) if x <= NODES[i+1]),2)
     return ys[i] + (ys[i+1]-ys[i])*(x-NODES[i])/(NODES[i+1]-NODES[i])
 
+def active_count(cfg):
+    """Legacy counts are exclusive; presence of overlap declares task counts."""
+    return cfg['counts']['Tekst'] if 'overlap' in cfg else sum(cfg['counts'].values())
+
+def cohort_counts(cfg):
+    t,a,d=(cfg['counts'][g] for g in GROUPS)
+    o=cfg['overlap']
+    if not all(type(n) is int and n>=0 for n in (t,a,d,o)) or not max(0,a+d-t)<=o<=min(a,d):
+        raise ValueError("Overlapp må ligge mellom maks(0, analyse + utvikling − tekst) og min(analyse, utvikling).")
+    return {'Kun tekst':t-a-d+o,'Tekst + analyse':a-o,'Tekst + utvikling':d-o,'Alle tre':o}
+
+def task_allocation(cohorts):
+    """Convert four exclusive person cohorts into overlapping task rows."""
+    return {
+        'Tekst':{p:sum(row[p] for row in cohorts.values()) for p in PLATFORMS},
+        'Analyse':{p:cohorts['Tekst + analyse'][p]+cohorts['Alle tre'][p] for p in PLATFORMS},
+        'Utvikling':{p:cohorts['Tekst + utvikling'][p]+cohorts['Alle tre'][p] for p in PLATFORMS},
+        '_overlap':dict(cohorts['Alle tre'])}
+
+def allocation_cohorts(alloc):
+    return {k:{p:cohort_counts({'counts':{g:alloc[g][p] for g in GROUPS},'overlap':alloc['_overlap'][p]})[k] for p in PLATFORMS}
+            for k in ('Kun tekst','Tekst + analyse','Tekst + utvikling','Alle tre')}
+
+def active_on_platform(alloc,p):
+    return alloc['Tekst'].get(p,0) if '_overlap' in alloc else sum(alloc[g].get(p,0) for g in GROUPS)
+
 def purchased_seats(alloc):
-    """Explicit seat entitlement counts; legacy allocation maps imply one seat per active user."""
+    """One seat per unique active person, or explicit purchased entitlements."""
     return dict(alloc["_purchased_seats"]) if "_purchased_seats" in alloc else {
-        p: sum(alloc[g].get(p,0) for g in GROUPS) for p in PLATFORMS}
+        p: active_on_platform(alloc,p) for p in PLATFORMS}
 
 def with_purchased(alloc, seats, workforce):
     """One main platform per employee, including inactive purchased seats."""
@@ -35,12 +61,18 @@ def with_purchased(alloc, seats, workforce):
         raise ValueError("Kjøpte seter må være ikke-negative heltall per plattform.")
     if sum(seats.values()) != workforce:
         raise ValueError("Hovedlisensene må dekke antall ansatte nøyaktig.")
-    if any(sum(alloc[g].get(p,0) for g in GROUPS) > seats[p] for p in PLATFORMS):
+    if '_overlap' in alloc:
+        allocation_cohorts(alloc)
+    if any(active_on_platform(alloc,p) > seats[p] for p in PLATFORMS):
         raise ValueError("Aktive brukere på en plattform overstiger kjøpte seter.")
     return {**alloc, "_purchased_seats":dict(seats)}
 
 def allocations(cfg):
     def make(p, target):
+        if 'overlap' in cfg:
+            cohorts={g:{q:n if q==(PLATFORMS[0] if target and g=='Kun tekst' else p) else 0 for q in PLATFORMS}
+                     for g,n in cohort_counts(cfg).items()}
+            return task_allocation(cohorts)
         return {g:{q: cfg['counts'][g] if q==(PLATFORMS[0] if target and g=='Tekst' else p) else 0 for q in PLATFORMS} for g in GROUPS}
     out = {'Basic – alle':make(PLATFORMS[0],False)}
     for p, short in zip(PLATFORMS[1:],('Premium','Claude','ChatGPT')):
@@ -48,12 +80,10 @@ def allocations(cfg):
         out[f'Basic + {short} – spesialister']=make(p,True)
     if 'workforce' in cfg:
         workforce=cfg['workforce']
-        if workforce < sum(cfg['counts'].values()): raise ValueError("Aktive brukere overstiger antall ansatte.")
+        if workforce < active_count(cfg): raise ValueError("Aktive brukere overstiger antall ansatte.")
         for name,a in list(out.items()):
             seats=purchased_seats(a)
-            inactive=workforce-sum(cfg['counts'].values())
-            # All-user strategies purchase for the entire workforce; targeted ones
-            # reserve advanced seats for active specialists and Basic for everyone else.
+            inactive=workforce-active_count(cfg)
             p=next((p for p,short in zip(PLATFORMS[1:],('Premium','Claude','ChatGPT')) if name==f'{short} – alle'),PLATFORMS[0])
             seats[p]+=inactive
             out[name]=with_purchased(a,seats,workforce)
@@ -74,13 +104,15 @@ def cost(cfg, alloc, factors):
         for p,n in alloc[g].items():
             if not n: continue
             platform_used.add(p)
-            if not explicit: result['Fast tilgang'] += 12*n*seat_nok(cfg,p)
+            if not explicit and '_overlap' not in alloc: result['Fast tilgang'] += 12*n*seat_nok(cfg,p)
             if p in cfg['credits']:
                 monthly=credits_at(x,cfg['credits'][p][g])*cfg['credit_usd']*cfg['fx']
             elif cfg['token_billing'][p]:
                 monthly=x*sum(v*r for v,r in zip(cfg['tokens'][g],cfg['rates'][p][g]))*cfg['fx']
             else: monthly=0.
             result[g]+=12*n*monthly
+    if not explicit and '_overlap' in alloc:
+        result['Fast tilgang']=sum(12*n*seat_nok(cfg,p) for p,n in seats.items())
     result['Fast plattformdrift']=sum(cfg['annual_overhead'][p] for p in platform_used)
     return result
 

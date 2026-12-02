@@ -854,6 +854,11 @@
                     "ChatGPT Enterprise"
                   ],
                   "additionalProperties": false
+                },
+                "overlap": {
+                  "type": "integer",
+                  "minimum": 0,
+                  "maximum": 1000000000
                 }
               },
               "required": [
@@ -939,6 +944,38 @@
                   "additionalProperties": false
                 },
                 "Utvikling": {
+                  "type": "object",
+                  "properties": {
+                    "Copilot Basic": {
+                      "type": "integer",
+                      "minimum": 0,
+                      "maximum": 1000000000
+                    },
+                    "Copilot Premium": {
+                      "type": "integer",
+                      "minimum": 0,
+                      "maximum": 1000000000
+                    },
+                    "Claude Enterprise": {
+                      "type": "integer",
+                      "minimum": 0,
+                      "maximum": 1000000000
+                    },
+                    "ChatGPT Enterprise": {
+                      "type": "integer",
+                      "minimum": 0,
+                      "maximum": 1000000000
+                    }
+                  },
+                  "required": [
+                    "Copilot Basic",
+                    "Copilot Premium",
+                    "Claude Enterprise",
+                    "ChatGPT Enterprise"
+                  ],
+                  "additionalProperties": false
+                },
+                "_overlap": {
                   "type": "object",
                   "properties": {
                     "Copilot Basic": {

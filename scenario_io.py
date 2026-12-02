@@ -2,7 +2,7 @@
 import copy, hashlib, json, math, uuid
 from pathlib import Path
 from jsonschema import Draft202012Validator
-from model import DEFAULT, GROUPS, PLATFORMS, allocations, purchased_seats, with_purchased
+from model import DEFAULT, GROUPS, PLATFORMS, allocations, purchased_seats, with_purchased, active_count, cohort_counts
 from quality import BENCHMARK, MODEL_OPTIONS
 from weighting import SUITE, PRESETS, normalise
 
@@ -85,8 +85,14 @@ def validate(doc):
     if not set(b["models"])<=models or any(not set(ms)<=models for ms in i["portfolio"]["choices"].values()):
         raise ValueError("Modellvalg finnes ikke i benchmarkgrunnlaget.")
     if sum(effective_weights(b["base_weights"],b["harness_factors"]).values())<=0: raise ValueError("Minst én effektiv benchmarkvekt må være positiv.")
-    if sum(cfg["counts"].values())>cfg["workforce"] or cfg["workforce"]<=0: raise ValueError("Antall aktive kan ikke overstige ansatte; minst én ansatt kreves.")
+    if active_count(cfg)>cfg["workforce"] or cfg["workforce"]<=0: raise ValueError("Antall aktive kan ikke overstige ansatte; minst én ansatt kreves.")
     if any(sum(c["custom"][g].values())!=cfg["counts"][g] for g in GROUPS): raise ValueError("Egen aktiv fordeling må summere til antall aktive i hver profil.")
+    if "overlap" in cfg:
+        cohort_counts(cfg)
+        if "_overlap" not in c["custom"] or sum(c["custom"]["_overlap"].values())!=cfg["overlap"]:
+            raise ValueError("Egen lisensfordeling må inkludere korrekt overlapp.")
+    elif "_overlap" in c["custom"]:
+        raise ValueError("Overlappende lisensfordeling krever overlappende brukermodell.")
     with_purchased(c["custom"],c["custom_seats"],cfg["workforce"])
     if any(v!=sorted(v) for profiles in cfg["credits"].values() for v in profiles.values()): raise ValueError("Credits ved 1, 5 og 10 må være ikke-avtakende.")
     if c["claude_dev_price_mode"]=="Opus / Fable (standardpris)":
@@ -103,14 +109,18 @@ def legacy_cost(obj):
     c=default_cost(); old=copy.deepcopy(obj)
     cfg=old["config"]
     if not isinstance(cfg,dict): raise ValueError("config må være et objekt.")
-    cfg.setdefault("workforce",sum(cfg["counts"].values()))
+    cfg.setdefault("workforce",active_count(cfg))
     c.update({k:v for k,v in old.items() if k in c})
     c["config"]=cfg
     if "custom" not in old:
-        c["custom"]={g:{p:cfg["counts"][g] if p==(PLATFORMS[0] if g=="Tekst" else PLATFORMS[1]) else 0 for p in PLATFORMS} for g in GROUPS}
+        if "overlap" in cfg:
+            a=allocations(cfg)["Basic + Premium – spesialister"]
+            c["custom"]={k:v for k,v in a.items() if k!="_purchased_seats"}
+        else:
+            c["custom"]={g:{p:cfg["counts"][g] if p==(PLATFORMS[0] if g=="Tekst" else PLATFORMS[1]) else 0 for p in PLATFORMS} for g in GROUPS}
     if "custom_seats" not in old:
         c["custom_seats"]=purchased_seats(c["custom"])
-        c["custom_seats"][PLATFORMS[0]]+=cfg["workforce"]-sum(cfg["counts"].values())
+        c["custom_seats"][PLATFORMS[0]]+=cfg["workforce"]-active_count(cfg)
     q=default_cost()["quality"]
     q.update(old.get("quality",{}))
     q["requirements"]={g:q["requirements"].get(g,0) for g in GROUPS}
@@ -196,7 +206,7 @@ def encode(d):
 
 def preview(doc,kind):
     c=doc["inputs"]["cost"] if kind=="full" else doc
-    rows={"Ansatte":c["config"]["workforce"],"Aktive per måned":sum(c["config"]["counts"].values()),"Kostnadsmodus":c["cost_view"]}
+    rows={"Ansatte":c["config"]["workforce"],"Aktive per måned":active_count(c["config"]),"Kostnadsmodus":c["cost_view"]}
     if kind=="full":
         rows.update({"Scenario-ID":doc["scenario_id"],"Behovsprofil":doc["inputs"]["benchmark"]["preset"],"Modeller":len(doc["inputs"]["benchmark"]["models"]),"Lisenskolonner":len(doc["inputs"]["access"]["licenses"])})
     return rows

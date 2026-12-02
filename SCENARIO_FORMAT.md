@@ -16,11 +16,12 @@ Appversjon 2.0.0. Bruk `scenario.schema.json` for strukturell validering og `sce
 | inputs.portfolio | Modellvalg per portefølje, Gemini-valg, visning av øvre grenser og detaljvalg |
 | inputs.access | Valgte lisenskolonner, temaområder og søketekst |
 | inputs.cost.config.workforce | Antall ansatte, heltall |
-| inputs.cost.config.counts | Aktive brukere per måned, fordelt én gang i Tekst, Analyse, Utvikling |
+| inputs.cost.config.counts | Ved overlapp: Tekst = alle unike aktive; Analyse og Utvikling = delmengder. Uten overlap: eldre, eksklusive profiler. |
 | inputs.cost.config.seats | Pris per kjøpt sete per måned i seat_currency |
 | inputs.cost.config.seat_currency, fx | NOK eller USD per plattform; NOK per USD |
 | inputs.cost.config.annual_overhead | Fast drift i NOK/år per plattform med kjøpte seter |
-| inputs.cost.custom | Aktive per profil og hovedplattform; hver rad summerer til profilens antall aktive |
+| inputs.cost.config.overlap | Valgfritt heltall: antall aktive som gjør både analyse og utvikling. Fravær beholder eldre beregningsmåte. |
+| inputs.cost.custom | Aktive per oppgavetype og hovedplattform; hver rad summerer til oppgavetypens antall. Ved overlap er _overlap en rad med antall som gjør begge oppgaver per plattform. |
 | inputs.cost.custom_seats | Kjøpte hovedseter per plattform, inkludert ubrukte; summerer til ansatte |
 | inputs.cost.config.tokens | Millioner input- og outputtokens per aktiv bruker per måned ved 1×; gjelder Claude/ChatGPT |
 | inputs.cost.config.rates | USD per million input-/outputtokens, per tokenplattform og profil |
@@ -51,3 +52,5 @@ Last opp, kontroller forhåndsvisningen, og trykk Bruk importert scenario. Hele 
 ## Tester
 
 `python -m pytest -q` kjører den eksisterende regresjonspakken og nye scenario-/PDF-tester. GitHub Actions genererer også et eksemplar av faktisk appeksport og PDF som artefakt. Ingen betalte modell-API-er brukes.
+
+I overlappende modus er unike aktive lik Tekst. Antall spesialister er Analyse + Utvikling − overlap. Overlap må være mellom maks(0, Analyse + Utvikling − Tekst) og min(Analyse, Utvikling). Alle aktive bruker tekst; analyse og utvikling er additivt oppgaveforbruk. Seteprisen belastes én gang per hovedplattform per person. Eldre filer uten overlap beholder sine opprinnelige beregninger. Ved endring av brukerfordeling i grensesnittet tilbakestilles den egendefinerte lisensfordelingen til en gyldig standardfordeling.
