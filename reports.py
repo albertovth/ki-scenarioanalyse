@@ -98,10 +98,36 @@ def report_chart(st,title,figure,**kwargs):
     st.session_state.setdefault("_report_figures",[]).append((title,copy.deepcopy(figure)))
     return st.plotly_chart(figure,**kwargs)
 
+# Streamlit's browser replaces reserved near-black categorical colors with
+# theme colors. Kaleido has no Streamlit frontend, so resolve those placeholders
+# to the built-in light-theme palette for the white PDF page.
+# Source: Streamlit streamlit_plotly_theme.py and defaultCategoricalColorsArray.
+PDF_CATEGORY_COLORS = ("#0068c9","#83c9ff","#ff2b2b","#ffabab","#29b09d",
+                       "#7defa1","#ff8700","#ffd16a","#6d3fc0","#d5dae5")
+_PDF_COLOR_MAP = {f"#{i:06d}":color for i,color in enumerate(PDF_CATEGORY_COLORS,1)}
+
+def resolve_pdf_colors(figure):
+    """Copy a figure, resolving only color placeholders, never its data."""
+    import plotly.graph_objects as go
+    def colors(value):
+        if isinstance(value,str):
+            return _PDF_COLOR_MAP.get(value.lower(),value)
+        if isinstance(value,(list,tuple)):
+            return [colors(v) for v in value]
+        return value
+    def walk(value):
+        if isinstance(value,dict):
+            return {k:colors(v) if k in ("color","colorway","colors","colorscale","fillcolor","linecolor") else walk(v)
+                    for k,v in value.items()}
+        if isinstance(value,(list,tuple)):
+            return [walk(v) for v in value]
+        return value
+    return go.Figure(walk(figure.to_plotly_json()))
+
 @lru_cache(maxsize=32)
 def _plotly_png(spec):
     import plotly.io as pio
-    fig=pio.from_json(spec)
+    fig=resolve_pdf_colors(pio.from_json(spec))
     height=max(440,min(900,int(fig.layout.height or 540)))
     # Static export uses a white page and enough room for tick labels/legends.
     # Trace data, axis ranges, colors and legend entries are unchanged.
