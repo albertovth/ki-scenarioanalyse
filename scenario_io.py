@@ -173,6 +173,16 @@ def apply_cost(state,c):
     for k in list(state):
         if k.startswith("w_") or k in ("preset","import_options","_cost_input","_heat_key","_heat_z"): del state[k]
     state["preset"]=copy.deepcopy(c["config"]); state["import_options"]=copy.deepcopy(c); state["_cost_input"]=copy.deepcopy(c)
+    # Explicitly write population widgets before registration. Deleting a key
+    # and supplying a default alone can leave a previously mounted browser
+    # widget showing its old value even though the server uses the import.
+    cfg=c["config"]
+    state["w_workforce"]=cfg["workforce"]
+    state["w_usage_mode"]="Overlappende oppgaver" if "overlap" in cfg else "Eksklusive profiler (eldre scenario)"
+    for g in GROUPS:
+        state["w_count"+g]=cfg["counts"][g]
+    if "overlap" in cfg:
+        state["w_overlap"]=cfg["overlap"]
     state["w_claude_dev_price_mode"]=c["claude_dev_price_mode"]; state["w_claude_fable_share"]=c["claude_fable_share"]
     state["w_dual_scope"]=c["dual_scope"]
     for g,v in c["dual_shares"].items(): state["w_dual_share_"+g]=v
