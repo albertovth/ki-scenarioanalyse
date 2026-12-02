@@ -100,7 +100,7 @@ def show_benchmarks():
     st.download_button('Eksporter vektet resultat (CSV)',frame.to_csv(index=False,sep=';',decimal=',').encode('utf-8-sig'),'vektet_benchmark.csv','text/csv')
     st.download_button('Eksporter benchmarkgrunnlag og vekter (JSON)',json.dumps({'suite':suite,'weights':weights},ensure_ascii=False,indent=2),'benchmark_scenario.json','application/json')
 
-def show_platforms():
+def show_platforms(st):
     st.title('Plattformsammenligning – modell- og funksjonstilgang')
     data=json.loads((ROOT/'platform_access.json').read_text(encoding='utf8'))
     st.caption('Opprinnelige fire lisenser: 29.11.2026. Nye lisenser: dokumentgjennomgang og konsistenskontroll 01.12.2026, ikke bekreftede avtalerettigheter.')
@@ -139,6 +139,6 @@ def show_platforms():
     st.markdown('**Kilder for videre kontroll:** [Microsoft Copilot](https://learn.microsoft.com/en-us/microsoft-365/copilot/copilot-overview) · [Copilot Studio](https://learn.microsoft.com/en-us/microsoft-copilot-studio/) · [OpenAI Enterprise](https://openai.com/business/pricing/) · [Claude Enterprise](https://claude.com/pricing)')
 
     from reports import report_download
-    report_download("Funksjonstilgang og arkitektur",
+    report_download(st,"Funksjonstilgang og arkitektur",
         {"Lisenser":", ".join(selected),"Temaområder":", ".join(chosen),"Søk":query or "Alle"},
         report_sections,["Grønt = tilgang; gult = dokumentert begrensning; oransje = separat rettighet; rødt = dokumentert utilgjengelig; grått = utilstrekkelig dokumentert.","Dokumentgjennomgang 29.11–01.12.2026. Avtale, region og administratorinnstillinger må kontrolleres."])
