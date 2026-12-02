@@ -66,3 +66,45 @@ def test_app_overlapping_counts_and_pdf():
     at.radio(key="w_cost_view").set_value("Systemtilpasset forbrukssammenligning").run()
     assert not at.exception, str(at.exception)
     assert not at.error, str(at.error)
+
+
+def test_import_b_replaces_population_widgets_in_existing_session():
+    from streamlit.testing.v1 import AppTest
+    at=AppTest.from_file(str(Path(__file__).with_name("app.py")),default_timeout=240)
+    at.session_state["app_page"]="Kostnadssimulering"
+    at.run()
+    assert not at.exception, str(at.exception)
+    assert at.number_input(key="w_countAnalyse").value==100
+    assert at.number_input(key="w_countUtvikling").value==100
+    assert at.number_input(key="w_overlap").value==0
+    d=example_overlap()
+    d["inputs"]["page"]="Kostnadssimulering"
+    c=d["inputs"]["cost"]; cfg=c["config"]
+    cfg.update(counts={"Tekst":320,"Analyse":50,"Utvikling":50},overlap=50)
+    a=allocations(cfg)["Basic + Premium – spesialister"]
+    c["custom"]={k:v for k,v in a.items() if k!="_purchased_seats"}
+    c["custom_seats"]=purchased_seats(a)
+    d=validate(d)
+    state={"w_countAnalyse":100,"w_countUtvikling":100,"w_overlap":0}
+    apply(state,d)
+    assert state["w_countAnalyse"]==50
+    assert state["w_countUtvikling"]==50
+    assert state["w_overlap"]==50
+    at.session_state["_pending_import"]=parse_upload(encode(d))
+    at.run()
+    for _ in range(2):
+        assert not at.exception, str(at.exception)
+        assert not at.error, str(at.error)
+        assert at.radio(key="w_usage_mode").value=="Overlappende oppgaver"
+        assert at.number_input(key="w_workforce").value==400
+        assert {g:at.number_input(key="w_count"+g).value for g in GROUPS}==cfg["counts"]
+        assert at.number_input(key="w_overlap").value==50
+        saved=json.loads(at.session_state["_last_scenario_json"])["inputs"]["cost"]["config"]
+        assert saved["counts"]==cfg["counts"]
+        assert saved["overlap"]==50
+        at.run()
+    at.number_input(key="w_countAnalyse").set_value(60).run()
+    assert not at.exception, str(at.exception)
+    assert not at.error, str(at.error)
+    assert at.number_input(key="w_countAnalyse").value==60
+    assert at.number_input(key="w_overlap").value==50
