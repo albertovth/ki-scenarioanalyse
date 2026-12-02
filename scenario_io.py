@@ -69,6 +69,7 @@ def validate(doc):
     if not _finite(doc): raise ValueError("Tall må være endelige.")
     err=next(iter(VALIDATOR.iter_errors(doc)),None)
     if err: raise ValueError(" / ".join(map(str,err.absolute_path))+": "+err.message)
+    if doc["app_version"]!=APP_VERSION: raise ValueError("Appversjonen avviker; migrer scenarioet eksplisitt.")
     if doc["data_version"]!=DATA_VERSION: raise ValueError("Dataversjonen avviker. Bruk samme datagrunnlag eller migrer scenarioet eksplisitt.")
     i=doc["inputs"]; b=i["benchmark"]; c=i["cost"]; cfg=c["config"]
     models=set()
@@ -77,6 +78,10 @@ def validate(doc):
         if any(not m.strip() or normalise(v,test) is None for m,v in vals.items()): raise ValueError("Ugyldig benchmarkverdi eller modellnavn: "+test["id"])
         if not b["user_edits"].strip() and vals!=test["values"]: raise ValueError("Endrede benchmarkdata krever kilde/dato i user_edits.")
     if not models: raise ValueError("Benchmarkgrunnlaget må ha minst én modell.")
+    port=i["portfolio"]
+    allowed=set(PORTFOLIOS)-({"Gemini Enterprise (Standard / Plus)"} if not port["include_gemini"] else set())
+    if port["detail"] not in allowed|{"ChatGPT + Claude Enterprise"}: raise ValueError("Ugyldig porteføljevalg for detaljvisning.")
+    if c["heat_a"] not in STRATEGIES or c["heat_b"] not in STRATEGIES: raise ValueError("Ukjent sensitivitetsalternativ.")
     if not set(b["models"])<=models or any(not set(ms)<=models for ms in i["portfolio"]["choices"].values()):
         raise ValueError("Modellvalg finnes ikke i benchmarkgrunnlaget.")
     if sum(effective_weights(b["base_weights"],b["harness_factors"]).values())<=0: raise ValueError("Minst én effektiv benchmarkvekt må være positiv.")
@@ -147,6 +152,7 @@ def capture(state):
     b["detail"]=state.get("multi_benchmark",b["detail"])
     p=i["portfolio"]; p["include_gemini"]=state.get("portfolio_add_gemini",False); p["show_bounds"]=state.get("portfolio_show_bounds",False)
     p["detail"]=state.get("portfolio_detail",p["detail"])
+    if not p["include_gemini"] and p["detail"]=="Gemini Enterprise (Standard / Plus)": p["detail"]="Copilot Premium"
     p["choices"]={k:[m for m in state.get("portfolio_choice_"+k,v) if m in models] for k,v in PORTFOLIOS.items()}
     a=i["access"]; a["licenses"]=list(state.get("access_selected_licenses",a["licenses"])); a["areas"]=list(state.get("access_areas",a["areas"])); a["query"]=state.get("access_query","")
     i["cost"]=copy.deepcopy(state.get("_cost_input",i["cost"]))
