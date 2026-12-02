@@ -126,3 +126,8 @@ Appen åpner på **Modellkapasitet og vekter**, med forhåndsutfylte, delbare be
 Velg **Funksjonstilgang og arkitektur** for de fargekodede tabellene (inkludert Microsoft 365, Studio, MCP, Power Platform, sikkerhet og prisvilkår). Velg **Kostnadssimulering** for eksisterende scenarioer, lisensfordeling, kurver, marginalkostnader, krysningspunkter og sensitivitetskart. Det opprinnelige konfigurasjonsspesifikke Agent Arena-kravet i kostnadsmodulen er separat fra den nye vektede familieanalysen; vektede familiepoeng er ikke automatisk brukt som bekreftet tilgang til en bestemt modell/innsats.
 
 Ingen kontinuerlig polling, automatiske oppdateringer, registrering, database, modell-API eller bakgrunnsjobber. Bare aktiv analysemodul kjøres. Streamlit kjører ved åpning og brukerinteraksjon; vektendringer sendes samlet med en knapp. Data og scenarioer kan endres i økten og eksporteres lokalt. De lagres ikke i en sentral database. Se DATA_SOURCES.md for attribusjon. MIT gjelder egen kode; benchmarkdata beholder CC BY 4.0. Ved publisering i Streamlit Cloud skal fortrolige data ikke registreres.
+
+
+## Scenarioformat og modulrapporter (v2.0.0)
+
+Bruk **Hele scenarioet** i sidepanelet for å importere og eksportere alle moduler med én JSON-fil. Forhåndsvisningen vises før import. Last ned modulrapport (PDF) fra den aktuelle modulen. Kostnadsmodulen skiller antall ansatte, aktive per måned og kjøpte seter. Se [feltoversikten](SCENARIO_FORMAT.md), [JSON Schema](scenario.schema.json) og [eksempelfil eksportert fra appen](scenario.example.json). Pris- og kapasitetsforutsetninger må fortsatt verifiseres mot avtalen.

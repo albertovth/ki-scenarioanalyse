@@ -4,7 +4,10 @@ import plotly.express as px
 import plotly.graph_objects as go
 import streamlit as st
 from quality import evaluate_scenario, score_for, BENCHMARK, MODEL_OPTIONS, ACCESS_OPTIONS, TEST_OPTIONS
-from model import (GROUPS, PLATFORMS, DEFAULT, allocations, cost, total, factors_at, knots, crossings, usage, seat_nok)
+from model import (GROUPS, PLATFORMS, DEFAULT, allocations, cost, total, factors_at, knots, crossings, usage, seat_nok, purchased_seats, with_purchased)
+from scenario_io import (capture, apply, apply_cost, parse_upload, preview, encode, default_cost, default_scenario)
+from reports import report_download
+import uuid
 
 st.set_page_config(page_title='KI-plattformer | Scenarioanalyse', layout='wide')
 COLORS={'Fast tilgang':'#8499B2','Fast plattformdrift':'#BFC5CE','Tekst':'#A7C9DF','Analyse':'#69AFA1','Utvikling':'#DAA65D'}
@@ -113,7 +116,7 @@ from weighting import ranking
 EDITOR_KEYS = {'w_bscores', 'w_qmatrix'}
 for _key in list(st.session_state):
     if _key not in EDITOR_KEYS and not _key.startswith('w_editor_') and (
-        _key.startswith(('w_', 'multi_w_', 'portfolio_choice_')) or _key in ('multi_preset', 'multi_models', 'portfolio_detail', 'portfolio_show_bounds')
+        _key.startswith(('w_', 'multi_w_', 'portfolio_choice_', 'access_')) or _key in ('multi_preset', 'multi_models', 'portfolio_detail', 'portfolio_show_bounds', 'portfolio_add_gemini', 'multi_benchmark')
     ):
         st.session_state[_key] = st.session_state[_key]
 
@@ -286,7 +289,7 @@ Høyere resultat er bedre i alle disse testene, men råpoeng kan ikke legges sam
     st.dataframe(raw,hide_index=True,use_container_width=True)
     normal=pd.DataFrame([{'Modell':m,**{b['name']:normalise(b['values'].get(m),b) for b in bs}} for m in selected]).set_index('Modell')
     st.plotly_chart(px.imshow(normal.astype(float),zmin=0,zmax=100,color_continuous_scale='Blues',aspect='auto',labels={'color':'Normalisert score'}),use_container_width=True)
-    bid=st.selectbox('Velg enkeltbenchmark', [b['id'] for b in bs],format_func=lambda id:next(b['name'] for b in bs if b['id']==id))
+    bid=st.selectbox('Velg enkeltbenchmark', [b['id'] for b in bs],format_func=lambda id:next(b['name'] for b in bs if b['id']==id),key='multi_benchmark')
     b=next(b for b in bs if b['id']==bid)
     sub=pd.DataFrame([{'Modell':m,'Resultat':b['values'][m]} for m in selected if m in b['values']])
     if not sub.empty: st.plotly_chart(px.bar(sub.sort_values('Resultat',ascending=True),x='Resultat',y='Modell',orientation='h',labels={'Resultat':b['unit']}),use_container_width=True)
@@ -335,6 +338,9 @@ Høyere resultat er bedre i alle disse testene, men råpoeng kan ikke legges sam
             for k in ['multi_models','multi_editor']: st.session_state.pop(k,None)
             st.rerun()
     if suite.get('user_edits'): st.warning('Egendefinerte benchmarkverdier: '+suite['user_edits'])
+    report_download("Modellkapasitet og vekter",{"Behovsprofil":preset,"Modeller":", ".join(selected),"Skala":"Normalisert score 0–100; dekning i prosent","Egne benchmarkdata":suite.get("user_edits","Nei")},
+        [("Vekter og harness-faktorer",wf),("Vektet score og datadekning",frame),("Sensitivitet",comp),("Benchmarkresultater – rå enheter",raw),("Valgt benchmark – "+b["unit"],sub)],
+        ["Rangering krever full datadekning. Matematiske grenser er ikke estimater.","Benchmarkene har ulike testmiljøer og innsatsnivåer; ikke mål på praktisk plattformytelse."])
     st.download_button('Eksporter vektet resultat (CSV)',frame.to_csv(index=False,sep=';',decimal=',').encode('utf-8-sig'),'vektet_benchmark.csv','text/csv')
     st.download_button('Eksporter benchmarkgrunnlag og vekter (JSON)',json.dumps({'suite':suite,'weights':weights,'base_weights':base,'harness_factors':factors,'harness_classification':{b['id']:harness_group(b) for b in bs}},ensure_ascii=False,indent=2),'benchmark_scenario.json','application/json')
 
@@ -456,6 +462,9 @@ def show_portfolios():
     st.caption('Detaljtabellen viser hvilken modell som vinner hver test, dens normaliserte score og bidraget til porteføljens total. Vektet dekning for en portefølje kan være 100 % selv om noen enkeltmodeller mangler resultater.')
     p=st.selectbox('Vis beste målte modell per benchmark',list(choices),index=1,key='portfolio_detail')
     if results[p]: st.dataframe(pd.DataFrame(results[p]['rows']),hide_index=True,use_container_width=True)
+    report_download("Modellporteføljer",{"Behovsprofil":st.session_state.get("multi_preset","Balansert"),"Effektive vekter":str(weights),"Valgte modeller":str(choices),"Øvre grenser i diagram":show_bounds,"Enhet":"Normaliserte poeng 0–100, dekning i prosent"},
+        [("Porteføljer og komplementaritet",frame),("Beste modell per benchmark – "+p,pd.DataFrame(results[p]["rows"]) if results[p] else pd.DataFrame())],
+        ["Teoretisk potensial, forutsetter tilgjengelige modeller og riktig ruting. Manglende målinger gir matematiske grenser, ikke estimert ytelse."])
     st.download_button('Porteføljeresultat (.csv)',frame.to_csv(index=False,sep=';',decimal=',').encode('utf-8-sig'),'modellportefoljer.csv','text/csv')
     st.subheader('Fra modellkapasitet til beslutning')
     st.write('En flermodellplattform kan gi komplementære styrker gjennom én lisens. Parallelle lisenser kan også gi dette, men har andre faste og variable kostnader. Vurder faktisk tilgang og oppgavetester i funksjonsmodulen; bruk deretter kostnadsmodulen, inkludert dobbeltlisensiering. Ingen automatisk kobling fra porteføljepoeng til kostnad eller godkjent tilgang.')
@@ -474,6 +483,10 @@ def dual_cost(cfg, factors, shares, target):
         for p,share in [('Claude Enterprise',shares[g]),('ChatGPT Enterprise',1-shares[g])]:
             used.add(p); out['Fast tilgang']+=12*n*seat_nok(cfg,p)
             if cfg['token_billing'][p]: out[g]+=12*n*factors[g]*share*sum(v*r for v,r in zip(cfg['tokens'][g],cfg['rates'][p][g]))*cfg['fx']
+    if 'workforce' in cfg:
+        inactive=cfg['workforce']-sum(cfg['counts'].values())
+        for p in (('Copilot Basic',) if target else ('Claude Enterprise','ChatGPT Enterprise')):
+            if inactive: used.add(p); out['Fast tilgang']+=12*inactive*seat_nok(cfg,p)
     out['Fast plattformdrift']=sum(cfg['annual_overhead'][p] for p in used)
     return out
 
@@ -612,8 +625,35 @@ def show_adjusted_cost(cfg, active, levels, selected, xmax, gate, opts):
                'Dette er en følsomhetsanalyse, ikke en måling av kostnad per fullført oppgave. '
                'Null fakturerbart forbruk forblir null uansett faktor. Inkluderte kvoter og ekstra verktøykostnader er ikke automatisk beregnet.')
     st.download_button('Systemtilpassede kostnader (.csv)',frame.to_csv(index=False,sep=';',decimal=',').encode('utf-8-sig'),'systemtilpassede_kostnader.csv','text/csv')
+    report_download('Kostnadssimulering – systemtilpasset',{**cost_assumptions(),'Systemfaktorer':str(mult)}, [('Kjøpte seter og aktive',seat_rows),('Årlig merkostnad (NOK)',frame),('Kvalifisering',qualification)],cost_caveats)
     return mult
 
+
+# Import before any affected widget is instantiated.
+if "_pending_import" in st.session_state:
+    kind,incoming=st.session_state.pop("_pending_import")
+    if kind=="full": apply(st.session_state,incoming)
+    else: apply_cost(st.session_state,incoming)
+if "scenario_id" not in st.session_state: st.session_state.scenario_id=str(uuid.uuid4())
+with st.sidebar.expander("Hele scenarioet",expanded=True):
+    st.text_input("Scenario-ID",key="scenario_id")
+    uploaded_all=st.file_uploader("Last inn scenario (.json)",type="json",key="scenario_upload")
+    if uploaded_all is not None:
+        try:
+            kind, incoming=parse_upload(uploaded_all.getvalue())
+            st.caption("Forhåndsvisning: "+("alle moduler" if kind=="full" else "kun eldre kostnadsscenario"))
+            st.write(preview(incoming,kind))
+            if st.button("Bruk importert scenario",key="scenario_apply"):
+                st.session_state["_pending_import"]=(kind,incoming)
+                st.rerun()
+        except (ValueError,TypeError,KeyError,AttributeError,OverflowError) as e:
+            st.error("Ugyldig scenariofil: "+str(e))
+def full_export():
+    try:
+        data=encode(capture(st.session_state))
+        st.session_state["_last_scenario_json"]=data
+        st.sidebar.download_button("Last ned scenario",data,"ki_scenario_v1.json","application/json",key="full_export")
+    except ValueError as e: st.sidebar.warning("Scenario kan ikke eksporteres før inndata er korrigert: "+str(e))
 
 page=st.sidebar.radio('Velg analyseområde',['Modellkapasitet og vekter','Modellporteføljer','Funksjonstilgang og arkitektur','Kostnadssimulering'],key='app_page')
 with st.sidebar.expander('Start her – hva skal jeg velge?'):
@@ -634,6 +674,7 @@ if page!='Kostnadssimulering':
     else:
         platform_reading_help()
         show_platforms()
+    full_export()
     st.stop()
 
 if 'preset' not in st.session_state: st.session_state.preset=copy.deepcopy(DEFAULT)
@@ -641,43 +682,20 @@ with st.sidebar:
     st.header('Scenario')
     cost_view=st.radio('Kostnadsmodul',['Rå token- og Credit-sammenligning','Systemtilpasset forbrukssammenligning'],index=int(st.session_state.get('import_options',{}).get('cost_view')=='Systemtilpasset forbrukssammenligning'),key='w_cost_view')
     st.caption('Velg rå sammenligning for like tokenvolumer, eller systemtilpasset for å justere ressursforbruket per plattform. Begge bruker de samme prisene og brukergruppene. Du kan begynne med standardscenarioet.')
-    st.caption('Import: last opp en tidligere eksportert kostnadsscenario-JSON og trykk Bruk importert scenario. Tilbakestill gjenoppretter kostnadsdelens standardverdier; den tilbakestiller ikke modellanalysens egne benchmarkvekter.')
-    uploaded=st.file_uploader('Last inn scenario (.json)',type='json')
-    if st.button('Bruk importert scenario',disabled=uploaded is None):
-        try:
-            obj=json.load(uploaded); candidate=obj['config']; custom=obj.get('custom',{})
-            # Validate schema via required model calculations and nonnegative inputs.
-            def valid_tree(v):
-                if isinstance(v,dict): return all(valid_tree(x) for x in v.values())
-                if isinstance(v,list): return all(valid_tree(x) for x in v)
-                return not isinstance(v,(int,float)) or (v>=0 and v<float('inf'))
-            def shape(a,b):
-                if isinstance(b,dict): return isinstance(a,dict) and all(k in a and shape(a[k],v) for k,v in b.items())
-                if isinstance(b,list): return isinstance(a,list) and len(a)==len(b) and all(shape(x,y) for x,y in zip(a,b))
-                if isinstance(b,bool): return isinstance(a,bool)
-                if isinstance(b,(int,float)): return isinstance(a,(int,float)) and not isinstance(a,bool)
-                return isinstance(a,str)
-            assert shape(candidate,DEFAULT) and valid_tree(candidate) and candidate['fx']>0
-            assert all(isinstance(candidate['counts'][g],int) for g in GROUPS)
-            assert all(candidate['seat_currency'][p] in ('NOK','USD') for p in PLATFORMS)
-            total(candidate,next(iter(allocations(candidate).values())),dict.fromkeys(GROUPS,1.))
-            for k in list(st.session_state):
-                if k.startswith('w_'): del st.session_state[k]
-            st.session_state.preset=candidate; st.session_state.import_options=obj; st.rerun()
-        except Exception as e: st.error(f'Ugyldig scenariofil: {e}')
     if st.button('Tilbakestill standardforutsetningene'):
         for k in list(st.session_state):
-            if k.startswith('w_') or k in ('preset','import_options'): del st.session_state[k]
+            if k.startswith('w_') or k in ('preset','import_options','_cost_input'): del st.session_state[k]
         st.rerun()
     cfg=copy.deepcopy(st.session_state.preset)
     opts=st.session_state.get('import_options',{})
-    st.subheader('Brukergrupper')
-    st.caption('Tekst = f.eks. korrektur, oversettelse og oppsummering. Analyse = f.eks. utredning, beregninger og dataanalyse. Utvikling = f.eks. programmering, agent- og apputvikling. Fordel hver ansatt etter hovedbehov én gang; dette er forenklede brukerprofiler, ikke stillingstitler.')
+    st.subheader('Ansatte og aktive brukere')
+    cfg['workforce']=st.number_input('Ansatte totalt',min_value=1,value=int(cfg.get('workforce',sum(cfg['counts'].values()))),step=1,key='w_workforce')
+    st.caption('Tekst = f.eks. korrektur, oversettelse og oppsummering. Analyse = f.eks. utredning, beregninger og dataanalyse. Utvikling = f.eks. programmering, agent- og apputvikling. Fordel aktive brukere per måned én gang etter teknisk forbruksprofil. Tekstarbeid kan inngå i alle profiler. Kjøpte lisenser bestemmer ikke profilen.')
     for g in GROUPS:
-        cfg['counts'][g]=st.number_input(g+' – antall ansatte',min_value=0,value=int(cfg['counts'][g]),step=1,key='w_count'+g)
+        cfg['counts'][g]=st.number_input(g+' – aktive per måned',min_value=0,value=int(cfg['counts'][g]),step=1,key='w_count'+g)
     N=sum(cfg['counts'].values())
-    st.metric('Ansatte totalt',fmt(N))
-    if N==0: st.warning('Legg inn minst én ansatt.'); st.stop()
+    st.metric('Aktive per måned',fmt(N))
+    if N>cfg['workforce']: st.error('Aktive kan ikke overstige antall ansatte.'); st.stop()
     st.subheader('Forbruk i valgt scenario')
     levels={g:num(g+' – faktor',opts.get('levels',{}).get(g,1.),'w_factor'+g,.25) for g in GROUPS}
     st.caption('1× = referansevolum per bruker. Gruppene kan endres uavhengig.')
@@ -809,7 +827,7 @@ with st.expander('1. Priser, avtaler og fast kostnad',expanded=False):
             if p in cfg['token_billing']:
                 cfg['token_billing'][p]=st.checkbox('Tokenbasert tillegg',value=cfg['token_billing'][p],key='w_billing'+p)
             st.caption(f'{seat_nok(cfg,p):,.2f} NOK per sete/mnd.')
-    st.caption('Årlig plattformkostnad påløper én gang dersom minst én bruker er allokert. Slå av tokenbasert tillegg bare hvis avtalen dekker det modellerte forbruket; overforbruk er ikke automatisk beregnet.')
+    st.caption('Årlig plattformkostnad påløper én gang dersom minst ett sete er kjøpt. Slå av tokenbasert tillegg bare hvis avtalen dekker det modellerte forbruket; overforbruk er ikke automatisk beregnet.')
     st.markdown("**Gemini Enterprise – prisgrunnlag, ikke kostnadskurve:** Google oppgir en startpris på 30 USD per sete per måned for Standard/Plus samlet som tilbudskategori, ikke en bekreftet pris for hver utgave. I dokumentert kvoteregime gir Standard og Plus henholdsvis 160 og 200 assistentforespørsler per sete per dag til en felles kvotepool. Overforbruk og tredjepartsmodeller kan faktureres separat. Antall forespørsler kan ikke omregnes til fakturerbare tokens uten antakelser om oppgavemiks, daglig forbruk og avtale. Derfor inngår ikke Gemini i kostnadskurvene; ukjent kostnad behandles ikke som null. Se [prisoversikt](https://gemini.google/us/subscriptions/?Fdc=gemini_lp&Gdc=owned&hl=en), [kvoter og fakturering](https://docs.cloud.google.com/gemini/enterprise/docs/quotas-and-pay-as-you-go-usage) og [avtaleinformasjon](https://cloud.google.com/gemini-enterprise/faq). Kontrollert 01.12.2026.")
 with st.expander('2. Differensiert token- og Credit-forbruk',expanded=False):
     st.write('Tokens er biter av tekst/kode som modellen behandler; de er ikke det samme som ord eller antall spørsmål. Input er det som sendes til modellen (inkludert eventuell kontekst); output er det modellen genererer, og kan omfatte fakturerbare resonneringstokens etter leverandørens vilkår. 0,2 i feltet betyr 200 000 tokens per ansatt per måned. Verdiene er illustrative referanser ved faktor 1, ikke observert forbruk.')
@@ -860,26 +878,34 @@ if any(v != sorted(v) for profiles in cfg['credits'].values() for v in profiles.
 
 scenarios=allocations(cfg)
 with st.expander('3. Egen lisensfordeling – kombiner alle fire plattformer',expanded=False):
-    st.caption('Angi antall ansatte på hver tilleggslisens. Resterende ansatte i hver gruppe får Basic. Ingen dobbeltlisenser i denne modellen.')
+    st.caption('Fordel aktive brukere på hovedplattform, uavhengig av kjøpte seter. Avanserte seter erstatter Basic som hovedplattform; underliggende M365-grunnlisens er ikke medregnet.')
     custom={}
     for g,c in zip(GROUPS,st.columns(3)):
         with c:
             st.write('**'+g+'**')
-            row={}
-            remaining=cfg['counts'][g]
+            row={}; remaining=cfg['counts'][g]
             for p in PLATFORMS[1:]:
                 default=min(remaining,int(opts.get('custom',{}).get(g,{}).get(p,remaining if p==PLATFORMS[1] and g!='Tekst' else 0)))
-                # Dynamic bounds are handled by validation instead of changing widget identity.
-                n=st.number_input(p,min_value=0,value=default,step=1,key='w_custom'+g+p)
-                row[p]=n; remaining-=n
-                remaining=max(0,remaining)
+                n=st.number_input(p+' – aktive',min_value=0,value=default,step=1,key='w_custom'+g+p)
+                row[p]=n; remaining=max(0,remaining-n)
             row[PLATFORMS[0]]=cfg['counts'][g]-sum(row.values())
             custom[g]=row
-            st.write(f'Basic: {row[PLATFORMS[0]]}')
-    if all(custom[g][PLATFORMS[0]]>=0 for g in GROUPS): scenarios['Egen kombinasjon']=custom
-    else: st.error('Antall tilleggslisenser overstiger antall ansatte i minst én gruppe. Egen kombinasjon utelates.')
+            st.write(f'Basic – aktive: {row[PLATFORMS[0]]}')
+    st.markdown('**Kjøpte seter – også ubrukte**')
+    custom_seats={}
+    for p,c in zip(PLATFORMS[1:],st.columns(3)):
+        with c:
+            default=sum(max(0,custom[g][p]) for g in GROUPS)
+            custom_seats[p]=st.number_input(p+' – kjøpte seter',min_value=0,value=int(opts.get('custom_seats',{}).get(p,default)),step=1,key='w_purchased_'+p)
+    custom_seats[PLATFORMS[0]]=cfg['workforce']-sum(custom_seats.values())
+    st.write(f"Basic – seter: {custom_seats[PLATFORMS[0]]}")
+    try:
+        if any(n<0 for row in custom.values() for n in row.values()): raise ValueError("Aktiv fordeling overstiger antall aktive i en profil.")
+        scenarios['Egen kombinasjon']=with_purchased(custom,custom_seats,cfg['workforce'])
+    except ValueError as e:
+        st.error(str(e))
 
-st.write('**Lisensstrategier:** Basic – alle betyr Basic til alle ansatte. Premium/Claude/ChatGPT – alle betyr den respektive tilleggsløsningen til alle. Basic + ... – spesialister betyr Basic til Tekst og den valgte tilleggsløsningen til Analyse og Utvikling. Egen kombinasjon bruker antallene du har angitt. Hver ansatt får én hovedplattform i denne delen; dobbeltlisens behandles separat.')
+st.write('**Lisensstrategier:** Alle-strategier kjøper seter til hele arbeidsstokken. Spesialiststrategier kjøper avanserte seter til aktive i Analyse og Utvikling, Basic til øvrige. Egen kombinasjon skiller aktiv tildeling fra kjøpte seter. Dobbeltlisens behandles separat.')
 st.caption('Valgene under bestemmer hvilke strategier som vises og sammenlignes, ikke antall ansatte eller kostnad per bruker.')
 chosen=st.multiselect('Alternativer som skal sammenlignes',list(scenarios),default=[s for s in opts.get('chosen',['Basic – alle','Premium – alle','Claude – alle','ChatGPT – alle','Basic + Premium – spesialister','Basic + Claude – spesialister','Basic + ChatGPT – spesialister','Egen kombinasjon']) if s in scenarios],key='w_chosen')
 chosen=[s for s in chosen if s in scenarios]
@@ -896,9 +922,37 @@ if gate:
 else:
     st.caption('Kvalitetsfilter er av. Økonomiske resultater gjelder også alternativer med uavklarte eller ikke oppfylte krav.')
 active={s:scenarios[s] for s in chosen}
+seat_rows=pd.DataFrame([{"Alternativ":name,"Plattform":p,"Kjøpte seter":n,"Aktive per måned":sum(a[g][p] for g in GROUPS),"Fast setepris (NOK/mnd.)":seat_nok(cfg,p)} for name,a in active.items() for p,n in purchased_seats(a).items()])
+st.dataframe(seat_rows,hide_index=True,use_container_width=True)
+def cost_snapshot(mult=None):
+    state=default_cost()
+    state.update(config=cfg,custom=custom,custom_seats=custom_seats,levels=levels,selected=selected,xmax=xmax,chosen=list(qualification['Alternativ']),
+        quality=dict(requirements=requirements,evidence=evidence,gate=gate,benchmark=benchmark),cost_view=cost_view,
+        consumption_factors=mult or {p:{g:st.session_state.get('w_consumption_'+p+g,opts.get('consumption_factors',{}).get(p,{}).get(g,1.)) for g in GROUPS} for p in PLATFORMS},
+        claude_dev_price_mode=st.session_state.get('w_claude_dev_price_mode',state['claude_dev_price_mode']),
+        claude_fable_share=st.session_state.get('w_claude_fable_share',opts.get('claude_fable_share',100)),
+        dual_scope=st.session_state.get('w_dual_scope',opts.get('dual_scope',state['dual_scope'])),
+        dual_shares={g:st.session_state.get('w_dual_share_'+g,opts.get('dual_shares',{}).get(g,50)) for g in GROUPS},
+        heat_a=st.session_state.get('w_heat_a',opts.get('heat_a',chosen[0])),
+        heat_b=st.session_state.get('w_heat_b',opts.get('heat_b',chosen[min(1,len(chosen)-1)])),
+        crossdetail=st.session_state.get('w_crossdetail',opts.get('crossdetail',0)))
+    st.session_state['_cost_input']=copy.deepcopy(state)
+    return state
+def cost_assumptions():
+    return {"Ansatte":cfg['workforce'],"Aktive per måned":sum(cfg['counts'].values()),"Aktive profiler":str(cfg['counts']),
+        "Valuta og periode":"NOK per år, ekskl. mva.","Regnekurs NOK/USD":cfg['fx'],"Forbruksfaktorer":str(levels),
+        "Kurvegrupper":", ".join(selected),"Maksimum x":xmax,"Priser per sete/mnd.":str(cfg['seats']),"Setevaluta":str(cfg['seat_currency']),
+        "Tokenreferanser (mill. per aktiv/mnd., input/output)":str(cfg['tokens']),
+        "Fakturerbare Credits (per aktiv/mnd. ved 1, 5, 10×)":str(cfg['credits']),
+        "USD per million tokens":str(cfg['rates']),"USD per Credit":cfg['credit_usd'],"Tokenbasert tillegg":str(cfg['token_billing']),
+        "Fast drift NOK/år":str(cfg['annual_overhead']),"Kvalitetsfilter":gate}
+cost_caveats=["Årlig merkostnad, ikke TCO; underliggende M365, mva., rabatter og ekstra infrastruktur er ikke automatisk medregnet.",
+    "Kjøpte seter belastes også når de er ubrukte. Variable kostnader følger aktive brukere. Credits er netto fakturerbare antakelser; inkludert tokenforbruk håndteres med eksisterende avtalevalg. Ingen token–Credit-omregning."]
 if cost_view=='Systemtilpasset forbrukssammenligning':
     mult=show_adjusted_cost(cfg,active,levels,selected,xmax,gate,opts)
-    state={'config':cfg,'custom':custom,'levels':levels,'selected':selected,'xmax':xmax,'chosen':list(qualification['Alternativ']),'quality':{'requirements':requirements,'evidence':evidence,'gate':gate,'benchmark':benchmark},'consumption_factors':mult,'cost_view':cost_view}
+    cost_snapshot(mult)
+    full_export()
+    state={'config':cfg,'custom':custom,'custom_seats':custom_seats,'levels':levels,'selected':selected,'xmax':xmax,'chosen':list(qualification['Alternativ']),'quality':{'requirements':requirements,'evidence':evidence,'gate':gate,'benchmark':benchmark},'consumption_factors':mult,'cost_view':cost_view}
     st.download_button('Systemtilpasset scenario (.json)',json.dumps(state,ensure_ascii=False,indent=2),file_name='ki_systemtilpasset_scenario.json',mime='application/json')
     st.markdown('Prisgrunnlag: [OpenAI Enterprise rate card](https://help.openai.com/en/articles/20001415-chatgpt-rate-card-enterprise-token-based-pricing) · [Anthropic modellpriser](https://platform.claude.com/docs/en/about-claude/pricing). Standardpriser, ikke bekreftede avtalevilkår.')
     st.stop()
@@ -1023,7 +1077,10 @@ st.caption('JSON kan brukes til å gjenoppta kostnadsscenarioet ved import. CSV-
 st.subheader('Eksporter scenario')
 st.caption('Scenario-JSON inneholder også benchmarkverdiene og kildeopplysningene. Del bare data du har rett til å videreformidle. Ikke del filer med fortrolige opplysninger.')
 def csv(df): return df.to_csv(index=False,sep=';',decimal=',').encode('utf-8-sig')
-state={'config':cfg,'custom':custom,'levels':levels,'selected':selected,'xmax':xmax,'chosen':list(qualification['Alternativ']),'quality':{'requirements':requirements,'evidence':evidence,'gate':gate,'benchmark':benchmark},'cost_view':cost_view,'consumption_factors':{p:{g:st.session_state.get('w_consumption_'+p+g,opts.get('consumption_factors',{}).get(p,{}).get(g,1.)) for g in GROUPS} for p in PLATFORMS}}
+state={'config':cfg,'custom':custom,'custom_seats':custom_seats,'levels':levels,'selected':selected,'xmax':xmax,'chosen':list(qualification['Alternativ']),'quality':{'requirements':requirements,'evidence':evidence,'gate':gate,'benchmark':benchmark},'cost_view':cost_view,'consumption_factors':{p:{g:st.session_state.get('w_consumption_'+p+g,opts.get('consumption_factors',{}).get(p,{}).get(g,1.)) for g in GROUPS} for p in PLATFORMS}}
+cost_snapshot()
+full_export()
+report_download('Kostnadssimulering – rå',cost_assumptions(), [('Kjøpte seter og aktive',seat_rows),('Årlig merkostnad (NOK)',parts),('Krysningspunkter',crossing_df),('Kvalifisering',qualification),('Månedlig forbruk',detail)],cost_caveats)
 c=st.columns(4)
 with c[0]: st.download_button('Scenario (.json)',json.dumps(state,ensure_ascii=False,indent=2),file_name='ki_scenario.json',mime='application/json')
 with c[1]: st.download_button('Kostnader (.csv)',csv(parts),'kostnader.csv','text/csv')

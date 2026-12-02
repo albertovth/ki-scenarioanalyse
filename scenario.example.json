@@ -1,0 +1,523 @@
+{
+  "schema_version": 1,
+  "scenario_id": "rundtur-test",
+  "app_version": "2.0.0",
+  "data_version": "261a22dab9e67f6d76e9723d021ce7ce904c0fabdb1ede7315f4fcee6ad214c7",
+  "inputs": {
+    "page": "Kostnadssimulering",
+    "benchmark": {
+      "preset": "Analyse",
+      "base_weights": {
+        "agent": 17,
+        "chat": 11,
+        "text": 5,
+        "arc2": 33,
+        "gpqa": 19,
+        "math": 4,
+        "aime": 8,
+        "webdev": 13,
+        "fact": 2
+      },
+      "harness_factors": {
+        "Modellnær": 0.7,
+        "Verktøystøttet": 1.2,
+        "Interaktiv / brukerpreferanse": 1.5,
+        "Agentbasert": 1.8
+      },
+      "models": [
+        "GPT-6.2 Astra",
+        "Gemini 4 Neon",
+        "Grok 4.7"
+      ],
+      "detail": "agent",
+      "values": {
+        "agent": {
+          "GPT-6.2 Sol": 1240.7,
+          "GPT-6.2 Astra": 1274.5,
+          "Claude Sonnet 5.5": 1291.8,
+          "Claude Opus 5.5": 1342.1,
+          "Claude Fable 5.2": 1448.5,
+          "GPT-6.1 Sol": 1237.3,
+          "GPT-6.1 Terra": 1229.9,
+          "GPT-6 Luna": 1099.8,
+          "GPT-5.6 Sol": 1140,
+          "GPT-6 Astra": 1283.9,
+          "Gemini 4 Neon": 1331.394702,
+          "Gemini 4 Carbon": 1304.07348,
+          "Grok 4.7": 1112.165099
+        },
+        "chat": {
+          "GPT-6.2 Astra": 1230.3,
+          "GPT-6.2 Sol": 1227.3,
+          "Claude Fable 5.2": 1372.5,
+          "Claude Opus 5.5": 1334.5,
+          "Claude Sonnet 5.5": 1285.2,
+          "GPT-6.1 Sol": 1203.6,
+          "GPT-6.1 Terra": 1190.7,
+          "GPT-5.6 Sol": 1133.8,
+          "GPT-6 Astra": 1258.4,
+          "Gemini 4 Neon": 1324.033522,
+          "Gemini 4 Carbon": 1299.814126,
+          "Grok 4.7": 1091.364206
+        },
+        "text": {
+          "Claude Fable 5.2": 1477.2,
+          "Claude Opus 5.5": 1514.1,
+          "Claude Sonnet 5.5": 1469.4,
+          "GPT-6.1 Sol": 1445.7,
+          "GPT-5.6 Sol": 1457.4,
+          "GPT-6 Astra": 1441.1,
+          "Gemini 4 Neon": 1522.889691,
+          "Gemini 4 Carbon": 1538.873366
+        },
+        "arc2": {
+          "GPT-6.2 Astra": 95.8,
+          "Claude Fable 5.2": 93.8,
+          "Claude Opus 5.5": 93.3,
+          "Claude Sonnet 5.5": 83.9,
+          "GPT-6.1 Sol": 94.2,
+          "GPT-5.6 Sol": 92.5,
+          "GPT-6 Luna": 59.3,
+          "GPT-6 Astra": 95,
+          "Gemini 4 Neon": 93.8,
+          "Gemini 4 Carbon": 94.2,
+          "Grok 4.7": 61.4
+        },
+        "gpqa": {
+          "GPT-6.2 Astra": 96.8,
+          "Claude Fable 5.2": 93.9,
+          "Claude Opus 5.5": 90.6,
+          "Claude Sonnet 5.5": 95.6,
+          "GPT-6.1 Sol": 95.4,
+          "GPT-6.1 Terra": 94.3,
+          "GPT-5.6 Sol": 93.5,
+          "GPT-6 Luna": 90.5,
+          "GPT-6 Astra": 95.8,
+          "Gemini 4 Neon": 96.3,
+          "Gemini 4 Carbon": 96.5,
+          "Grok 4.7": 93
+        },
+        "math": {
+          "Claude Fable 5.2": 95.1,
+          "Claude Opus 5.5": 91.2,
+          "Claude Sonnet 5.5": 88.8,
+          "GPT-6.1 Sol": 93.7,
+          "GPT-6.1 Terra": 90.9,
+          "GPT-5.6 Sol": 89.1,
+          "GPT-6 Luna": 78.9,
+          "GPT-6 Astra": 93.7
+        },
+        "aime": {
+          "GPT-6.2 Astra": 100,
+          "Claude Fable 5.2": 99.7,
+          "Claude Opus 5.5": 100,
+          "Claude Sonnet 5.5": 100,
+          "GPT-6.1 Sol": 100,
+          "GPT-6.1 Terra": 100,
+          "GPT-5.6 Sol": 100,
+          "GPT-6 Luna": 98.9,
+          "GPT-6 Astra": 100,
+          "Gemini 4 Neon": 100,
+          "Gemini 4 Carbon": 100,
+          "Grok 4.7": 98
+        },
+        "webdev": {
+          "GPT-6.2 Astra": 1761,
+          "Claude Fable 5.2": 1822,
+          "Claude Opus 5.5": 1820,
+          "Claude Sonnet 5.5": 1773,
+          "GPT-6.1 Sol": 1745,
+          "GPT-6.1 Terra": 1686,
+          "GPT-5.6 Sol": 1616,
+          "GPT-6 Luna": 1579,
+          "GPT-6 Astra": 1764,
+          "Gemini 4 Neon": 1765.27387,
+          "Gemini 4 Carbon": 1768.977271,
+          "Grok 4.7": 1639.02929
+        },
+        "fact": {
+          "GPT-6.2 Astra": 78.5,
+          "Claude Fable 5.2": 94,
+          "Grok 4.7": 56
+        }
+      },
+      "user_edits": ""
+    },
+    "portfolio": {
+      "include_gemini": true,
+      "choices": {
+        "Copilot Basic": [],
+        "Copilot Premium": [
+          "GPT-6.2 Astra",
+          "Claude Fable 5.2"
+        ],
+        "ChatGPT Enterprise": [
+          "GPT-6.2 Astra",
+          "GPT-6.2 Sol"
+        ],
+        "Claude Enterprise": [
+          "Claude Sonnet 5.5",
+          "Claude Opus 5.5",
+          "Claude Fable 5.2"
+        ],
+        "Gemini Enterprise (Standard / Plus)": [
+          "Gemini 4 Neon",
+          "Gemini 4 Carbon",
+          "Claude Sonnet 5.5",
+          "Claude Opus 5.5"
+        ]
+      },
+      "show_bounds": true,
+      "detail": "Gemini Enterprise (Standard / Plus)"
+    },
+    "access": {
+      "licenses": [
+        "Copilot Premium",
+        "Gemini Enterprise Standard"
+      ],
+      "areas": [
+        "Modelltilgang og resonnering"
+      ],
+      "query": "modell"
+    },
+    "cost": {
+      "config": {
+        "counts": {
+          "Tekst": 88,
+          "Analyse": 10,
+          "Utvikling": 2
+        },
+        "fx": 11.25,
+        "seats": {
+          "Copilot Basic": 0,
+          "Copilot Premium": 305,
+          "Claude Enterprise": 20,
+          "ChatGPT Enterprise": 200
+        },
+        "seat_currency": {
+          "Copilot Basic": "NOK",
+          "Copilot Premium": "NOK",
+          "Claude Enterprise": "USD",
+          "ChatGPT Enterprise": "NOK"
+        },
+        "credit_usd": 0.01,
+        "tokens": {
+          "Tekst": [
+            0.2,
+            0.05
+          ],
+          "Analyse": [
+            2,
+            0.4
+          ],
+          "Utvikling": [
+            20,
+            4
+          ]
+        },
+        "rates": {
+          "Claude Enterprise": {
+            "Tekst": [
+              2,
+              10
+            ],
+            "Analyse": [
+              2,
+              10
+            ],
+            "Utvikling": [
+              8,
+              40
+            ]
+          },
+          "ChatGPT Enterprise": {
+            "Tekst": [
+              2,
+              10
+            ],
+            "Analyse": [
+              2,
+              10
+            ],
+            "Utvikling": [
+              8,
+              40
+            ]
+          }
+        },
+        "credits": {
+          "Copilot Basic": {
+            "Tekst": [
+              0,
+              0,
+              0
+            ],
+            "Analyse": [
+              0,
+              0,
+              0
+            ],
+            "Utvikling": [
+              0,
+              0,
+              0
+            ]
+          },
+          "Copilot Premium": {
+            "Tekst": [
+              0,
+              0,
+              0
+            ],
+            "Analyse": [
+              500,
+              2000,
+              5000
+            ],
+            "Utvikling": [
+              2000,
+              10000,
+              30000
+            ]
+          }
+        },
+        "token_billing": {
+          "Claude Enterprise": true,
+          "ChatGPT Enterprise": true
+        },
+        "annual_overhead": {
+          "Copilot Basic": 0,
+          "Copilot Premium": 0,
+          "Claude Enterprise": 0,
+          "ChatGPT Enterprise": 0
+        },
+        "workforce": 400
+      },
+      "custom": {
+        "Tekst": {
+          "Copilot Premium": 0,
+          "Claude Enterprise": 0,
+          "ChatGPT Enterprise": 0,
+          "Copilot Basic": 88
+        },
+        "Analyse": {
+          "Copilot Premium": 6,
+          "Claude Enterprise": 0,
+          "ChatGPT Enterprise": 0,
+          "Copilot Basic": 4
+        },
+        "Utvikling": {
+          "Copilot Premium": 2,
+          "Claude Enterprise": 0,
+          "ChatGPT Enterprise": 0,
+          "Copilot Basic": 0
+        }
+      },
+      "custom_seats": {
+        "Copilot Premium": 8,
+        "Claude Enterprise": 0,
+        "ChatGPT Enterprise": 0,
+        "Copilot Basic": 392
+      },
+      "levels": {
+        "Tekst": 0.75,
+        "Analyse": 2,
+        "Utvikling": 3.5
+      },
+      "selected": [
+        "Tekst",
+        "Utvikling"
+      ],
+      "xmax": 12,
+      "chosen": [
+        "Premium – alle",
+        "Egen kombinasjon"
+      ],
+      "quality": {
+        "requirements": {
+          "Tekst": 0,
+          "Analyse": 1100,
+          "Utvikling": 0
+        },
+        "evidence": {
+          "Tekst": {
+            "Copilot Basic": {
+              "model": "Uavklart / annen",
+              "effort": "Uavklart",
+              "access": "Uavklart",
+              "test": "Ikke vurdert"
+            },
+            "Copilot Premium": {
+              "model": "GPT-6.2 Sol",
+              "effort": "Max",
+              "access": "Uavklart",
+              "test": "Ikke vurdert"
+            },
+            "Claude Enterprise": {
+              "model": "Claude Sonnet 5.5",
+              "effort": "High",
+              "access": "Uavklart",
+              "test": "Ikke vurdert"
+            },
+            "ChatGPT Enterprise": {
+              "model": "GPT-6.2 Sol",
+              "effort": "Max",
+              "access": "Uavklart",
+              "test": "Ikke vurdert"
+            }
+          },
+          "Analyse": {
+            "Copilot Basic": {
+              "model": "Uavklart / annen",
+              "effort": "Uavklart",
+              "access": "Uavklart",
+              "test": "Ikke vurdert"
+            },
+            "Copilot Premium": {
+              "model": "GPT-6.2 Sol",
+              "effort": "Max",
+              "access": "Uavklart",
+              "test": "Ikke vurdert"
+            },
+            "Claude Enterprise": {
+              "model": "Claude Sonnet 5.5",
+              "effort": "High",
+              "access": "Uavklart",
+              "test": "Ikke vurdert"
+            },
+            "ChatGPT Enterprise": {
+              "model": "GPT-6.2 Sol",
+              "effort": "Max",
+              "access": "Uavklart",
+              "test": "Ikke vurdert"
+            }
+          },
+          "Utvikling": {
+            "Copilot Basic": {
+              "model": "Uavklart / annen",
+              "effort": "Uavklart",
+              "access": "Uavklart",
+              "test": "Ikke vurdert"
+            },
+            "Copilot Premium": {
+              "model": "GPT-6.2 Astra",
+              "effort": "Max",
+              "access": "Uavklart",
+              "test": "Ikke vurdert"
+            },
+            "Claude Enterprise": {
+              "model": "Claude Fable 5.2",
+              "effort": "Max",
+              "access": "Uavklart",
+              "test": "Ikke vurdert"
+            },
+            "ChatGPT Enterprise": {
+              "model": "GPT-6.2 Astra",
+              "effort": "Max",
+              "access": "Uavklart",
+              "test": "Ikke vurdert"
+            }
+          }
+        },
+        "gate": false,
+        "benchmark": {
+          "name": "Agent Arena Index (overall)",
+          "version": "Snapshot 2026-11-22 / agent_capability / overall",
+          "date": "2026-11-22",
+          "source": "https://huggingface.co/datasets/lmarena-ai/leaderboard-dataset/viewer/agent_capability/latest",
+          "models": {
+            "GPT-6.2 Sol": {
+              "scores": {
+                "Max": 1240.7
+              }
+            },
+            "GPT-6.2 Astra": {
+              "scores": {
+                "Max": 1274.5
+              }
+            },
+            "Claude Sonnet 5.5": {
+              "scores": {
+                "High": 1201.8,
+                "Max": 1291.8
+              }
+            },
+            "Claude Opus 5.5": {
+              "scores": {
+                "High": 1275.2,
+                "Max": 1342.1
+              }
+            },
+            "Claude Fable 5.2": {
+              "scores": {
+                "Max": 1448.5
+              }
+            },
+            "GPT-6.1 Sol": {
+              "scores": {
+                "Medium": 1201.3,
+                "Max": 1237.3
+              }
+            },
+            "GPT-6.1 Terra": {
+              "scores": {
+                "Medium": 1153.1,
+                "Max": 1229.9
+              }
+            },
+            "GPT-6 Luna": {
+              "scores": {
+                "Low": 1010.3,
+                "Medium": 1056.1,
+                "Max": 1099.8
+              }
+            },
+            "GPT-5.6 Sol": {
+              "scores": {
+                "Extra high": 1140
+              }
+            }
+          },
+          "dataset": "https://huggingface.co/datasets/lmarena-ai/leaderboard-dataset",
+          "license": "CC BY 4.0",
+          "license_url": "https://creativecommons.org/licenses/by/4.0/",
+          "attribution": "Arena (lmarena-ai), leaderboard-dataset. Utvalg av modeller, avrundet til én desimal. xHigh vises som Extra high. Brukeren kan ha endret verdiene i dette scenarioet."
+        }
+      },
+      "cost_view": "Systemtilpasset forbrukssammenligning",
+      "consumption_factors": {
+        "Copilot Basic": {
+          "Tekst": 1,
+          "Analyse": 1,
+          "Utvikling": 1
+        },
+        "Copilot Premium": {
+          "Tekst": 1,
+          "Analyse": 1.7,
+          "Utvikling": 1
+        },
+        "Claude Enterprise": {
+          "Tekst": 1,
+          "Analyse": 1,
+          "Utvikling": 1
+        },
+        "ChatGPT Enterprise": {
+          "Tekst": 1,
+          "Analyse": 1,
+          "Utvikling": 1
+        }
+      },
+      "claude_dev_price_mode": "Opus / Fable (standardpris)",
+      "claude_fable_share": 100,
+      "dual_scope": "Alle ansatte",
+      "dual_shares": {
+        "Tekst": 50,
+        "Analyse": 35,
+        "Utvikling": 50
+      },
+      "heat_a": "Premium – alle",
+      "heat_b": "Egen kombinasjon",
+      "crossdetail": 0
+    }
+  }
+}
