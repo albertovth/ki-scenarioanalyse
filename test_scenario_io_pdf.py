@@ -40,6 +40,42 @@ def example():
     c["quality"]["requirements"]["Analyse"]=1100
     return validate(d)
 
+
+def test_per_user_marginal_cost_independent_of_workforce_and_counts():
+    from app import per_user_marginal_series, consumption_adjusted_config
+    cfg=default_scenario()["inputs"]["cost"]["config"]
+    cfg["fx"]=10.
+    cfg["tokens"]["Analyse"]=[.8,.2]
+    cfg["tokens"]["Utvikling"]=[3.,.75]
+    for p in ("Claude Enterprise","ChatGPT Enterprise"):
+        cfg["token_billing"][p]=True
+        cfg["rates"][p]["Analyse"]=[2.,10.]
+        cfg["rates"][p]["Utvikling"]=[8.,40.]
+    cfg["credit_usd"]=.01
+    cfg["credits"]["Copilot Premium"]["Analyse"]=[500.,2000.,5000.]
+    xx,analysis=per_user_marginal_series(cfg,"Analyse")
+    assert xx==[0.,1.,None,1.,5.,None,5.,10.,None]
+    for p in ("Claude Enterprise","ChatGPT Enterprise"):
+        assert analysis[p][::3]==pytest.approx([432.,432.,432.])
+    assert analysis["Copilot Premium"][::3]==pytest.approx([600.,450.,720.])
+    assert per_user_marginal_series(cfg,"Utvikling")[1]["Claude Enterprise"][::3]==pytest.approx([6480.]*3)
+    changed=copy.deepcopy(cfg)
+    changed.update(workforce=400,counts={"Tekst":320,"Analyse":0,"Utvikling":0},overlap=0)
+    changed["seats"]={p:10000. for p in PLATFORMS}
+    changed["annual_overhead"]={p:100000. for p in PLATFORMS}
+    for g in GROUPS:
+        assert per_user_marginal_series(changed,g)==per_user_marginal_series(cfg,g)
+    mult={p:dict.fromkeys(GROUPS,1.) for p in PLATFORMS}
+    mult["Copilot Premium"]["Analyse"]=2.
+    mult["Claude Enterprise"]["Analyse"]=.5
+    adjusted=consumption_adjusted_config(cfg,mult)
+    aa=per_user_marginal_series(adjusted,"Analyse")[1]
+    assert aa["Copilot Premium"][::3]==pytest.approx([1200.,900.,1440.])
+    assert aa["Claude Enterprise"][::3]==pytest.approx([216.]*3)
+    assert aa["ChatGPT Enterprise"]==analysis["ChatGPT Enterprise"]
+    changed["token_billing"]["Claude Enterprise"]=False
+    assert per_user_marginal_series(changed,"Analyse")[1]["Claude Enterprise"][::3]==[0.,0.,0.]
+
 def test_schema_roundtrip_atomic_and_legacy():
     d=example(); state={}
     apply(state,parse_upload(encode(d))[1])
@@ -125,12 +161,15 @@ def test_app_import_export_and_pdf_results(tmp_path):
     if out: (path/"tilgang.pdf").write_bytes(at.session_state["_last_pdf"])
     run_page(at,PAGES[3]); t=pdf_text(at)
     assert "Kjøpte seter" in t and "392" in t and "400" in t
+    for g in GROUPS: assert "Marginalkostnad per bruker – "+g in t
     c=d["inputs"]["cost"]; a=with_purchased(c["custom"],c["custom_seats"],400)
     assert f'{total(c["config"],a,c["levels"]):.2f}' in t
     if out: (path/"okonomi-ra.pdf").write_bytes(at.session_state["_last_pdf"])
     at.radio(key="w_cost_view").set_value(COST_MODES[1]).run()
     assert not at.exception, str(at.exception)
-    assert "Systemtilpasset" in pdf_text(at)
+    t=pdf_text(at)
+    assert "Systemtilpasset" in t
+    for g in GROUPS: assert "Marginalkostnad per bruker – "+g in t
     for frame in [x.value for x in at.dataframe if hasattr(x.value,"columns") and "Systemtilpasset (NOK/år)" in x.value.columns]:
         for v in frame["Systemtilpasset (NOK/år)"]: assert f"{v:.2f}" in pdf_text(at)
     assert json.loads(at.session_state["_last_scenario_json"])["inputs"]["cost"]["consumption_factors"]["Copilot Premium"]["Analyse"]==1.7
@@ -171,7 +210,9 @@ def test_combined_report_unvisited_modules():
     pages=[p.extract_text() for p in reader.pages]
     for title in ["Vektet score og datadekning","Porteføljer og komplementaritet","Modelltilgang og resonnering","Kostnadskurver og økonomiske krysningspunkter","Rå og systemtilpasset årskostnad"]:
         assert any(title in t for t in pages), title
-    assert sum(len(p.images) for p in reader.pages)>=10
+    for g in GROUPS:
+        assert sum(("Marginalkostnad per bruker – "+g) in t for t in pages)>=2
+    assert sum(len(p.images) for p in reader.pages)>=16
     assert json.loads(at.session_state["_last_scenario_json"])==before
     assert at.radio(key="app_page").value==PAGES[0]
     out=os.environ.get("SCENARIO_EXAMPLE_DIR")
