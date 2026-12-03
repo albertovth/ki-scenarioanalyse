@@ -2,7 +2,7 @@
 import copy, hashlib, json, math, uuid
 from pathlib import Path
 from jsonschema import Draft202012Validator
-from model import DEFAULT, GROUPS, PLATFORMS, allocations, purchased_seats, with_purchased, active_count, cohort_counts
+from model import DEFAULT, GROUPS, PLATFORMS, allocations, purchased_seats, with_purchased, active_count, cohort_counts, allocation_cohorts
 from quality import BENCHMARK, MODEL_OPTIONS
 from weighting import SUITE, PRESETS, normalise
 
@@ -183,6 +183,14 @@ def apply_cost(state,c):
         state["w_count"+g]=cfg["counts"][g]
     if "overlap" in cfg:
         state["w_overlap"]=cfg["overlap"]
+    # Seed custom allocation widgets as well as population widgets. Existing
+    # browser widgets may otherwise retain values from the previous scenario.
+    custom_rows=allocation_cohorts(c["custom"]) if "overlap" in cfg else c["custom"]
+    for g,row in custom_rows.items():
+        for p in PLATFORMS[1:]:
+            state["w_custom"+g+p]=row[p]
+    for p in PLATFORMS[1:]:
+        state["w_purchased_"+p]=c["custom_seats"][p]
     state["w_claude_dev_price_mode"]=c["claude_dev_price_mode"]; state["w_claude_fable_share"]=c["claude_fable_share"]
     state["w_dual_scope"]=c["dual_scope"]
     for g,v in c["dual_shares"].items(): state["w_dual_share_"+g]=v
