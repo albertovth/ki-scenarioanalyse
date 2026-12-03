@@ -108,3 +108,47 @@ def test_import_b_replaces_population_widgets_in_existing_session():
     assert not at.error, str(at.error)
     assert at.number_input(key="w_countAnalyse").value==60
     assert at.number_input(key="w_overlap").value==50
+
+
+def test_import_a_b_c_replaces_custom_allocations_in_same_session():
+    from streamlit.testing.v1 import AppTest
+    from model import allocation_cohorts
+    at=AppTest.from_file(str(Path(__file__).with_name("app.py")),default_timeout=240)
+    for name,analyse,development,overlap in (
+        ("A",40,0,0),("B",150,150,150),("C",320,320,320),("B",150,150,150)
+    ):
+        d=example_overlap()
+        d["scenario_id"]="Scenario "+name
+        d["inputs"]["page"]="Kostnadssimulering"
+        c=d["inputs"]["cost"]; cfg=c["config"]
+        cfg.update(counts={"Tekst":320,"Analyse":analyse,"Utvikling":development},overlap=overlap)
+        a=allocations(cfg)["Basic + Premium – spesialister"]
+        c["custom"]={k:v for k,v in a.items() if k!="_purchased_seats"}
+        c["custom_seats"]=purchased_seats(a)
+        d=validate(d)
+        # Simulate import into an existing widget state, not just a fresh session.
+        state={}
+        apply(state,d)
+        for g,row in allocation_cohorts(c["custom"]).items():
+            for p in PLATFORMS[1:]:
+                assert state["w_custom"+g+p]==row[p]
+        for p in PLATFORMS[1:]:
+            assert state["w_purchased_"+p]==c["custom_seats"][p]
+        at.session_state["_pending_import"]=parse_upload(encode(d))
+        for _ in range(2):
+            at.run()
+            assert not at.exception, str(at.exception)
+            assert not at.error, str(at.error)
+            assert not any("Scenario kan ikke eksporteres" in w.value for w in at.warning)
+            saved=json.loads(at.session_state["_last_scenario_json"])
+            assert saved["scenario_id"]==d["scenario_id"]
+            assert saved["inputs"]["cost"]["config"]==cfg
+            assert saved["inputs"]["cost"]["custom"]==c["custom"]
+            assert saved["inputs"]["cost"]["custom_seats"]==c["custom_seats"]
+        if name=="B" and "C" not in at.session_state.get("_tested_scenarios",[]):
+            at.button(key="prepare_combined").click().run()
+            assert not at.exception, str(at.exception)
+            assert not at.error, str(at.error)
+            assert not any("Scenario kan ikke eksporteres" in w.value for w in at.warning)
+            assert at.session_state["_combined_pdf"].startswith(b"%PDF")
+        at.session_state["_tested_scenarios"]=at.session_state.get("_tested_scenarios",[])+[name]
