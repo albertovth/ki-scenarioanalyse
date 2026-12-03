@@ -109,6 +109,56 @@ def show_marginal_costs(st,config, active, levels, selected, ks):
     st.caption('Ved endring i stigning er den deriverte ikke entydig i knekkpunktet. Horisontale segmenter viser stigning i de åpne intervallene.')
     return slopes
 
+def per_user_marginal_series(config, group):
+    """Marginal billed cost for one active user in one task, independent of allocation.
+
+    x is that task's own reference consumption index, not the scenario's
+    shared x or its baseline levels. Use the same cost engine as the total.
+    """
+    ks=knots(dict.fromkeys(GROUPS,1.),[group],10.)
+    xx=[]
+    for l,r in zip(ks,ks[1:]):
+        xx.extend([l,r,None])
+    series={}
+    for p in PLATFORMS:
+        alloc={g:dict.fromkeys(PLATFORMS,0) for g in GROUPS}
+        alloc[group][p]=1
+        vals=[cost(config,alloc,{g:x if g==group else 0. for g in GROUPS})[group] for x in ks]
+        ys=[]
+        for l,r,vl,vr in zip(ks,ks[1:],vals,vals[1:]):
+            slope=(vr-vl)/(r-l)
+            ys.extend([slope,slope,None])
+        series[p]=ys
+    return xx,series
+
+
+def show_per_user_marginal_costs(st,config):
+    st.subheader('Marginalkostnad per bruker og oppgavetype')
+    st.caption('Årlig endring i fakturert forbrukskostnad for én aktiv bruker per ekstra enhet av oppgavens egen forbruksindeks. '
+               'Her er x=1 det månedlige referanseforbruket for oppgaven, uavhengig av scenarioets brukerantall, overlapp, valgte kurvegrupper og nivåfaktorer. '
+               'Alle fire plattformer og alle tre oppgavetyper vises, også når en oppgave ikke har aktive brukere i scenarioet. '
+               'Faste kostnader inngår ikke. I systemvisningen inngår de valgte plattformspesifikke forbruksfaktorene.')
+    names=dict(zip(PLATFORMS,('Basic – alle','Premium – alle','Claude – alle','ChatGPT – alle')))
+    for g in GROUPS:
+        xx,series=per_user_marginal_series(config,g)
+        fig,groups=strategy_curve_chart(xx,{names[p]:ys for p,ys in series.items()},width=2.5,
+            hover='x=%{x:.3f}<br>%{y:,.2f} kr/år per bruker per x-enhet<extra>%{fullData.name}</extra>')
+        labels={v:k for k,v in names.items()}
+        for trace in fig.data:
+            trace.name=labels[trace.name]
+        fig.update_layout(xaxis_title='x – oppgavens egen forbruksindeks',
+            yaxis_title='NOK/år per bruker per x-enhet',height=420,
+            legend=dict(orientation='h',y=-.25),margin=dict(t=10,b=115))
+        fig.update_xaxes(range=[0,10],tickvals=[0,1,5,10])
+        fig.update_yaxes(rangemode='tozero')
+        report_chart(st, "Marginalkostnad per bruker – "+g, fig,use_container_width=True)
+        shared=[group for group in groups if len(group)>1]
+        if shared:
+            st.caption('Sammenfallende kurver: '+' | '.join(' = '.join(labels[n] for n in group) for group in shared))
+    st.caption('Null betyr ingen økning i modellert fakturert forbruk, ikke ubegrenset gratis kapasitet. '
+               'Token- og Credit-priser sammenlignes gjennom antatt referansearbeidsmengde, ikke ved direkte omregning av enhetene.')
+
+
 from pages_extra import show_platforms
 from weighting import ranking
 
@@ -630,6 +680,7 @@ def show_adjusted_cost(st,cfg, active, levels, selected, xmax, gate, opts, cost_
         if not cross.empty: st.dataframe(cross,hide_index=True,use_container_width=True)
         else: st.caption('Ingen økonomiske krysningspunkter i valgt intervall.')
         show_marginal_costs(st,adj,active,levels,selected,xs)
+    show_per_user_marginal_costs(st,adj)
     st.caption('Systemmodulen viser de valgte hovedlisensstrategiene. Dobbeltlisens og todimensjonal sensitivitet finnes fortsatt i råmodulen.')
     st.caption('Sammenlign bare alternativer som kan levere samme kvalitetsnivå og oppgaveomfang. '
                'Reell ressursbruk påvirkes blant annet av modell, resonneringsinnsats, harness, caching, iterasjoner og verktøy. '
@@ -1061,7 +1112,8 @@ def render_app(st, report_mode=False):
             "USD per million tokens":str(cfg['rates']),"USD per Credit":cfg['credit_usd'],"Tokenbasert tillegg":str(cfg['token_billing']),
             "Fast drift NOK/år":str(cfg['annual_overhead']),"Kvalitetsfilter":gate}
     cost_caveats=["Årlig merkostnad, ikke TCO; underliggende M365, mva., rabatter og ekstra infrastruktur er ikke automatisk medregnet.",
-        "Kjøpte seter belastes også når de er ubrukte. Variable kostnader følger aktive brukere. Credits er netto fakturerbare antakelser; inkludert tokenforbruk håndteres med eksisterende avtalevalg. Ingen token–Credit-omregning."]
+        "Kjøpte seter belastes også når de er ubrukte. Variable kostnader følger aktive brukere. Credits er netto fakturerbare antakelser; inkludert tokenforbruk håndteres med eksisterende avtalevalg. Ingen token–Credit-omregning.",
+        "Marginalkostnad per bruker: årlig endring i fakturert forbruk for én aktiv bruker per enhet av oppgavens egen forbruksindeks (0–10). Uavhengig av brukerantall, overlapp, kurvevalg og nivåfaktorer; systemvisningen inkluderer plattformspesifikke forbruksfaktorer. Null betyr ikke ubegrenset gratis kapasitet."]
     if cost_view=='Systemtilpasset forbrukssammenligning':
         mult=show_adjusted_cost(st,cfg,active,levels,selected,xmax,gate,opts,cost_assumptions,seat_rows,qualification,cost_caveats)
         cost_snapshot(mult)
@@ -1130,6 +1182,7 @@ def render_app(st, report_mode=False):
         st.markdown('**Skjæring med y-aksen – K(0)**')
         st.dataframe(intercept.style.format({k:lambda x:fmt(x) for k in intercept.columns[1:]}),hide_index=True,use_container_width=True)
 
+    show_per_user_marginal_costs(st,cfg)
     st.caption('I en sensitivitetsanalyse endrer vi forutsetninger for å se om kostnadskonklusjonen holder. Dette er ikke en prognose eller sannsynlighetsfordeling.')
     st.subheader('Sensitivitet: analyse og utvikling hver for seg')
     a=st.selectbox('Lisensstrategi A',chosen,key='w_heat_a')
